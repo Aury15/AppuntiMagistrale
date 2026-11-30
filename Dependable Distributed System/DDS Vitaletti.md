@@ -20,6 +20,7 @@ tags:
 3. [[#3. Safety and Liveness of Bitcoin]]
 4. [[#4. Smart Contracts: Beyond Transactions]]
 5. [[#5. Overview on Capacity Planning (Lecture 22A)]]
+6. [[#6. Modeling the Workload of a System (Lecture 22B)]]
 
 ---
 
@@ -1018,4 +1019,106 @@ To evaluate how well an elastic controller tracks demand over a measurement peri
 
 ![[DDS_DEP2_29_vertical_vs_horizontal.png]]
 
-*(Reference: D. A. Menascé, V. A. F. Almeida, "Capacity Planning for Web Services: metrics, models and methods", Chapter 5.)*
+---
+
+# 6. Modeling the Workload of a System (Lecture 22B)
+
+## 6.1 Workload Definition & Model Construction (Slides 1–8)
+
+A system's performance depends heavily on the characteristics of its load—specifically, the **arrival pattern** and the **service demands**.
+
+> [!definition] Workload & Workload Model (Slides 5–6)
+> The **workload** of a system is the set of all inputs that the system receives from its environment during a given period of time.
+>
+> Because real-user environments are generally **not repeatable**, we observe real environments and build a **workload model**—an abstraction of the real system whose level of detail depends on the study's purpose (and should never be more complex than necessary).
+
+Workload models serve as inputs to analytical models, simulation models, and benchmarking experiments. Constructing a workload model typically follows **six steps** (Slide 7):
+1. Specify the **point of view** (inside or outside the system).
+2. Choose the **parameters** that capture the most relevant workload characteristics.
+3. **Monitor** the system to collect raw performance data.
+4. **Analyze and reduce** the raw performance data.
+5. **Construct** the workload model.
+6. **Validate** (and calibrate) the model to ensure accuracy and representativeness.
+
+---
+
+## 6.2 Workload Characterization, Service Demands & Components (Slides 9–13)
+
+**Workload characterization** relies on experimental measurements collected while systems operate under real workloads. Each arriving request is processed by one or more system resources (**stations**), incurring specific **service demands** (e.g., database access, function call, CPU time, memory usage, or remote calls).
+
+![[DDS_DEP3_10_service_demands.png]]
+
+Because arriving requests are often heterogeneous, we partition them into **workload components**—distinct units of work from external sources (e.g., read requests vs. transactions) whose requests share similar system demands. Each component is characterized by domain-specific parameters (Slide 12):
+- **Web workloads**: page properties, traffic properties, access patterns, user behavior.
+- **Shopping services**: business, session, function, and protocol levels.
+- **Online social networks**: user behavior, network structure/evolution, content propagation.
+- **Video services**: media/traffic properties, user behavior, social sharing.
+- **Mobile workloads**: traffic volume, access time, unique subscribers, locations.
+
+![[DDS_DEP3_13_workload_recap.png]]
+
+---
+
+## 6.3 Data Collection, Statistical Analysis & Clustering (Slides 14–22)
+
+### Collecting Measures (Slides 14–15)
+- **Active monitoring**: injects artificial, controlled workloads onto a real infrastructure solely for measurement.
+- **Passive monitoring**: observes the infrastructure during normal operation under its actual workload.
+*(Note: monitoring itself introduces **overhead**, and because collected logs can become intractable, we select an appropriate **time window** and **sampling technique** while ensuring rare but significant workload components are still represented.)*
+
+### Statistical Analysis & Outliers (Slides 16–19)
+We summarize raw attributes using **descriptive statistics** (mean, median, range, variance, coefficient of variation, skewness, percentiles) and visual tools: **histograms**, **scatter plots** (highlighting correlations between attributes), and **box plots** (summarizing distributions).
+
+![[DDS_DEP3_18_plots.png]]
+
+Special care is needed for **outliers** (components with atypical attribute values): they may reveal previously unknown phenomena worth investigating, or they may reflect anomalous operating conditions or measurement errors that should be discarded.
+
+### Identifying Components via Clustering (Slides 20–22)
+**Clustering** is an unsupervised technique that partitions heterogeneous workload observations into homogeneous groups (**clusters**) such that items within a cluster are similar and items across clusters are distinct. Each cluster can then be represented by its **centroid**. Common distance-based approaches (using Euclidean or Manhattan distance) include **centroid-based clustering** (e.g., **K-means**) and **hierarchical clustering**.
+
+![[DDS_DEP3_21_clustering.png]]
+
+---
+
+## 6.4 Arrival Patterns, Random Variables & Distributions (Slides 23–33)
+
+For a single workload component, we characterize its **arrival pattern** by its **rate** (how fast requests arrive), **regularity** (time between occurrences), and **correlation** (whether inter-arrival times are independent or correlated). The **inter-arrival time** is the elapsed time between one arrival and the next.
+
+![[DDS_DEP3_25_interarrival.png]]
+
+Because real-world arrivals (e.g., e-commerce requests) are non-deterministic, we model them as **random variables** described by a probability distribution—specifically a **Probability Density Function (PDF)** for continuous variables like inter-arrival or service times (where the probability of hitting any exact single point is 0, and probabilities are defined over intervals).
+
+![[DDS_DEP3_28_pdf.png]]
+
+### From Data to a Random Variable & Common PDFs (Slides 29–33)
+To move from raw measurements to a PDF:
+1. Sort the measured values (e.g., inter-arrival times) in increasing order.
+2. Partition the range into $k$ equal-width bins and count occurrences (**histogram**).
+3. Obtain a graphical estimate of the PDF and perform **distribution fitting** (choosing a theoretical family and estimating its parameters).
+
+![[DDS_DEP3_29_data_to_rv.png]]
+![[DDS_DEP3_30_exponential.png]]
+
+Common continuous distributions used in workload and dependability modeling (Slides 31–32):
+- **Uniform**: rough first model when a quantity varies randomly in $[a, b]$ with little else known.
+- **Exponential**: inter-arrival times of independent arrivals at a constant rate (Poisson arrivals) and time-to-failure of equipment.
+- **Gamma**: time to complete a task (e.g., customer service or machine repair).
+- **Normal**: measurement and other errors of various types.
+- **Weibull**: time to complete a task or time-to-failure; rough model when data is scarce.
+- **Lognormal**: time to perform a task.
+
+![[DDS_DEP3_31_common_dist_1.png]]
+![[DDS_DEP3_32_common_dist_2.png]]
+
+---
+
+## 6.5 Validation, Calibration, Forecasting & Benchmarking (Slides 34–37)
+
+- **Validation & Calibration (Slide 34)**: Both the **actual workload** and the **synthetic workload** (generated by our model) are fed into the system, and their measured outputs (response time, throughput, etc.) are compared. If the discrepancy is unacceptable, we loop back to **model calibration** until accuracy is satisfactory.
+
+![[DDS_DEP3_34_validation_calibration.png]]
+
+- **Workload Forecasting (Slide 35)**: Predicts how workloads will evolve in the future by evaluating organizational trends, analyzing historical usage data, and mapping strategic/business plans into workload scenarios.
+- **Benchmarking (Slide 36)**: Running a standardized program or suite of operations designed to mimic a specific workload on a system or component to evaluate its relative performance.
+
+*(References: Menascé & Almeida, Ch. 3 & 10; Law, "Simulation Modeling and Analysis", Ch. 6; Calzarossa et al., ACM CSUR 2016; R. Jain, "The Art of Computer Systems Performance Analysis".)*

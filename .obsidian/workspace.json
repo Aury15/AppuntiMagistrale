@@ -35,7 +35,8 @@
               "title": "30.11.2026"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -204,20 +205,22 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "54833db0250fcccc",
+  "active": "8fc5f22a98124d0f",
   "lastOpenFiles": [
-    "30.11.2026.md",
-    "immagini DS/slides/DDS_DEP2_29_vertical_vs_horizontal.png",
-    "immagini DS/slides/DDS_DEP2_27_elasticity_metrics.png",
-    "immagini DS/slides/DDS_DEP2_26_elasticity.png",
-    "immagini DS/slides/DDS_DEP2_22_estimating_perf.png",
-    "immagini DS/slides/DDS_DEP2_21_performance_model.png",
-    "immagini DS/slides/DDS_DEP2_18_cp_methodology.png",
-    "immagini DS/slides/DDS_DEP2_16_under_provisioning.png",
-    "immagini DS/slides/DDS_DEP2_15_over_provisioning.png",
-    "immagini DS/slides/DDS_DEP2_13_dependability_eval.png",
-    "immagini DS/slides/DDS_DEP2_12_ways_to_evaluate.png",
+    "immagini DS/slides/DDS_DEP3_34_validation_calibration.png",
+    "immagini DS/slides/DDS_DEP3_32_common_dist_2.png",
+    "immagini DS/slides/DDS_DEP3_31_common_dist_1.png",
+    "immagini DS/slides/DDS_DEP3_30_exponential.png",
+    "immagini DS/slides/DDS_DEP3_29_data_to_rv.png",
+    "immagini DS/slides/DDS_DEP3_28_pdf.png",
+    "immagini DS/slides/DDS_DEP3_25_interarrival.png",
+    "immagini DS/slides/DDS_DEP3_21_clustering.png",
+    "immagini DS/slides/DDS_DEP3_18_plots.png",
+    "immagini DS/slides/DDS_DEP3_13_workload_recap.png",
+    "immagini DS/slides/DDS_DEP3_10_service_demands.png",
+    "Dependable Distributed System/Slide/DEP3. DDS-Lecture22B-MODELING THE WORKLOAD OF A SYSTEM.pdf",
     "Dependable Distributed System/DDS Vitaletti.md",
+    "30.11.2026.md",
     "Dependable Distributed System/Slide/DEP2. DDS-Lecture22A-OVERVIEW ON CAPACITY PLANNING.pdf",
     "Introduction to DDS, Blockchain and Dependability.md",
     "Schema_Terapia.pdf",
@@ -236,7 +239,6 @@
     "Dependable Distributed System/DDS, per argomenti/Abstracting communication.md",
     "Dependable Distributed System/DDS, per argomenti",
     "Dependable Distributed System/Dependable distributed system 1 1.md",
-    "Dependable Distributed System/Slide/3.5 Safety and Liveness of Bitcoin.pdf",
     "2026-11-19.md",
     "Dependable Distributed System/Dependable distributed system 1 1 1.md",
     "Cybersecurity/Lesson 10 - Block cipher operations.md",
