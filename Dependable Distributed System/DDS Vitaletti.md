@@ -1,18 +1,16 @@
 ---
 cssclasses:
-  - dds-notes
+ - dds-notes
 tags:
-  - DDS
-  - Blockchain
-  - Consensus
-  - SmartContracts
-  - Bitcoin
-  - Ethereum
+ - DDS
+ - Blockchain
+ - Consensus
+ - SmartContracts
+ - Bitcoin
+ - Ethereum
 ---
 
 # Dependable Distributed Systems — Blockchain, Consensus & Smart Contracts
-
-
 ## Table of Contents
 0. [[#0. Introduction to DDS: Blockchain and Dependability]]
 1. [[#1. Blockchain Tech Ingredients]]
@@ -25,12 +23,10 @@ tags:
 ---
 
 # 0. Introduction to DDS: Blockchain and Dependability
-
-## 0.1 What Is Dependability? Definitions & Attributes (Slides 1–6)
-
+## 0.1 What Is Dependability? Definitions & Attributes
 A **system** is an entity that interacts with other entities—including hardware, software, humans, and the physical world with its natural phenomena.
 
-> [!definition] Dependability (Slides 3–4)
+> [!definition] Dependability
 > **Dependability** is the ability of a system to deliver a service that can **justifiably be trusted**.
 >
 > Equivalently, a **service failure** occurs when the delivered service deviates from **correct service** (implementing its specification in both *functionality* and *performance*). Dependability is therefore the ability to avoid service failures that are **more frequent and more severe than is acceptable**.
@@ -47,8 +43,7 @@ Dependability is decomposed into five primary attributes and one secondary attri
 
 ---
 
-## 0.2 Failures, Errors, Faults & Means to Attain Dependability 
-
+## 0.2 Failures, Errors, Faults & Means to Attain Dependability
 When a system transitions from **Correct Service** to **Incorrect Service**, a **service outage** occurs until **restoration** brings it back online. Designing a dependable and secure system requires understanding the causal chain behind outages:
 
 ![[DDS_DEP1_07_service_failure.png]]
@@ -60,7 +55,7 @@ When a system transitions from **Correct Service** to **Incorrect Service**, a *
 
 ![[DDS_DEP1_09_fault_error_failure.png]]
 
-### The Four Means to Attain Dependability 
+### The Four Means to Attain Dependability
 1. **Fault Prevention**: prevent the occurrence or introduction of faults.
 2. **Fault Tolerance**: avoid service failures even in the presence of faults.
 3. **Fault Removal**: reduce the number and severity of faults (e.g., testing, debugging).
@@ -70,38 +65,37 @@ Fault Prevention and Fault Tolerance aim to **deliver a trustworthy service**, w
 
 ![[DDS_DEP1_10_means.png]]
 
-### System Life Cycle Threats 
+### System Life Cycle Threats
 A system's life cycle has two main phases—**Development** (requirements, analysis, design, implementation, testing, deployment, maintenance/review) and **Use** (service delivery, outages, shutdown). Development faults may be introduced by the environment (physical world, human developers, tools, or test facilities) and later manifest during use.
 
 ![[DDS_DEP1_12_lifecycle.png]]
 
 ---
 
-## 0.3 Distributed Systems Challenges: Heterogeneity, Openness & Security 
-
+## 0.3 Distributed Systems Challenges: Heterogeneity, Openness & Security
 Building **Dependable Distributed Systems** introduces seven core challenges: *Heterogeneity, Openness, Security, Scalability, Fault Tolerance, Concurrency,* and *Transparency*.
 
-### Heterogeneity 
+### Heterogeneity
 Distributed systems span diverse **networks, hardware, operating systems, programming languages**, and **developer implementations**. Common solutions include **Middleware** (from RPC to Service-Oriented Architectures) and **mobile code / Virtual Machines** (e.g., JVM, EVM). 
 The only thing that can't be heterogeneous is the protocol.
 
-### Openness 
+### Openness
 **Openness** is a system's capability to be extended and re-implemented, enabled by:
 - **Complete, neutral Specifications** (describing behavior without dictating implementation details).
 - **Well-defined Interfaces** (syntax, semantics, available functions, parameters, exceptions—often via an **IDL**, Interface Definition Language).
-Openness $\ne$ transparentness  
+Openness $\ne$ transparentness 
 
 Openness encompasses six key sub-properties:
 
-| Property             | Meaning                                                                      |
-| :------------------- | :--------------------------------------------------------------------------- |
-| **Interoperability** | Two systems cooperate using components specified by a common standard        |
-| **Portability**      | A component built on system A works on system B without modification         |
-| **Flexibility**      | System can configure/orchestrate components from different programmers       |
-| **Add-on Features**  | New components/services can be integrated into a running system              |
-| **Evolvability**     | System can evolve over time (e.g., keeping two versions of a service active) |
-| **Self-\***          | System can reconfigure and manage itself without human intervention          |
-### Security & Overlap with Dependability 
+| Property | Meaning |
+|:------------------- |:--------------------------------------------------------------------------- |
+| **Interoperability** | Two systems cooperate using components specified by a common standard |
+| **Portability** | A component built on system A works on system B without modification |
+| **Flexibility** | System can configure/orchestrate components from different programmers |
+| **Add-on Features** | New components/services can be integrated into a running system |
+| **Evolvability** | System can evolve over time (e.g., keeping two versions of a service active) |
+| **Self-\*** | System can reconfigure and manage itself without human intervention |
+### Security & Overlap with Dependability
 Security comprises three primary attributes—**Confidentiality** (no unauthorized disclosure), **Integrity** (no unauthorized alteration), and **Availability** (for authorized actions only)—plus three secondary attributes:
 - **Accountability**: availability and integrity of the identity of who performed an operation.
 - **Authenticity**: integrity of message content, origin, and metadata (e.g., emission time).
@@ -114,8 +108,7 @@ Notice how **Availability** and **Integrity** sit directly at the intersection o
 ---
 
 ## 0.4 Scalability, Concurrency & Transparency
-
-### Scalability & Replication 
+### Scalability & Replication
 A system is **scalable** if it maintains adequate performance even as the number of users or resources grows by orders of magnitude. **Centralization is fundamentally against scalability**; the primary solution is **Replication**.
 
 ![[DDS_DEP1_20_scalability_centralized.png]]
@@ -132,10 +125,10 @@ Designing a scalable system requires addressing four main issues:
 3. **Careful Use of Scarce Resources**: e.g., battery drain in embedded/IoT devices.
 4. **Avoiding Bottlenecks**: e.g., centralized vs. distributed DNS (while noting that security or business rules may still mandate centralization in some deployments).
 
-### Concurrency 
+### Concurrency
 When multiple clients concurrently read and write shared resources, **coordination** and **synchronization** are required to ensure well-defined return values and prevent race conditions.
 
-### Transparency 
+### Transparency
 **Transparency** hides the distributed nature of the system from users and developers across six dimensions:
 - **Access**: access local and remote resources with the same operations.
 - **Location**: access resources without knowing their physical location.
@@ -148,14 +141,13 @@ When multiple clients concurrently read and write shared resources, **coordinati
 
 ---
 
-## 0.5 Course Roadmap & Concept Index 
-
+## 0.5 Course Roadmap & Concept Index
 The course progresses through three phases connecting dependability foundations to quantitative evaluation:
 
 ![[DDS_DEP1_28_roadmap.png]]
 
 | Core Concept | Key Sub-Topics & Formulas | Module |
-| :--- | :--- | :--- |
+|:--- |:--- |:--- |
 | **Taxonomy & Threats** | Attributes (Availability, Reliability, Security), Threat Chain ($\text{Fault} \to \text{Error} \to \text{Failure}$) | **DEP1** |
 | **Capacity & SLAs** | Service Level Agreements, Over/Under-Provisioning, Elasticity & Scalability | **DEP2** |
 | **Workload Modeling** | Arrival Rates ($\lambda$), Service Demands ($S$), Inter-arrival Distributions, Clustering | **DEP3** |
@@ -166,9 +158,7 @@ The course progresses through three phases connecting dependability foundations 
 ---
 
 # 1. Blockchain Tech Ingredients
-
-## 1.1 Transactions & What Is a Blockchain? 
-
+## 1.1 Transactions & What Is a Blockchain?
 At the heart of any blockchain is the **transaction**: an atomic event supported by the protocol that records *who* (`FROM`), *to whom* (`TO`), *when* (`WHEN`), and *what* (`WHAT`) is being transferred or executed.
 
 ![[DDS_2_02_transaction.png]]
@@ -178,11 +168,11 @@ At the heart of any blockchain is the **transaction**: an atomic event supported
 
 A blockchain system is characterized along two main orthogonal axes:
 - **Who decides what transactions are recorded and in which order (Consensus)?**
-  - **Permissioned**: only a known, authorized set of nodes participates in consensus.
-  - **Permissionless**: any node can join and participate in consensus.
+ - **Permissioned**: only a known, authorized set of nodes participates in consensus.
+ - **Permissionless**: any node can join and participate in consensus.
 - **Who can read the transactions written on-chain or submit new proposals?**
-  - **Private**: read/write access is restricted to authorized participants.
-  - **Public**: anyone can read the ledger and submit transactions.
+ - **Private**: read/write access is restricted to authorized participants.
+ - **Public**: anyone can read the ledger and submit transactions.
 
 The fundamental challenge in blockchains is moving **from trust** (relying on a central authority) **to consensus** (decentralized governance). In a distributed network, nodes experience **network delays**, **message losses**, and **information asymmetry**—different nodes hear about different transactions at different times.
 
@@ -198,8 +188,7 @@ In this first part, we temporarily assume consensus is magically given (an oracl
 
 ---
 
-## 1.2 Hash Functions & Cryptographic Hashes (Slides 8–10)
-
+## 1.2 Hash Functions & Cryptographic Hashes
 A **hash function** maps an arbitrary-length input $x$ to a fixed-size $k$-bit output $y = H(x) \in Y$, where $|Y| = 2^k$.
 
 ![[DDS_2_08_hash_function.png]]
@@ -207,13 +196,13 @@ A **hash function** maps an arbitrary-length input $x$ to a fixed-size $k$-bit o
 A good hash function satisfies two baseline properties:
 - **P1 — Fast to compute**: computing $H(x)$ is computationally cheap.
 - **P2 — Low probability of collision**: $H(x) = H(x')$ for $x \neq x'$ occurs with very low probability. To minimize collisions, $H$ must distribute outputs uniformly over $Y$ (approximating a **Random Oracle**). By the **Birthday Paradox**, the probability of at least one collision among $m$ hashes of size $k$ bits is approximately:
-  $$P(\text{collision}) \approx 1 - \exp\!\left(-m^2 \cdot 2^{-k}\right)$$
+ $$P(\text{collision}) \approx 1 - \exp\!\left(-m^2 \cdot 2^{-k}\right)$$
 
 A **cryptographic hash function** adds a third, crucial property:
 - **P3 — Pre-image & Collision Resistance (Difficult to invert)**:
-  - Given $y'$, it is computationally infeasible to find any $x'$ such that $H(x') = y'$ (the only way is brute-force exhaustive search).
-  - **Collision resistance**: it is computationally infeasible to find two distinct inputs $x \neq x'$ such that $H(x) = H(x')$.
-  - Output spaces must be large (typically 128-bit, **256-bit** as in SHA-256, or longer) so brute-forcing collisions is intractable.
+ - Given $y'$, it is computationally infeasible to find any $x'$ such that $H(x') = y'$ (the only way is brute-force exhaustive search).
+ - **Collision resistance**: it is computationally infeasible to find two distinct inputs $x \neq x'$ such that $H(x) = H(x')$.
+ - Output spaces must be large (typically 128-bit, **256-bit** as in SHA-256, or longer) so brute-forcing collisions is intractable.
 
 **Main uses of cryptographic hashes in blockchains:**
 - **Chain of blocks**: linking each block to its predecessor's hash.
@@ -225,8 +214,7 @@ A **cryptographic hash function** adds a third, crucial property:
 
 ---
 
-## 1.3 Block Structure, Chaining & Time (Slides 11–16)
-
+## 1.3 Block Structure, Chaining & Time
 A Bitcoin **block** consists of a **block header** and a **block body** (the list of transactions). The block header contains metadata including the **Previous Block Hash**, the **Merkle Root** of the transactions, a **Timestamp**, the **Difficulty target**, and a **Nonce**.
 
 ![[DDS_2_11_block_structure.png]]
@@ -235,19 +223,18 @@ Crucially, **the block header alone is sufficient to autonomously check the inte
 
 ![[DDS_2_13_chain_of_blocks.png]]
 
-### Time in the Blockchain (Slide 14)
+### Time in the Blockchain
 While **block ordering** is guaranteed by the hash-linked structure, **block timestamps** record when the miner *claims* to have created the block. Timestamps serve three roles:
 1. **Adjusting mining difficulty** (comparing actual vs. target block intervals).
 2. **Supporting time-locked transactions** (`nLockTime`).
 3. **Increasing the search space** for miners during Proof-of-Work.
 
-### No Trust & Full Nodes (Slides 15–16)
+### No Trust & Full Nodes
 In a trustless system, the only way to be 100% certain of the blockchain's integrity is to run a **Full Node**, download the entire blockchain, and verify every block and transaction independently—delegating verification to someone else reintroduces **trust**. Once verified, you can query your local node using **RPC (Remote Procedure Call)** interfaces (e.g., `bitcoin-cli` commands like `getblockheader` or `getrawtransaction`).
 
 ---
 
-## 1.4 Transaction IDs, Malleability & SegWit (Slides 17–21)
-
+## 1.4 Transaction IDs, Malleability & SegWit
 In Bitcoin, each transaction is uniquely identified by its **TXID**, computed as the **double SHA-256** of the serialized raw transaction bytes, with the resulting byte order reversed (little-endian to big-endian display):
 
 ```python
@@ -257,12 +244,12 @@ tx_hash = hashlib.sha256(hashlib.sha256(transaction_bytes).digest()).digest()
 txid = tx_hash[::-1].hex()
 ```
 
-### Transaction Malleability (Slides 18–19)
+### Transaction Malleability
 Before SegWit, Bitcoin suffered from **transaction malleability**: an attacker (or relay node) could slightly modify a non-signed part of a transaction *before* it was confirmed in a block, changing its **TXID** while keeping the transaction valid and moving the exact same coins to the intended recipient.
 - **Why this happened**: When signing an input, signatures themselves are stripped out (a signature cannot sign itself). However, the TXID hashed the *entire* transaction, including the signature bytes and length encodings. Adding dummy data or changing length encodings (e.g., encoding `120` bytes as `0120`) altered the TXID without invalidating the signature.
 - **Impact**: Accepting chains of unconfirmed transactions became unsafe, because a later transaction referencing an earlier unconfirmed TXID would break if that TXID was mutated.
 
-### Throughput, SegWit & the Bitcoin Cash Fork (Slides 20–21)
+### Throughput, SegWit & the Bitcoin Cash Fork
 A blockchain's **throughput** depends on two parameters:
 - **Block time**: how often a new block is added (~10 minutes in Bitcoin).
 - **Block size**: how much data fits in each block (originally 1 MB in Bitcoin).
@@ -280,8 +267,7 @@ In August 2017, disagreements over how to scale Bitcoin led to a **hard fork** c
 
 ---
 
-## 1.5 Digital Signatures, Pseudonymity & Privacy (Slides 22–28)
-
+## 1.5 Digital Signatures, Pseudonymity & Privacy
 A **digital signature** binds a transaction to its author using asymmetric cryptography: the **Signer** signs the transaction hash with their private key ($SK$), and any **Verifier** checks the signature using the corresponding public key ($PK$).
 
 ![[DDS_2_22_digital_signature.png]]
@@ -298,15 +284,14 @@ Ultimately, digital signatures provide the three pillars of transaction security
 
 ---
 
-## 1.6 Obtaining Tokens & the UTXO Model (Slides 29–37)
-
+## 1.6 Obtaining Tokens & the UTXO Model
 Users can obtain tokens in four ways:
 1. Receiving transactions from others.
 2. Mining (earning the **Block Reward**).
 3. Earning **Transaction Fees** (as a miner).
 4. Buying tokens (e.g., on exchanges).
 
-### The UTXO (Unspent Transaction Output) Model (Slides 31–35)
+### The UTXO (Unspent Transaction Output) Model
 Bitcoin does **not** store account balances. Instead, it uses the **UTXO model**, where value lives in discrete, unspent chunks of coins produced by previous transactions:
 - **Inputs**: references to previous UTXOs being spent, accompanied by an **unlocking script** (`scriptSig` / signature) proving ownership.
 - **Outputs**: newly created UTXOs specifying an amount and a **locking script** (`scriptPubKey`) defining who can spend them next.
@@ -323,8 +308,7 @@ The private key $SK_{\text{User}}$ is never revealed—only the signature is bro
 
 ![[DDS_2_34_tx_chained.png]]
 
-### UTXO vs. Account Model (Slides 35–37)
-
+### UTXO vs. Account Model
 ![[DDS_2_35_utxo_vs_account.png]]
 
 **Benefits of the UTXO model:**
@@ -337,27 +321,25 @@ The private key $SK_{\text{User}}$ is never revealed—only the signature is bro
 
 ---
 
-## 1.7 Node Types & Transaction Validation Rules (Slides 38–41)
-
+## 1.7 Node Types & Transaction Validation Rules
 - **Validators**: Every Bitcoin node acts as a validator, checking incoming transactions and blocks against consensus rules before storing or relaying them.
 - **Miners**: Nodes that participate in **Proof-of-Work consensus** by assembling valid transactions into candidate blocks and competing to solve the hash puzzle. Because miners hear about transactions at different times, each miner builds a different candidate block; if another miner wins first, they discard their work and start on a new block.
 
-Bitcoin's **transaction validation rules** (Slide 39) enforce strict checks before accepting or relaying a transaction:
+Bitcoin's **transaction validation rules** enforce strict checks before accepting or relaying a transaction:
 - Correct syntax and non-empty input/output lists; size $\ge 100$ bytes and $< \text{MAX\_BLOCK\_SIZE}$.
 - Output values and their sum within $(0, 21\text{M}]$ BTC; sum of inputs $\ge$ sum of outputs; fee sufficient for inclusion.
 - No coinbase-like dummy inputs (`hash=0, N=-1`); `nLockTime <= INT_MAX`; signature operations under limit; standard scripts (`isStandard`).
 - Referenced outputs must exist (in main chain or mempool—otherwise the transaction is placed in the **orphan pool**), must not already be spent (in a block or another mempool tx), and if from a **coinbase** transaction, must have at least **100 confirmations** (`COINBASE_MATURITY`).
 - Unlocking scripts (`scriptSig`) must validate against the corresponding locking scripts (`scriptPubKey`).
 
-### Full, Light, and Client Nodes (Slide 41)
+### Full, Light, and Client Nodes
 - **Full Node**: Downloads and independently validates the **entire blockchain** (**No Trust**).
 - **Light Node (SPV)**: Stores only **block headers** and connects to full nodes as intermediaries. When needed, it requests specific transactions along with **Merkle proofs**—requiring orders of magnitude less storage while avoiding blind trust.
 - **Client Node**: Relies on third-party hosted APIs (e.g., Infura) and **trusts** their responses without cryptographic verification.
 
 ---
 
-## 1.8 Merkle Trees & Merkle Proofs (Slides 42–51)
-
+## 1.8 Merkle Trees & Merkle Proofs
 How can a **Light Node** verify that a transaction `txI` is genuinely included in Block 21 without downloading all transactions in the block? Using a **Merkle Proof**!
 
 ![[DDS_2_42_full_vs_light.png]]
@@ -373,36 +355,34 @@ To prove that a transaction (e.g., `9Dog`) belongs to a block and has not been m
 
 ![[DDS_2_45_merkle_proof.png]]
 
-### Efficiency & Bandwidth Savings (Slides 46–50)
+### Efficiency & Bandwidth Savings
 - A naive **hash list proof** requires downloading all $n$ transaction hashes: $O(n)$ bandwidth.
 - A **Merkle tree proof** requires only $O(\log_2 n)$ sibling hashes!
 - For example, in Bitcoin block `562943` (containing 2,351 transactions):
-  - Without a Merkle tree: $2{,}351 \times 32 = 75{,}232\text{ bytes}$.
-  - With a Merkle tree: $12 \times 32 = 384\text{ bytes}$!
+ - Without a Merkle tree: $2{,}351 \times 32 = 75{,}232\text{ bytes}$.
+ - With a Merkle tree: $12 \times 32 = 384\text{ bytes}$!
 
 ![[DDS_2_49_big_o.png]]
 
-In summary, Merkle trees enable efficient verification of transaction inclusion, efficient block integrity checks, and lightweight mobile/SPV clients. (Slides 46–48 also show Python code computing the Merkle root and verifying a proof via `double_sha256` and `reverse_bytes`.)
+In summary, Merkle trees enable efficient verification of transaction inclusion, efficient block integrity checks, and lightweight mobile/SPV clients. (Computing the Merkle root and verifying a proof can be done directly via `double_sha256` and `reverse_bytes`.)
 
 ---
 
-## 1.9 Traditional Payments, CBDCs & Cryptocurrencies (Slides 52–59)
-
+## 1.9 Traditional Payments, CBDCs & Cryptocurrencies
 Traditional payment networks rely on centralized intermediaries (issuing banks, acquiring banks, card networks like Visa/Mastercard) that clear and settle transactions, whereas blockchain networks replace intermediaries with a shared P2P ledger and consensus.
 
 ![[DDS_2_52_payments_network.png]]
 
-### Central Bank Digital Currencies (CBDCs) vs. Cryptocurrencies (Slide 53)
+### Central Bank Digital Currencies (CBDCs) vs. Cryptocurrencies
 | Dimension | CBDC | Cryptocurrency |
-| :--- | :--- | :--- |
+|:--- |:--- |:--- |
 | **Control** | Centralized, managed by a central bank | Decentralized, no single authority |
 | **Legal Tender** | Official state-backed legal tender | Generally not legal tender |
 | **Stability** | Stable (pegged 1:1 to fiat currency) | High price volatility |
 | **Privacy** | Selective privacy; KYC/identity required | Pseudonymous; public ledger |
 | **Technology** | Centralized DBs or permissioned ledgers | Public, permissionless blockchains |
 
-### Currency vs. Cryptocurrency: Creation, Correctness & Privacy (Slides 54–59)
-
+### Currency vs. Cryptocurrency: Creation, Correctness & Privacy
 ![[DDS_2_55_currency_vs_crypto.png]]
 
 - **Creation & Authenticity**: Fiat currency relies on central-bank issuance, physical watermarking, and bank security systems. Cryptocurrencies mint money according to open protocol rules and prove authenticity via **digital signatures**.
@@ -412,23 +392,21 @@ Traditional payment networks rely on centralized intermediaries (issuing banks, 
 ---
 
 # 2. Consensus
-
-## 2.1 Distributed Systems Foundations & Failure Models (Slides 1–15)
-
+## 2.1 Distributed Systems Foundations & Failure Models
 In Part 1 we assumed an oracle ("Zeus") magically solved consensus. In reality, a blockchain is a **distributed system** of spatially separated nodes communicating over a network, with **no global clock** (Lamport, 1978) and unavoidable **network delays** and **information asymmetry**.
 
 To reason about consensus, we model the network as a **graph** where nodes process messages exchanged over communication links, and we must answer key questions: *Are nodes known in advance? Are they always active? Are messages guaranteed to arrive, and within what time? Can we verify message integrity, origin, and order? Can nodes behave maliciously?*
 
-### Failure & Communication Models (Slides 12–14)
+### Failure & Communication Models
 - **Links** are assumed **reliable** (e.g., TCP)—otherwise consensus is impossible.
 - **Nodes** can fail in two ways:
-  1. **Crash-fail**: a node stops working without warning and never recovers (sufficient for controlled environments like data centers or some permissioned ledgers).
-  2. **Byzantine**: a node behaves **arbitrarily**—it may lie, alter messages, drop messages, or collude with other traitors (essential for open, adversarial, permissionless networks).
+ 1. **Crash-fail**: a node stops working without warning and never recovers (sufficient for controlled environments like data centers or some permissioned ledgers).
+ 2. **Byzantine**: a node behaves **arbitrarily**—it may lie, alter messages, drop messages, or collude with other traitors (essential for open, adversarial, permissionless networks).
 - **Message Passing**:
-  - **Synchronous**: there is a fixed, known upper bound $\Delta$ on message delivery time; protocols can be organized into lock-step rounds.
-  - **Asynchronous**: there is **no upper bound** on message delay; messages can be delayed arbitrarily or arrive out of order.
+ - **Synchronous**: there is a fixed, known upper bound $\Delta$ on message delivery time; protocols can be organized into lock-step rounds.
+ - **Asynchronous**: there is **no upper bound** on message delay; messages can be delayed arbitrarily or arrive out of order.
 
-> [!definition] Consensus Properties (Slide 15)
+> [!definition] Consensus Properties
 > A consensus protocol allows distributed nodes to agree on a common value or state, satisfying:
 > 1. **Agreement**: all honest (non-faulty) nodes eventually decide on the **same** value.
 > 2. **Validity**: the decided value must satisfy protocol rules (e.g., it must have been proposed by some node).
@@ -436,16 +414,15 @@ To reason about consensus, we model the network as a **graph** where nodes proce
 
 ---
 
-## 2.2 Synchronous Crash-Tolerant Consensus & FLP Impossibility (Slides 16–23)
-
-### Synchronous Consensus with Crash Failures (Slides 16–18)
+## 2.2 Synchronous Crash-Tolerant Consensus & FLP Impossibility
+### Synchronous Consensus with Crash Failures
 - **No failures, synchronous**: Every node broadcasts its local view to all others. In **1 round**, all nodes have the exact same global view and apply a deterministic function (e.g., `min`) to decide.
 - **At most $f$ crash failures ($f < n$), synchronous**: Each node broadcasts its local view for **$f+1$ rounds**.
-  - Why $f+1$ rounds? A crashing process might send its value to some nodes and crash before sending to others. However, in the worst case, at most one process crashes per round. By the pigeonhole principle, across $f+1$ rounds there is at least one **clean round** with no crashes, ensuring every surviving node has the exact same picture.
+ - Why $f+1$ rounds? A crashing process might send its value to some nodes and crash before sending to others. However, in the worst case, at most one process crashes per round. By the pigeonhole principle, across $f+1$ rounds there is at least one **clean round** with no crashes, ensuring every surviving node has the exact same picture.
 
 ![[DDS_3_18_crash_rounds.png]]
 
-### FLP Impossibility in Asynchronous Systems (Slides 19–22)
+### FLP Impossibility in Asynchronous Systems
 > [!important] FLP Impossibility Result (Fischer, Lynch, Paterson, 1985)
 > In an **asynchronous** system, **even a single crash-faulty process** makes it **impossible** for any deterministic protocol to guarantee consensus (specifically, **Termination** cannot be guaranteed).
 
@@ -453,7 +430,7 @@ Why? A receiver cannot distinguish between **Case 1** (a slow sender whose messa
 
 ![[DDS_3_20_flp.png]]
 
-**How real systems circumvent FLP (Slides 21–22):**
+**How real systems circumvent FLP:**
 1. **Timeouts / Failure Detectors**: if no progress is made, wait for a timeout and restart the round (used by **Paxos** and **Raft**, requiring a simple majority $n > 2f$ for crash failures).
 2. **Non-determinism / Randomization**: e.g., **Ben-Or's protocol** ($t < n/2$ crash failures, exponential expected rounds in the worst case).
 3. **Partial Synchrony**: an upper bound $\Delta$ exists, either unknown or holding only after some Global Stabilization Time $T$.
@@ -461,33 +438,32 @@ Why? A receiver cannot distinguish between **Case 1** (a slow sender whose messa
 
 ---
 
-## 2.3 Byzantine Fault Tolerance (BFT) & Its Limits (Slides 24–40)
-
+## 2.3 Byzantine Fault Tolerance (BFT) & Its Limits
 When nodes can be **Byzantine** (malicious), crash-tolerant protocols like Paxos and Raft are no longer safe. Lamport, Shostak, and Pease formalized this as the **Byzantine Generals Problem (BGP)**: a Commander sends an order (*attack* or *retreat*) to Lieutenants using **oral messages** (point-to-point, unforgeable-free, content controlled by the sender).
 
-> [!lemma] The $3m + 1$ Bound (Slides 26–28)
+> [!lemma] The $3m + 1$ Bound
 > With oral messages, there is **no solution** to the Byzantine Generals Problem with fewer than **$3m + 1$** generals to tolerate **$m$** traitors. Equivalently, **more than two-thirds ($> 2/3$)** of the generals must be loyal.
 
-**Proof Intuition (Simulation, Slide 27):** If a protocol existed for $3m$ generals with $m$ traitors, we could group the $3m$ generals into 3 groups of $m$ and use it to solve the impossible base case of **3 generals with 1 traitor**—a contradiction.
+**Proof Intuition (Simulation):** If a protocol existed for $3m$ generals with $m$ traitors, we could group the $3m$ generals into 3 groups of $m$ and use it to solve the impossible base case of **3 generals with 1 traitor**—a contradiction.
 
 ![[DDS_3_27_bgp_3m1.png]]
 
-### The $OM(m)$ Inductive Algorithm (Slides 29–34)
+### The $OM(m)$ Inductive Algorithm
 - **Base case $OM(0)$** (0 traitors): Commander sends the order; Lieutenants execute it.
 - **Inductive step $OM(m), m > 0$**:
-  1. Commander sends its order to all $n-1$ Lieutenants.
-  2. Each Lieutenant records the received order and acts as a commander in **$OM(m-1)$** to relay what it heard to the other $n-2$ Lieutenants.
-  3. Each Lieutenant takes the **majority vote** over the collected values.
+ 1. Commander sends its order to all $n-1$ Lieutenants.
+ 2. Each Lieutenant records the received order and acts as a commander in **$OM(m-1)$** to relay what it heard to the other $n-2$ Lieutenants.
+ 3. Each Lieutenant takes the **majority vote** over the collected values.
 
 ![[DDS_3_30_om_loyal.png]]
 ![[DDS_3_31_om_traitor.png]]
 
-Note why we cannot simply use a deterministic function like `min` instead of majority: a malicious node could always inject the minimum value and win (Slide 33).
+Note why we cannot simply use a deterministic function like `min` instead of majority: a malicious node could always inject the minimum value and win.
 
-**Drawback of $OM(m)$:** It requires $O(n^m)$ messages (`n`, `n^2`, `n^3`, ...) and synchronous rounds, making it completely **unpractical** for large networks.
+**Drawback of $OM(m)$:** It requires $O(n^m)$ messages (`n`, `n^2`, `n^3`,...) and synchronous rounds, making it completely **unpractical** for large networks.
 
-### Signed Messages & PBFT (Slides 35–38)
-If we add **digital signatures** (a loyal general's signature cannot be forged and alterations are detected), **a 3-general solution does exist** (Slide 36): Lieutenants discard conflicting signed chains from a traitorous commander and apply a deterministic choice function on the valid set.
+### Signed Messages & PBFT
+If we add **digital signatures** (a loyal general's signature cannot be forged and alterations are detected), **a 3-general solution does exist**: Lieutenants discard conflicting signed chains from a traitorous commander and apply a deterministic choice function on the valid set.
 
 ![[DDS_3_36_signed_messages.png]]
 
@@ -495,7 +471,7 @@ If we add **digital signatures** (a loyal general's signature cannot be forged a
 
 ![[DDS_3_37_pbft.png]]
 
-### Why Classical BFT Fails in Permissionless Blockchains (Slides 39–40)
+### Why Classical BFT Fails in Permissionless Blockchains
 Classical BFT protocols do not work in open, permissionless blockchains because they assume:
 1. **Known, fixed membership**: every node knows every other node; nodes cannot freely join and leave.
 2. **All-to-all communication**: $O(N^2)$ overhead does not scale to thousands of nodes.
@@ -503,13 +479,12 @@ Classical BFT protocols do not work in open, permissionless blockchains because 
 
 ---
 
-## 2.4 From BFT to Blockchain Consensus (Slides 41–63)
-
+## 2.4 From BFT to Blockchain Consensus
 In a blockchain, consensus means agreeing on the **order of blocks** (and thus transactions) so every honest node holds the same ledger.
 - **Deterministic Finality** (classical BFT): once decided, a block is immediately irreversible.
 - **Probabilistic Finality** (Nakamoto consensus): nodes agree on the *probability* that a block is permanent; each new block buried on top lowers the chance of reversal.
 
-### The Naive Gossip + Longest-Chain Protocol (Slides 43–63)
+### The Naive Gossip + Longest-Chain Protocol
 1. Why not elect a random leader? Without a scarce resource, an attacker can launch a **Sybil attack** by creating many fake nodes to increase its chance of winning.
 2. Suppose nodes **gossip** valid candidate blocks (invalid transactions are immediately discarded).
 3. If two nodes propose blocks simultaneously, a **fork** occurs!
@@ -520,173 +495,167 @@ In a blockchain, consensus means agreeing on the **order of blocks** (and thus t
 
 ![[DDS_3_55_fork_resolution.png]]
 
-5. **The Network Delay Problem (Slides 58–63)**: If nodes produce blocks faster than the network can propagate them, nodes remain unaware of the true longest chain and constantly create new forks.
-   - **Solution**: slow down block production by making each node wait a **random timer** before proposing a block, giving the network time to propagate updates.
+5. **The Network Delay Problem**: If nodes produce blocks faster than the network can propagate them, nodes remain unaware of the true longest chain and constantly create new forks.
+ - **Solution**: slow down block production by making each node wait a **random timer** before proposing a block, giving the network time to propagate updates.
 
 ---
 
-## 2.5 Proof-of-Work (PoW) & Nakamoto Consensus (Slides 64–102)
-
+## 2.5 Proof-of-Work (PoW) & Nakamoto Consensus
 A random software timer has a fatal flaw: **a malicious node can cheat on the timer** and propose blocks immediately! We need a **cheat-resistant timer**—a mathematical puzzle that is:
 - **Hard/slow to solve** (requires real time and scarce computational power, deterring Sybil attacks),
 - **Easy and fast to verify** by all peers.
 
-### The Hash Puzzle & Leader Election (Slides 65–72)
+### The Hash Puzzle & Leader Election
 In **Proof-of-Work (PoW)**, miners repeatedly hash the block data concatenated with a **nonce** until the output is below a target threshold $T$ (i.e., starts with $j$ leading zeros):
 $$H(\text{data} \,\|\, \text{nonce}) < T \quad \Longleftrightarrow \quad \underbrace{00\dots0}_{j\text{ bits}} \,\|\, 2^{k-j}$$
 Because cryptographic hashes have no backdoor and cannot be inverted faster than brute force, the probability of solving the puzzle in one try is proportional to $2^{-j}$, and a miner's chance of winning is proportional to their **hashrate**. Whoever solves the puzzle first becomes the **leader** for that block.
 
 ![[DDS_3_67_pow_puzzle.png]]
 
-**Difficulty Adjustment (Slides 69–72):** Bitcoin targets an average block interval of **10 minutes**. Every **2016 blocks (~2 weeks)**, the network adjusts the difficulty (number of leading zeros / target $T$): if blocks were mined faster than 10 minutes on average, difficulty increases; if slower, it decreases.
+**Difficulty Adjustment:** Bitcoin targets an average block interval of **10 minutes**. Every **2016 blocks (~2 weeks)**, the network adjusts the difficulty (number of leading zeros / target $T$): if blocks were mined faster than 10 minutes on average, difficulty increases; if slower, it decreases.
 
-### Partitions, Longest Chain & the 51% Attack (Slides 73–90)
-- **Network Partitions (Slides 73–75)**: If the network splits, the **larger partition** (with more computational power) grows its chain faster with high probability. When the partition heals, the shorter chain is discarded.
+### Partitions, Longest Chain & the 51% Attack
+- **Network Partitions**: If the network splits, the **larger partition** (with more computational power) grows its chain faster with high probability. When the partition heals, the shorter chain is discarded.
 
 ![[DDS_3_74_partitions.png]]
 
-- **Temporary Forks (Slide 84)**: Even without attacks, simultaneous block discoveries cause temporary forks, which are resolved naturally by the longest-chain rule.
+- **Temporary Forks**: Even without attacks, simultaneous block discoveries cause temporary forks, which are resolved naturally by the longest-chain rule.
 
 ![[DDS_3_84_longest_chain.png]]
 
-- **51% / Double-Spend Attack (Slides 85–90)**: If an adversary controls $> 50\%$ of the network hashrate, they can privately mine an alternative chain excluding a payment (e.g., 100 BTC), wait for the victim to accept the transaction, and then publish their longer private chain to **reverse history** and double-spend.
+- **51% / Double-Spend Attack**: If an adversary controls $> 50\%$ of the network hashrate, they can privately mine an alternative chain excluding a payment (e.g., 100 BTC), wait for the victim to accept the transaction, and then publish their longer private chain to **reverse history** and double-spend.
 
 ![[DDS_3_85_51_attack.png]]
 
-### Incentives, Sustainability, Decentralization & Scalability (Slides 91–102)
-- **Miner Incentives (Slide 91)**: Miners earn (1) all **transaction fees** in the block and (2) the **block reward** of newly minted BTC. The block reward **halves every 210,000 blocks (~4 years)**, capping total supply at just under **21 million BTC**.
+### Incentives, Sustainability, Decentralization & Scalability
+- **Miner Incentives**: Miners earn (1) all **transaction fees** in the block and (2) the **block reward** of newly minted BTC. The block reward **halves every 210,000 blocks (~4 years)**, capping total supply at just under **21 million BTC**.
 
 ![[DDS_3_91_block_reward.png]]
 
-- **Wasted Work & Sustainability (Slides 92–94)**: Every 10 minutes, the entire network performs massive computation, yet only *one* miner's work produces the winning block—raising major energy-consumption concerns (tracked by indices like Cambridge CBECI).
-- **Centralization Risks (Slides 95–98)**: Mining has concentrated into large **mining pools** and specific geographic regions; moreover, infrastructure decentralization does not automatically imply decentralization of software development or governance.
-- **Scalability & The Blockchain Trilemma (Slides 99–104)**: Bitcoin's throughput (~7 TPS) is far below traditional payment networks (Visa). This illustrates the **Blockchain Trilemma**: a system struggles to simultaneously maximize **Decentralization**, **Security**, and **Scalability**.
+- **Wasted Work & Sustainability**: Every 10 minutes, the entire network performs massive computation, yet only *one* miner's work produces the winning block—raising major energy-consumption concerns (tracked by indices like Cambridge CBECI).
+- **Centralization Risks**: Mining has concentrated into large **mining pools** and specific geographic regions; moreover, infrastructure decentralization does not automatically imply decentralization of software development or governance.
+- **Scalability & The Blockchain Trilemma**: Bitcoin's throughput (~7 TPS) is far below traditional payment networks (Visa). This illustrates the **Blockchain Trilemma**: a system struggles to simultaneously maximize **Decentralization**, **Security**, and **Scalability**.
 
 ![[DDS_3_100_scalability.png]]
 ![[DDS_3_104_trilemma.png]]
 
 ---
 
-## 2.6 Proof-of-Stake (PoS) & Formal Security (Slides 105–131)
-
+## 2.6 Proof-of-Stake (PoS) & Formal Security
 **Proof-of-Stake (PoS)** replaces scarce computational power with scarce **economic stake** (locked native tokens):
 - Accumulating a majority of stake is economically prohibitive.
 - Stakeholders have a rational financial incentive for the system to remain secure and valuable.
 
-### Ethereum PoS & the Beacon Chain (Slides 108–118)
+### Ethereum PoS & the Beacon Chain
 Ethereum transitioned from PoW to PoS (the **Beacon Chain**):
 - **Time structure**: Divided into **12-second slots** (one block proposed per slot, though slots can be empty; 12s gives enough time for gossiping) and **epochs** of 32 slots (**6.4 minutes**).
 
 ![[DDS_3_110_beacon_chain.png]]
 
-- **Validators & Attestations (Slides 111–113)**: Stakers activate one validator per **32 ETH** staked. Pseudo-random **committees** of validators vote (**attest**) on blocks; forks are resolved by picking the branch with the most **stake-weighted votes**.
-- **Finality (Slide 114)**: A block is **finalized** when a **supermajority (66% of total staked ETH)** creates a supermajority link between two consecutive epoch **checkpoints**.
-- **Randomness via RANDAO (Slide 115)**: Validators collaboratively mix committed random values ($\text{mix}(\text{RND}_1, \dots, \text{RND}_n)$) so no single party controls committee selection.
+- **Validators & Attestations**: Stakers activate one validator per **32 ETH** staked. Pseudo-random **committees** of validators vote (**attest**) on blocks; forks are resolved by picking the branch with the most **stake-weighted votes**.
+- **Finality**: A block is **finalized** when a **supermajority (66% of total staked ETH)** creates a supermajority link between two consecutive epoch **checkpoints**.
+- **Randomness via RANDAO**: Validators collaboratively mix committed random values ($\text{mix}(\text{RND}_1, \dots, \text{RND}_n)$) so no single party controls committee selection.
 
 ![[DDS_3_115_randao.png]]
 
-- **Centralization Risk (Slides 116–117)**: The high 32 ETH threshold pushes smaller holders into **Liquid Staking** protocols (e.g., **Lido**), creating stake concentration risks.
+- **Centralization Risk**: The high 32 ETH threshold pushes smaller holders into **Liquid Staking** protocols (e.g., **Lido**), creating stake concentration risks.
 
-### From PoW to PoS: A Principled Construction (Slides 119–131)
+### From PoW to PoS: A Principled Construction
 How do we mathematically transform PoW's lottery into a secure PoS lottery?
 1. **PoW essence**: $H(\text{prev hash}, \text{merkle root}, \text{nonce}) < T$.
-2. **Eliminate the nonce (Slide 121)**: Weight the target by the node's stake:
-   $$H(\text{prev hash}, \text{merkle root}, pk_n) < T \cdot \text{stake}_n$$
-   *Flaw*: **Grinding attack**—a validator can permute transactions in the block to test millions of `merkle root` values, turning PoS back into a computation race!
-3. **Eliminate the Merkle root & add timestamp $ts$ (Slides 122–125)**:
-   $$H(\text{prev hash}, ts, pk_n) < T \cdot \text{stake}_n$$
-   Adding a discrete timestamp $ts$ (e.g., 1 attempt per second) prevents the protocol from stalling if nobody wins at a given tick. Because the Merkle root is removed from the lottery, transactions are added and signed *after* winning, and linked back to the header via **hash pointers** to prevent tampering.
+2. **Eliminate the nonce**: Weight the target by the node's stake:
+ $$H(\text{prev hash}, \text{merkle root}, pk_n) < T \cdot \text{stake}_n$$
+ *Flaw*: **Grinding attack**—a validator can permute transactions in the block to test millions of `merkle root` values, turning PoS back into a computation race!
+3. **Eliminate the Merkle root & add timestamp $ts$**:
+ $$H(\text{prev hash}, ts, pk_n) < T \cdot \text{stake}_n$$
+ Adding a discrete timestamp $ts$ (e.g., 1 attempt per second) prevents the protocol from stalling if nobody wins at a given tick. Because the Merkle root is removed from the lottery, transactions are added and signed *after* winning, and linked back to the header via **hash pointers** to prevent tampering.
 
 ![[DDS_3_125_pos_tamper.png]]
 
-4. **Preventing Past-Key Corruption — KES (Slide 126)**: An adversary who corrupts old honest validators could rewrite history. **Key-Evolving Signatures (KES)** rotate signing keys at regular intervals and **delete old keys**, making it cryptographically impossible to re-sign past blocks.
-5. **Preventing Predictable Winners — VRFs (Slides 127–129)**: With $pk_n$ in the hash, anyone can predict future lottery winners and bribe/corrupt them in advance. Replacing $H(\dots, pk_n)$ with a **Verifiable Random Function (VRF)** evaluated with the **secret key** $sk_n$:
-   $$\text{VRF}(\text{prev hash}, ts, sk_n) < T \cdot \text{stake}_n$$
-   keeps the winner secret until they publish their block and VRF proof (verifiable with $pk_n$).
-6. **The Nothing-at-Stake (NaS) Attack (Slides 130–131)**: Unlike PoW where mining on multiple forks splits hashrate, in PoS an adversary can cheaply sign blocks on *every* branch of the blocktree simultaneously. While the number of adversarial blocks grows exponentially, the depth of the adversarial tree grows linearly at rate $e\beta\lambda$, whereas the honest chain grows at $(1-\beta)\lambda$. Thus, the NaS (and worst-case private) attack succeeds if:
-   $$e\beta\lambda > (1-\beta)\lambda \quad \Longrightarrow \quad \beta \ge \frac{1}{1+e} \approx 26.89\%$$
-   Hence, longest-chain PoS tolerates $< 26.89\%$ adversarial stake (roughly half of PoW's 50% threshold).
+4. **Preventing Past-Key Corruption — KES**: An adversary who corrupts old honest validators could rewrite history. **Key-Evolving Signatures (KES)** rotate signing keys at regular intervals and **delete old keys**, making it cryptographically impossible to re-sign past blocks.
+5. **Preventing Predictable Winners — VRFs**: With $pk_n$ in the hash, anyone can predict future lottery winners and bribe/corrupt them in advance. Replacing $H(\dots, pk_n)$ with a **Verifiable Random Function (VRF)** evaluated with the **secret key** $sk_n$:
+ $$\text{VRF}(\text{prev hash}, ts, sk_n) < T \cdot \text{stake}_n$$
+ keeps the winner secret until they publish their block and VRF proof (verifiable with $pk_n$).
+6. **The Nothing-at-Stake (NaS) Attack**: Unlike PoW where mining on multiple forks splits hashrate, in PoS an adversary can cheaply sign blocks on *every* branch of the blocktree simultaneously. While the number of adversarial blocks grows exponentially, the depth of the adversarial tree grows linearly at rate $e\beta\lambda$, whereas the honest chain grows at $(1-\beta)\lambda$. Thus, the NaS (and worst-case private) attack succeeds if:
+ $$e\beta\lambda > (1-\beta)\lambda \quad \Longrightarrow \quad \beta \ge \frac{1}{1+e} \approx 26.89\%$$
+ Hence, longest-chain PoS tolerates $< 26.89\%$ adversarial stake (roughly half of PoW's 50% threshold).
 
 ![[DDS_3_130_nas_attack.png]]
 
 ---
 
-## 2.7 Algorand: Committee-Based BFT in Permissionless Networks (Slides 132–153)
-
+## 2.7 Algorand: Committee-Based BFT in Permissionless Networks
 To achieve **deterministic finality** in a permissionless setting, **Algorand** selects a small random **committee** to run a BFT protocol for each step:
-- **Random vs. Fixed Committee Size (Slides 134–135)**: Electing an *exact* fixed size $N$ in a decentralized way is hard, but **VRFs** easily elect a *random-size* committee (e.g., $\text{Binomial}(N, 0.7)$ honest members when 70% of stake is honest). Choosing a sufficiently large expected committee size keeps the failure probability negligible.
+- **Random vs. Fixed Committee Size**: Electing an *exact* fixed size $N$ in a decentralized way is hard, but **VRFs** easily elect a *random-size* committee (e.g., $\text{Binomial}(N, 0.7)$ honest members when 70% of stake is honest). Choosing a sufficiently large expected committee size keeps the failure probability negligible.
 
 ![[DDS_3_134_binomial_committee.png]]
 ![[DDS_3_135_vrf_committee.png]]
 
-- **Defeating Adaptive Adversaries (Slides 136–137)**: Instead of electing one committee for the whole round (which an adversary could corrupt), Algorand uses **VRFs** to privately elect a **fresh, unpredictable committee for every single phase/step** of the BFT protocol (players only reveal they were selected when they broadcast their vote!).
+- **Defeating Adaptive Adversaries**: Instead of electing one committee for the whole round (which an adversary could corrupt), Algorand uses **VRFs** to privately elect a **fresh, unpredictable committee for every single phase/step** of the BFT protocol (players only reveal they were selected when they broadcast their vote!).
 
 ![[DDS_3_137_algorand_vrf.png]]
 
-### Algorand Protocol & Binary Byzantine Agreement (Slides 138–147)
+### Algorand Protocol & Binary Byzantine Agreement
 In each round:
 1. **Step 1 (Proposal)**: Committee 1 members propose candidate blocks; the proposal with the smallest VRF credential hash becomes the leader.
 2. **Step 2 (Certification & Binary BA)**: Committee 2 votes on the leader's block (`0` = ok, `1` = not ok / empty block) using an efficient **Binary Byzantine Agreement** ($n = 3t+1$, supermajority $2t+1$):
-   - Every player $i$ broadcasts bit $b_i$ and updates by the first rule that fires:
-     - **`STRONG_0`**: if $\#_i(0) \ge 2t+1 \implies b_i = 0$
-     - **`STRONG_1`**: if $\#_i(1) \ge 2t+1 \implies b_i = 1$
-     - **`FALLBACK`**: otherwise $\implies b_i = c$ (a shared **common coin**).
-   - **Why $2t+1$ works**: At most $t$ votes are Byzantine, so seeing $2t+1$ votes guarantees $\ge t+1$ honest voters—a true honest majority. `STRONG_0` and `STRONG_1` are **mutually exclusive**.
-   - **Property A (Agreement preserved)**: if all honest nodes start with $b$, all see $\ge 2t+1$ of $b$ and keep $b$.
-   - **Property B (Disagreement resolves)**: if honest nodes disagree, the common coin $c$ matches the winning `STRONG` branch with probability $1/2$ (or $1/3$ if the coin leader is Byzantine), so disagreement probability drops exponentially as $(1/2)^m$.
-- **Implementing the Common Coin (Slides 144–147)**: Each player $j$ broadcasts a VRF credential $\sigma_j = \text{VRF\_sign}(sk_j, \text{round} \| \text{step})$. Every player finds the minimum-hash credential $\mathcal{L} = \arg\min_{j \in SV} H(\sigma_j)$ and sets $c = \text{lsb}(H(\sigma_{\mathcal{L}}, s))$. With probability $> 2/3$, $\mathcal{L}$ is honest and unbiased.
+ - Every player $i$ broadcasts bit $b_i$ and updates by the first rule that fires:
+ - **`STRONG_0`**: if $\#_i(0) \ge 2t+1 \implies b_i = 0$
+ - **`STRONG_1`**: if $\#_i(1) \ge 2t+1 \implies b_i = 1$
+ - **`FALLBACK`**: otherwise $\implies b_i = c$ (a shared **common coin**).
+ - **Why $2t+1$ works**: At most $t$ votes are Byzantine, so seeing $2t+1$ votes guarantees $\ge t+1$ honest voters—a true honest majority. `STRONG_0` and `STRONG_1` are **mutually exclusive**.
+ - **Property A (Agreement preserved)**: if all honest nodes start with $b$, all see $\ge 2t+1$ of $b$ and keep $b$.
+ - **Property B (Disagreement resolves)**: if honest nodes disagree, the common coin $c$ matches the winning `STRONG` branch with probability $1/2$ (or $1/3$ if the coin leader is Byzantine), so disagreement probability drops exponentially as $(1/2)^m$.
+- **Implementing the Common Coin**: Each player $j$ broadcasts a VRF credential $\sigma_j = \text{VRF\_sign}(sk_j, \text{round} \| \text{step})$. Every player finds the minimum-hash credential $\mathcal{L} = \arg\min_{j \in SV} H(\sigma_j)$ and sets $c = \text{lsb}(H(\sigma_{\mathcal{L}}, s))$. With probability $> 2/3$, $\mathcal{L}$ is honest and unbiased.
 
 ![[DDS_3_144_common_coin.png]]
 
-### Algorand Architecture & Trade-offs (Slides 148–153)
+### Algorand Architecture & Trade-offs
 To keep network delay minimal for instant finality, Algorand uses a **2-layer architecture**: high-performance **Relay nodes** (for fast routing) and cheaper **Participation nodes** (for stakeholders). Compared to Bitcoin, Algorand trades extreme simplicity and permissionless infrastructure for **speed, scalability, and instant finality** (at the cost of early token/relay concentration).
 
 ---
 
-## 2.8 DAG-Based DLTs & The IOTA Tangle (Slides 154–183)
-
+## 2.8 DAG-Based DLTs & The IOTA Tangle
 Beyond linear blockchains, several Distributed Ledger Technologies (DLTs) use **Directed Acyclic Graphs (DAGs)**—such as **Hedera** (Hashgraph), **Sui** (Mysticeti), **Kaspa** (GHOSTDAG), **IOTA** (The Tangle), and **Sonic** (Lachesis).
 
-### IOTA & The Tangle (Slides 156–178)
+### IOTA & The Tangle
 In **IOTA**, there are no blocks and no miners—the ledger is a **DAG of transactions** called the **Tangle**, enabling higher scalability and **feeless microtransactions**:
-- **Key Rule (Slide 159)**: Every newly issued transaction must **approve two previous unapproved transactions (tips)**. Approvals can be **direct** (one hop) or **indirect** (transitive path).
+- **Key Rule**: Every newly issued transaction must **approve two previous unapproved transactions (tips)**. Approvals can be **direct** (one hop) or **indirect** (transitive path).
 
 ![[DDS_3_159_tangle_dag.png]]
 ![[DDS_3_160_direct_indirect.png]]
 
-- **Tip Selection & Lazy Tips (Slides 161–164)**: Uniform random tip selection fails because **lazy tips** (transactions that approve very old transactions instead of recent ones) do not help confirm new transactions. Instead, IOTA uses a **random walk** starting from the Genesis and walking forward until reaching a tip. (If transaction rate $\lambda$ is very small, the Tangle resembles a chain; if $\lambda$ is very big, a shallow tree.)
+- **Tip Selection & Lazy Tips**: Uniform random tip selection fails because **lazy tips** (transactions that approve very old transactions instead of recent ones) do not help confirm new transactions. Instead, IOTA uses a **random walk** starting from the Genesis and walking forward until reaching a tip. (If transaction rate $\lambda$ is very small, the Tangle resembles a chain; if $\lambda$ is very big, a shallow tree.)
 
 ![[DDS_3_164_unweighted_walk.png]]
 
-- **Weighted Random Walk & Cumulative Weight (Slides 165–170)**:
-  - A transaction's **cumulative weight** is $1 + (\text{number of direct and indirect approvers})$.
-  - Biasing the random walk toward heavier transactions discourages lazy tips (e.g., a lazy tip with weight 1 is ignored in favor of an active branch with weight 7).
-  - **Super-weighted walk risk**: if bias is infinite (always picking the heaviest child), many valid tips on the sidelines are **orphaned forever**.
-  - **Parameter $\alpha$**: tunes the bias ($\alpha = 0$ is unweighted; $\alpha$ very high is super-weighted; an intermediate $\alpha$ balances security and liveness).
+- **Weighted Random Walk & Cumulative Weight**:
+ - A transaction's **cumulative weight** is $1 + (\text{number of direct and indirect approvers})$.
+ - Biasing the random walk toward heavier transactions discourages lazy tips (e.g., a lazy tip with weight 1 is ignored in favor of an active branch with weight 7).
+ - **Super-weighted walk risk**: if bias is infinite (always picking the heaviest child), many valid tips on the sidelines are **orphaned forever**.
+ - **Parameter $\alpha$**: tunes the bias ($\alpha = 0$ is unweighted; $\alpha$ very high is super-weighted; an intermediate $\alpha$ balances security and liveness).
 
 ![[DDS_3_165_cumulative_weight.png]]
 ![[DDS_3_166_lazy_tip.png]]
 ![[DDS_3_169_super_weighted_risk.png]]
 
-- **Confirmation Confidence & Double-Spending (Slides 171–175)**: Run tip selection 100 times; if $A$ of the 100 chosen tips approve transaction $T$, its confirmation confidence is **$A\%$**. In a double-spend conflict, the weighted walk eventually makes one branch heavier and abandons the other. However, an attacker with enough spamming power can still try to outpace the honest Tangle.
+- **Confirmation Confidence & Double-Spending**: Run tip selection 100 times; if $A$ of the 100 chosen tips approve transaction $T$, its confirmation confidence is **$A\%$**. In a double-spend conflict, the weighted walk eventually makes one branch heavier and abandons the other. However, an attacker with enough spamming power can still try to outpace the honest Tangle.
 
 ![[DDS_3_171_confirmation_confidence.png]]
 ![[DDS_3_175_tangle_attack.png]]
 
-- **PoW as Anti-Spam & The Coordinator (Slides 176–178)**: IOTA uses lightweight PoW (`minWeightMagnitude`, MWM) solely for **anti-spam**, not consensus. Because a young network lacks sufficient honest traffic to prevent concentrated double-spends, the IOTA Foundation initially ran a centralized **Coordinator** issuing milestone transactions every 2 minutes (giving 100% confidence), later transitioning toward a **Validator Committee** and **IOTA 2.0** (permissionless stake-based On-Tangle voting).
+- **PoW as Anti-Spam & The Coordinator**: IOTA uses lightweight PoW (`minWeightMagnitude`, MWM) solely for **anti-spam**, not consensus. Because a young network lacks sufficient honest traffic to prevent concentrated double-spends, the IOTA Foundation initially ran a centralized **Coordinator** issuing milestone transactions every 2 minutes (giving 100% confidence), later transitioning toward a **Validator Committee** and **IOTA 2.0** (permissionless stake-based On-Tangle voting).
 
-### Taxonomy, Distributed Databases & Strategic Challenges (Slides 179–183)
-- **Permissioned vs. Permissionless / Private vs. Public Matrix (Slide 179)**: Distinguishes who can *transact/view* from who participates in *consensus*.
-- **Permissioned Blockchains vs. Distributed Databases (Slides 180–181)**:
-  - Differ in **trust model** (single organization vs. mutually distrusting entities), **CRUD vs. CRAB** (Create, Read, Append, Burn—immutability), and failure assumptions (protected environments can use crash-tolerant **Raft/Paxos**; adversarial environments need Byzantine-tolerant **PBFT / Hyperledger Fabric**).
-- **Strategic Challenges (Slide 183)**: Decentralized governance, transparency vs. privacy (GDPR, Zero-Knowledge proofs), shifting from personal trust to algorithmic consensus (Self-Sovereign Identity, Smart Contracts, Tokenization), and navigating the **Blockchain Trilemma**.
+### Taxonomy, Distributed Databases & Strategic Challenges
+- **Permissioned vs. Permissionless / Private vs. Public Matrix**: Distinguishes who can *transact/view* from who participates in *consensus*.
+- **Permissioned Blockchains vs. Distributed Databases**:
+ - Differ in **trust model** (single organization vs. mutually distrusting entities), **CRUD vs. CRAB** (Create, Read, Append, Burn—immutability), and failure assumptions (protected environments can use crash-tolerant **Raft/Paxos**; adversarial environments need Byzantine-tolerant **PBFT / Hyperledger Fabric**).
+- **Strategic Challenges**: Decentralized governance, transparency vs. privacy (GDPR, Zero-Knowledge proofs), shifting from personal trust to algorithmic consensus (Self-Sovereign Identity, Smart Contracts, Tokenization), and navigating the **Blockchain Trilemma**.
 
 ---
 
 # 3. Safety and Liveness of Bitcoin
-
-## 3.1 Dependability Attributes & Blockchain Mapping (Slides 1–6)
-
+## 3.1 Dependability Attributes & Blockchain Mapping
 Classic **Dependability** is defined by five core attributes:
 1. **Availability**: readiness of correct service (operational and accessible when required).
 2. **Reliability**: continuity of correct service over time without failure.
@@ -703,27 +672,26 @@ In **blockchains**, these classical attributes map onto two fundamental distribu
 - **Safety** (*"nothing bad ever happens"*): honest nodes never commit conflicting blocks at the same height (they never disagree). Together with **Integrity**, this forms **Security**.
 - **Reliability** = **Security (Safety + Integrity) + Liveness** under the adversarial model.
 
-### Probabilistic vs. Deterministic Finality (Slide 5)
+### Probabilistic vs. Deterministic Finality
 - **Probabilistic Finality (Liveness-first — e.g., Bitcoin, Dogecoin)**: The chain never halts, but blocks are never 100% explicitly final. Instead, as more blocks are buried on top (0 confirmations in mempool $\to$ 1 confirmation $\to$ **6 confirmations** $\approx 99.99\%$ safe), reversing a transaction becomes exponentially harder. *Trade-off*: continuous liveness, but you must wait for certainty.
 - **Deterministic / Absolute Finality (Safety-first — e.g., BFT, Cosmos, Solana)**: A block requires a supermajority (e.g., $\ge 66\%$ of validators) to sign before being added, making it **instantly final**. *Trade-off*: if $> 33\%$ of validators go offline, the chain **halts** (sacrificing liveness for safety).
 
 ---
 
-## 3.2 Formal Proof Intuition for Nakamoto Consensus (Slides 7–17)
-
+## 3.2 Formal Proof Intuition for Nakamoto Consensus
 Following the analysis of Nakamoto consensus (from *Decentralized Thoughts*), we make three protocol assumptions:
 1. **Longest chain wins**: each honest node adopts the longest PoW chain it knows (breaking ties arbitrarily) and mines on its tip.
 2. **Disseminate blocks**: upon adopting a new longest chain, a node immediately broadcasts the new blocks.
 3. **$k$-confirmation commit**: a node commits a block once it is buried at least $k$ blocks deep in its longest chain.
 
-### Mining as a Poisson Process (Slide 9)
+### Mining as a Poisson Process
 Honest PoW mining is modeled as a **memoryless Poisson process** with collective arrival rate $\alpha$ (over time $t$, expected honest blocks mined is $\alpha t$). Consequently, the inter-arrival time $T$ between consecutive honest blocks follows an **exponential distribution**:
 $$P[T > \Delta] = e^{-\alpha\Delta} \triangleq g$$
 where $\Delta$ is the upper bound on network propagation delay (e.g., Bitcoin averages 1 block every 10 minutes = 600 s; Ethereum PoW averaged 1 block every 13 s).
 
 ![[DDS_35_09_poisson.png]]
 
-### Tailgaters vs. Non-Tailgaters & Liveness (Slides 10–11)
+### Tailgaters vs. Non-Tailgaters & Liveness
 - A **Tailgater** ($T$) is an honest block mined within time $< \Delta$ of the previous honest block $N$, before $N$ has finished propagating. Both $T$ and $N$ link to the same parent $L$, creating a **fork** at the same height.
 - A **Non-tailgater** is an honest block mined after a gap $T > \Delta$ since the previous block.
 
@@ -734,7 +702,7 @@ where $\Delta$ is the upper bound on network propagation delay (e.g., Bitcoin av
 > - Probability a block is a non-tailgater: $g = e^{-\alpha\Delta}$ (tailgater: $1-g$).
 > - By linearity of expectation, non-tailgaters are created at expected rate **$g\alpha$**, giving a lower bound on longest-chain growth and hence **Liveness** ($g\alpha > 0$).
 
-### Loners & Safety (Slides 12–15)
+### Loners & Safety
 > [!lemma] Lemma 5(ii) — Loners & Safety
 > A **loner** is an honest block that is the **only** honest block at its height (meaning it had a gap $> \Delta$ *both before and after* it).
 > - In expectation, the number of loners grows at rate **$g^2 \alpha$**.
@@ -748,7 +716,7 @@ $$g^2\alpha > \beta \quad \Longleftrightarrow \quad e^{-2\alpha\Delta}\alpha > \
 
 ![[DDS_35_13_safety_loners.png]]
 
-### Interpreting the Bound (Slides 15–17)
+### Interpreting the Bound
 This explains why **Bitcoin uses a large block interval (10 minutes)** relative to network delay $\Delta$:
 - When the block interval $1/\alpha \gg \Delta$, we have $\alpha\Delta \approx 0 \implies g = e^{-\alpha\Delta} \approx 1 \implies g^2 \approx 1$, recovering the ideal honest-majority threshold **$\alpha > \beta$** (50% fault tolerance).
 - If the block interval shrinks to be comparable to $\Delta$, $\alpha\Delta$ grows, $g^2$ drops sharply, and Nakamoto consensus's fault tolerance degrades rapidly.
@@ -759,9 +727,7 @@ This explains why **Bitcoin uses a large block interval (10 minutes)** relative 
 ---
 
 # 4. Smart Contracts: Beyond Transactions
-
-## 4.1 From Bitcoin to Ethereum: A State Machine (Slides 1–9)
-
+## 4.1 From Bitcoin to Ethereum: A State Machine
 While Bitcoin introduced decentralized value transfer using a UTXO ledger, **Ethereum** generalized the blockchain into a programmable **transaction-based state machine**:
 - The global ledger at time $t$ is represented by a **World State** $\sigma_t$.
 - Executing a valid transaction $T_i$ transitions the system deterministically to a new state $\sigma_{t+1}$.
@@ -775,8 +741,7 @@ The **World State** $\sigma$ is simply a mapping from **160-bit addresses** to *
 
 ---
 
-## 4.2 Accounts, Nonces & Address Derivation (Slides 10–16)
-
+## 4.2 Accounts, Nonces & Address Derivation
 Ethereum defines two types of accounts:
 1. **Externally Owned Account (EOA)**: controlled by a human/external actor via a **private key**; cannot contain EVM code.
 2. **Contract Account (CA)**: an autonomous object controlled by its **EVM code**; stores both immutable bytecode and persistent storage.
@@ -791,12 +756,12 @@ Every **Account State** contains four fields:
 
 ![[DDS_4_12_account_state.png]]
 
-### The Account Nonce (Slide 13)
+### The Account Nonce
 Unlike the old PoW mining nonce, the **account nonce** is a strictly sequential counter of outgoing transactions from an EOA, serving two critical purposes:
 1. **Ordering**: guarantees miners/validators execute a sender's transactions in exact order despite network delays.
 2. **Replay protection**: makes every transaction unique—an attacker cannot copy a signed transaction from the network and replay it to double-spend, because the network rejects any transaction reusing an already-executed nonce.
 
-### 160-Bit Addresses (Slides 15–16)
+### 160-Bit Addresses
 - An **EOA address** is derived from the rightmost 160 bits of the Keccak-256 hash of its **public key**.
 - A **Contract Account address** is deterministically derived from the **sender's address** and the **sender's nonce** at creation time.
 
@@ -804,8 +769,7 @@ Unlike the old PoW mining nonce, the **account nonce** is a strictly sequential 
 
 ---
 
-## 4.3 Transactions: Contract Creation & Message Calls (Slides 17–26)
-
+## 4.3 Transactions: Contract Creation & Message Calls
 A **transaction** is a cryptographically signed instruction submitted by an **external actor** (EOA) that triggers a state transition. There are two practical types:
 1. **Contract Creation** (`to = 0`): deploys a new Contract Account using `init` bytecode, which runs once to initialize storage and returns the runtime EVM code stored at the new address $N$.
 2. **Message Call**: sends ETH (`value`) and/or `input data` to an existing EOA or Contract Account, triggering its EVM code to execute and update storage/balances.
@@ -814,7 +778,7 @@ A **transaction** is a cryptographically signed instruction submitted by an **ex
 ![[DDS_4_20_contract_creation.png]]
 ![[DDS_4_23_message_call.png]]
 
-### Fields of an Ethereum Transaction (Slide 25)
+### Fields of an Ethereum Transaction
 - `nonce`: sender's transaction counter.
 - `gasPrice`: price per unit of gas (in wei/gwei) the sender is willing to pay.
 - `gasLimit`: maximum gas units the transaction may consume.
@@ -827,8 +791,7 @@ A **transaction** is a cryptographically signed instruction submitted by an **ex
 
 ---
 
-## 4.4 The World State & Modified Merkle Patricia Trie (Slides 27–35)
-
+## 4.4 The World State & Modified Merkle Patricia Trie
 How does Ethereum store the World State (`Address -> Account State`) and commit its root hash into each block header? A standard binary **Merkle Tree** is ill-suited because account balances and storage change constantly. Ethereum needs a **State Tree** that:
 1. Is **easy to edit** (frequent updates).
 2. Produces the **exact same root hash** for the same key-value set, **regardless of insertion order**.
@@ -848,14 +811,13 @@ To achieve this, Ethereum uses a **Modified Merkle Patricia Trie (MPT)**:
 
 ---
 
-## 4.5 Messages & The Ethereum Virtual Machine (EVM) (Slides 36–53)
-
-### Messages (Slides 36–38)
+## 4.5 Messages & The Ethereum Virtual Machine (EVM)
+### Messages
 A **Message** (`Data` bytes + `Value` in ETH) is passed between two accounts. Unlike a *transaction* (which only an external actor can sign and submit), a message can be triggered either by a transaction or internally **by EVM code** (a smart contract calling another contract), yielding four cases: `EOA -> EOA`, `EOA -> CA` (by transaction), and `CA -> EOA`, `CA -> CA` (by EVM code).
 
 ![[DDS_4_38_four_messages.png]]
 
-### EVM Architecture & Machine Space (Slides 39–52)
+### EVM Architecture & Machine Space
 The **Ethereum Virtual Machine (EVM)** is the sandboxed, deterministic, **stack-based** runtime environment that executes smart contract bytecode across every Ethereum node.
 
 ![[DDS_4_41_evm_arch.png]]
@@ -863,24 +825,23 @@ The **Ethereum Virtual Machine (EVM)** is the sandboxed, deterministic, **stack-
 Its machine space is divided into:
 - **Virtual ROM (immutable)**: holds the contract's **EVM bytecode** (e.g., `PUSH1 e0`, `PUSH1 02`, `EXP`, `CALLDATALOAD`, compiled to `0x60e060020a600035...`).
 - **Machine State (volatile, cleared after execution)**:
-  - **Program Counter (`PC`)** and **Gas available**.
-  - **Stack**: 256-bit words, max depth **1024 elements**; all operations act on the top 16 elements (`PUSH`, `POP`, `COPY`, `SWAP`, arithmetic).
-  - **Memory**: linear, byte-addressed volatile memory initialized to zero (`MSTORE`, `MSTORE8`, `MLOAD`).
+ - **Program Counter (`PC`)** and **Gas available**.
+ - **Stack**: 256-bit words, max depth **1024 elements**; all operations act on the top 16 elements (`PUSH`, `POP`, `COPY`, `SWAP`, arithmetic).
+ - **Memory**: linear, byte-addressed volatile memory initialized to zero (`MSTORE`, `MSTORE8`, `MLOAD`).
 - **World State (persistent, stored on-chain)**:
-  - **Account Storage**: persistent 256-bit-to-256-bit key-value store initialized to zero (`SSTORE`, `SLOAD`), the most expensive resource in gas.
+ - **Account Storage**: persistent 256-bit-to-256-bit key-value store initialized to zero (`SSTORE`, `SLOAD`), the most expensive resource in gas.
 
 ![[DDS_4_42_evm_space.png]]
 ![[DDS_4_52_evm_exec.png]]
 
-### Message Call Depth (Slide 53)
+### Message Call Depth
 A contract executing on the EVM can send a message call to another contract, spawning a nested EVM frame. To prevent infinite recursion or stack exhaustion, the **message call depth is strictly limited to $< 1024$ levels**.
 
 ![[DDS_4_53_call_depth.png]]
 
 ---
 
-## 4.6 Gas, Fees & Execution Costs (Slides 54–58)
-
+## 4.6 Gas, Fees & Execution Costs
 Because Ethereum is Turing-complete, we must prevent infinite loops and resource abuse (halting problem / DoS). Therefore, every EVM instruction consumes **Gas**—a unit measuring computational effort (analogous to *liters of fuel* for a trip from Rome to Milan), paid in ETH (analogous to *euros per liter*, quoted in **gwei** where $1\text{ gwei} = 10^{-9}\text{ ETH}$).
 
 - When an EOA submits a transaction, it supplies a `gasLimit` (`Gas supply`).
@@ -889,32 +850,31 @@ Because Ethereum is Turing-complete, we must prevent infinite loops and resource
 
 ![[DDS_4_55_gas_flow.png]]
 
-> [!example] Gas Fee Calculation (Pre-London Upgrade, Slide 58)
+> [!example] Gas Fee Calculation (Pre-London Upgrade)
 > Alice sends 1 ETH to Bob with `gasLimit = 21,000` units and `gasPrice = 200 gwei`:
 > $$\text{Total Fee} = 21{,}000 \times 200\text{ gwei} = 4{,}200{,}000\text{ gwei} = 0.0042\text{ ETH}$$
 > Alice's account is debited `1.0042 ETH`, Bob receives `1.0000 ETH`, and the miner receives `0.0042 ETH`.
 
 ---
 
-## 4.7 Compilation, Bytecode, ABI & Vulnerabilities (Slides 59–69)
-
-### Code Generation & EVM Layer (Slides 59–61)
+## 4.7 Compilation, Bytecode, ABI & Vulnerabilities
+### Code Generation & EVM Layer
 Developers write smart contracts in high-level languages (**Solidity**, **Vyper**, LLL) using IDEs like **Remix**, and compile them into **EVM bytecode**. Just as the JVM abstracts OS differences in Java, the EVM sits between the Ethereum node software (e.g., Geth) and the contract code so every node executes contracts identically.
 
 ![[DDS_4_59_code_gen.png]]
 ![[DDS_4_60_evm_layer.png]]
 
-### Bytecode vs. Contract ABI (Slides 62–67)
+### Bytecode vs. Contract ABI
 - **EVM Bytecode**: low-level machine-readable hex instructions deployed on-chain.
 - **Contract ABI (Application Binary Interface)**: a JSON specification defining the standard scheme to encode function calls (e.g., 4-byte function selector + ABI-encoded arguments, testable on `abi.hashex.org`) and decode return values. It enables **dApp-to-contract** and **contract-to-contract** interaction (e.g., calling `retrieve()` or `store(uint256 num)`).
-- **Testnets (Slide 64)**: public test networks allow developers to deploy and debug contracts using free test ETH before risking real funds on mainnet.
+- **Testnets**: public test networks allow developers to deploy and debug contracts using free test ETH before risking real funds on mainnet.
 
-### Smart Contract Vulnerabilities: Reentrancy (Slides 68–69)
+### Smart Contract Vulnerabilities: Reentrancy
 Because smart contracts are immutable once deployed and handle real financial value, bugs can be catastrophic. A classic example is **Reentrancy**: a malicious contract calls a victim contract's `withdraw()` function, and inside its fallback/receive function recursively re-enters `withdraw()` *before* the victim updates the caller's balance, draining the contract's funds.
 
 ![[DDS_4_68_reentrancy.png]]
 
-*(Slide 69 provides further developer references: Ethereum Execution APIs, `ethereumnodes.com`, and `etherscan.io`.)*
+*(Further developer references: Ethereum Execution APIs, `ethereumnodes.com`, and `etherscan.io`.)*
 
 
 
@@ -923,20 +883,18 @@ Because smart contracts are immutable once deployed and handle real financial va
 ---
 
 # 5. Overview on Capacity Planning (Lecture 22A)
-
-## 5.1 Dependability, SLAs, SLOs & SLIs (Slides 1–11)
-
+## 5.1 Dependability, SLAs, SLOs & SLIs
 Connecting back to the course roadmap (`DEP1–DEP6`), **DEP2 (Lecture 22A)** opens **Phase 2: Workload & Queueing Models**, focusing on how to quantify, monitor, and plan system capacity so that a distributed service remains dependable.
 
 Recall that a **correct service** is delivered only when the system satisfies its specification in both **functionality** and **performance**. To formalize performance expectations, providers and clients establish a hierarchy of service commitments:
 - **SLA (Service Level Agreement)** — *Promise*: the binding contractual agreement between client and provider (with financial or legal penalties if violated).
-  - *Example*: Guaranteeing **99.5% uptime per month** (with refunds if violated). In a 30-day month ($43{,}200\text{ minutes}$), the maximum allowed downtime is $0.5\% \times 43{,}200 = 216\text{ minutes}$.
+ - *Example*: Guaranteeing **99.5% uptime per month** (with refunds if violated). In a 30-day month ($43{,}200\text{ minutes}$), the maximum allowed downtime is $0.5\% \times 43{,}200 = 216\text{ minutes}$.
 - **SLO (Service Level Objective)** — *Objectives*: the specific quantitative targets the provider must achieve internally to honor the SLA.
 - **SLI (Service Level Indicator)** — *Measurement*: the actual measured performance numbers showing how well the provider performed.
 
 ![[DDS_DEP2_05_sla_slo_sli.png]]
 
-### SLA Life Cycle & Conceptual Measurement Model (Slides 7–11)
+### SLA Life Cycle & Conceptual Measurement Model
 Managing SLAs is a continuous **life cycle** involving definition, provisioning, **runtime monitoring**, violation detection, and adaptation. Within this monitoring pipeline, we distinguish:
 - **Measures**: raw collected data.
 - **Metrics**: quantitative descriptions of system behavior or performance.
@@ -946,7 +904,7 @@ Managing SLAs is a continuous **life cycle** involving definition, provisioning,
 ![[DDS_DEP2_08_conceptual_model.png]]
 ![[DDS_DEP2_09_measures_metrics_kpis.png]]
 
-Performance directly determines whether a service is perceived as "correct" because **users' expectations** vary depending on the application and even the specific interaction (Slide 10). Slide 11 illustrates typical SLA targets across domains:
+Performance directly determines whether a service is perceived as "correct" because **users' expectations** vary depending on the application and even the specific interaction. Typical SLA targets across domains include:
 - **Video streaming**: startup time ($95\%$ within $2\text{ s}$), rebuffering ($< 0.5\%$), availability ($99.9\%$).
 - **Web services**: availability ($99.95\%/\text{month}$), response time ($95\%$ within $300\text{ ms}$), error rate ($< 0.1\%$).
 - **VoIP / Video calls**: one-way latency ($< 150\text{ ms}$), jitter ($< 30\text{ ms}$), packet loss ($< 1\%$).
@@ -956,14 +914,13 @@ Performance directly determines whether a service is perceived as "correct" beca
 
 ---
 
-## 5.2 Evaluating Systems & Why Capacity Planning Matters (Slides 12–17)
-
+## 5.2 Evaluating Systems & Why Capacity Planning Matters
 There are two main ways to evaluate a system: **measuring** a live system (which assumes the system is already built and available for instrumentation) or **modeling** its relevant behaviors (analytical models or simulation) before or during deployment.
 
 ![[DDS_DEP2_12_ways_to_evaluate.png]]
 ![[DDS_DEP2_13_dependability_eval.png]]
 
-> [!definition] IT Capacity Planning (Slide 14)
+> [!definition] IT Capacity Planning
 > **IT Capacity Planning** consists in estimating the storage, hardware, software, and network infrastructure resources required over a future period to support service provisioning—or equivalently, predicting when service levels will be violated as workload grows and finding the most cost-effective way to delay saturation.
 
 Without proper capacity planning, organizations fall into one of two costly extremes:
@@ -977,42 +934,40 @@ Capacity planning is essential because it avoids financial losses, ensures custo
 
 ---
 
-## 5.3 Capacity Planning Methodology (Slides 18–25)
-
+## 5.3 Capacity Planning Methodology
 A structured **Capacity Planning Methodology** proceeds through environment analysis, workload/performance/cost modeling, and cost-performance trade-off evaluation to output concrete **Configuration**, **Investment**, and **Personnel** plans:
 
 ![[DDS_DEP2_18_cp_methodology.png]]
 
-1. **Understanding the Environment (Slide 19)**: Identify hardware (clients/servers), software (OS, middleware, applications), network connectivity/protocols, and SLA constraints.
-2. **Workload Model (Slide 20)**: Characterize the **workload**—the set of all inputs the system receives from its environment over a given period—and validate/calibrate it to forecast future demand.
-3. **Performance Model (Slides 21–23)**: Predicts output performance metrics (**response time**, **throughput**, **resource utilization**, **queue lengths**) from three classes of input parameters:
-   - **System parameters**: load-balancing disciplines, network protocols, max supported connections.
-   - **Resource parameters**: disk latency and transfer rate, network bandwidth, CPU speed.
-   - **Workload parameters**: divided into **workload intensity** (number of requests, active clients, burstiness) and **service demands** (CPU time per request, disk usage per request).
+1. **Understanding the Environment**: Identify hardware (clients/servers), software (OS, middleware, applications), network connectivity/protocols, and SLA constraints.
+2. **Workload Model**: Characterize the **workload**—the set of all inputs the system receives from its environment over a given period—and validate/calibrate it to forecast future demand.
+3. **Performance Model**: Predicts output performance metrics (**response time**, **throughput**, **resource utilization**, **queue lengths**) from three classes of input parameters:
+ - **System parameters**: load-balancing disciplines, network protocols, max supported connections.
+ - **Resource parameters**: disk latency and transfer rate, network bandwidth, CPU speed.
+ - **Workload parameters**: divided into **workload intensity** (number of requests, active clients, burstiness) and **service demands** (CPU time per request, disk usage per request).
 
 ![[DDS_DEP2_21_performance_model.png]]
 ![[DDS_DEP2_22_estimating_perf.png]]
 
-4. **Cost Model & Cost/Performance Analysis (Slides 24–25)**: Combine hardware, software, and telecommunication cost models with predicted performance across candidate scenarios, comparing ROI (Return on Investment) and business impact to choose the optimal plan.
+4. **Cost Model & Cost/Performance Analysis**: Combine hardware, software, and telecommunication cost models with predicted performance across candidate scenarios, comparing ROI (Return on Investment) and business impact to choose the optimal plan.
 
 ---
 
-## 5.4 Elasticity & Scalability (Slides 26–30)
-
+## 5.4 Elasticity & Scalability
 Modern cloud and distributed systems adapt to changing demand through **elasticity** and **scalability**:
 
-> [!definition] Elasticity (Slide 26)
+> [!definition] Elasticity
 > **Elasticity** is the degree to which a system can adapt to workload changes by provisioning and de-provisioning resources **autonomically**, so that available resources match current demand as closely as possible at each point in time.
 
 ![[DDS_DEP2_26_elasticity.png]]
 
-To evaluate how well an elastic controller tracks demand over a measurement period $T$, **Elasticity Metrics** (Slide 27) measure:
+To evaluate how well an elastic controller tracks demand over a measurement period $T$, **Elasticity Metrics** measure:
 - **Accuracy (or *inaccuracy*)**: sum of the areas of over-provisioning ($O$) and under-provisioning ($U$) over period $T$.
 - **Timing**: total time spent in over-provisioning ($B$) and under-provisioning ($A$) states over period $T$.
 
 ![[DDS_DEP2_27_elasticity_metrics.png]]
 
-> [!definition] Scalability (Slides 28–29)
+> [!definition] Scalability
 > **Scalability** is the property of a system to handle a growing amount of work. It can be achieved in two ways:
 > - **Vertical Scaling (Scale-Up)**: adding more power (CPU, RAM) to a single machine. *Pros*: less complex. *Cons*: hardware upgrade limits and **single point of failure**.
 > - **Horizontal Scaling (Scale-Out)**: adding more nodes/processes. *Pros*: no fixed limit on processes, **increased resilience and fault tolerance**. *Cons*: higher distributed complexity, and horizontal scaling does **not** automatically guarantee linear improvement in all performance metrics (due to coordination/communication overhead).
@@ -1022,17 +977,15 @@ To evaluate how well an elastic controller tracks demand over a measurement peri
 ---
 
 # 6. Modeling the Workload of a System (Lecture 22B)
-
-## 6.1 Workload Definition & Model Construction (Slides 1–8)
-
+## 6.1 Workload Definition & Model Construction
 A system's performance depends heavily on the characteristics of its load—specifically, the **arrival pattern** and the **service demands**.
 
-> [!definition] Workload & Workload Model (Slides 5–6)
+> [!definition] Workload & Workload Model
 > The **workload** of a system is the set of all inputs that the system receives from its environment during a given period of time.
 >
 > Because real-user environments are generally **not repeatable**, we observe real environments and build a **workload model**—an abstraction of the real system whose level of detail depends on the study's purpose (and should never be more complex than necessary).
 
-Workload models serve as inputs to analytical models, simulation models, and benchmarking experiments. Constructing a workload model typically follows **six steps** (Slide 7):
+Workload models serve as inputs to analytical models, simulation models, and benchmarking experiments. Constructing a workload model typically follows **six steps**:
 1. Specify the **point of view** (inside or outside the system).
 2. Choose the **parameters** that capture the most relevant workload characteristics.
 3. **Monitor** the system to collect raw performance data.
@@ -1042,13 +995,12 @@ Workload models serve as inputs to analytical models, simulation models, and ben
 
 ---
 
-## 6.2 Workload Characterization, Service Demands & Components (Slides 9–13)
-
+## 6.2 Workload Characterization, Service Demands & Components
 **Workload characterization** relies on experimental measurements collected while systems operate under real workloads. Each arriving request is processed by one or more system resources (**stations**), incurring specific **service demands** (e.g., database access, function call, CPU time, memory usage, or remote calls).
 
 ![[DDS_DEP3_10_service_demands.png]]
 
-Because arriving requests are often heterogeneous, we partition them into **workload components**—distinct units of work from external sources (e.g., read requests vs. transactions) whose requests share similar system demands. Each component is characterized by domain-specific parameters (Slide 12):
+Because arriving requests are often heterogeneous, we partition them into **workload components**—distinct units of work from external sources (e.g., read requests vs. transactions) whose requests share similar system demands. Each component is characterized by domain-specific parameters:
 - **Web workloads**: page properties, traffic properties, access patterns, user behavior.
 - **Shopping services**: business, session, function, and protocol levels.
 - **Online social networks**: user behavior, network structure/evolution, content propagation.
@@ -1059,29 +1011,27 @@ Because arriving requests are often heterogeneous, we partition them into **work
 
 ---
 
-## 6.3 Data Collection, Statistical Analysis & Clustering (Slides 14–22)
-
-### Collecting Measures (Slides 14–15)
+## 6.3 Data Collection, Statistical Analysis & Clustering
+### Collecting Measures
 - **Active monitoring**: injects artificial, controlled workloads onto a real infrastructure solely for measurement.
 - **Passive monitoring**: observes the infrastructure during normal operation under its actual workload.
 *(Note: monitoring itself introduces **overhead**, and because collected logs can become intractable, we select an appropriate **time window** and **sampling technique** while ensuring rare but significant workload components are still represented.)*
 
-### Statistical Analysis & Outliers (Slides 16–19)
+### Statistical Analysis & Outliers
 We summarize raw attributes using **descriptive statistics** (mean, median, range, variance, coefficient of variation, skewness, percentiles) and visual tools: **histograms**, **scatter plots** (highlighting correlations between attributes), and **box plots** (summarizing distributions).
 
 ![[DDS_DEP3_18_plots.png]]
 
 Special care is needed for **outliers** (components with atypical attribute values): they may reveal previously unknown phenomena worth investigating, or they may reflect anomalous operating conditions or measurement errors that should be discarded.
 
-### Identifying Components via Clustering (Slides 20–22)
+### Identifying Components via Clustering
 **Clustering** is an unsupervised technique that partitions heterogeneous workload observations into homogeneous groups (**clusters**) such that items within a cluster are similar and items across clusters are distinct. Each cluster can then be represented by its **centroid**. Common distance-based approaches (using Euclidean or Manhattan distance) include **centroid-based clustering** (e.g., **K-means**) and **hierarchical clustering**.
 
 ![[DDS_DEP3_21_clustering.png]]
 
 ---
 
-## 6.4 Arrival Patterns, Random Variables & Distributions (Slides 23–33)
-
+## 6.4 Arrival Patterns, Random Variables & Distributions
 For a single workload component, we characterize its **arrival pattern** by its **rate** (how fast requests arrive), **regularity** (time between occurrences), and **correlation** (whether inter-arrival times are independent or correlated). The **inter-arrival time** is the elapsed time between one arrival and the next.
 
 ![[DDS_DEP3_25_interarrival.png]]
@@ -1090,7 +1040,7 @@ Because real-world arrivals (e.g., e-commerce requests) are non-deterministic, w
 
 ![[DDS_DEP3_28_pdf.png]]
 
-### From Data to a Random Variable & Common PDFs (Slides 29–33)
+### From Data to a Random Variable & Common PDFs
 To move from raw measurements to a PDF:
 1. Sort the measured values (e.g., inter-arrival times) in increasing order.
 2. Partition the range into $k$ equal-width bins and count occurrences (**histogram**).
@@ -1099,7 +1049,7 @@ To move from raw measurements to a PDF:
 ![[DDS_DEP3_29_data_to_rv.png]]
 ![[DDS_DEP3_30_exponential.png]]
 
-Common continuous distributions used in workload and dependability modeling (Slides 31–32):
+Common continuous distributions used in workload and dependability modeling:
 - **Uniform**: rough first model when a quantity varies randomly in $[a, b]$ with little else known.
 - **Exponential**: inter-arrival times of independent arrivals at a constant rate (Poisson arrivals) and time-to-failure of equipment.
 - **Gamma**: time to complete a task (e.g., customer service or machine repair).
@@ -1112,13 +1062,11 @@ Common continuous distributions used in workload and dependability modeling (Sli
 
 ---
 
-## 6.5 Validation, Calibration, Forecasting & Benchmarking (Slides 34–37)
-
-- **Validation & Calibration (Slide 34)**: Both the **actual workload** and the **synthetic workload** (generated by our model) are fed into the system, and their measured outputs (response time, throughput, etc.) are compared. If the discrepancy is unacceptable, we loop back to **model calibration** until accuracy is satisfactory.
+## 6.5 Validation, Calibration, Forecasting & Benchmarking
+- **Validation & Calibration**: Both the **actual workload** and the **synthetic workload** (generated by our model) are fed into the system, and their measured outputs (response time, throughput, etc.) are compared. If the discrepancy is unacceptable, we loop back to **model calibration** until accuracy is satisfactory.
 
 ![[DDS_DEP3_34_validation_calibration.png]]
 
-- **Workload Forecasting (Slide 35)**: Predicts how workloads will evolve in the future by evaluating organizational trends, analyzing historical usage data, and mapping strategic/business plans into workload scenarios.
-- **Benchmarking (Slide 36)**: Running a standardized program or suite of operations designed to mimic a specific workload on a system or component to evaluate its relative performance.
+- **Workload Forecasting**: Predicts how workloads will evolve in the future by evaluating organizational trends, analyzing historical usage data, and mapping strategic/business plans into workload scenarios.
+- **Benchmarking**: Running a standardized program or suite of operations designed to mimic a specific workload on a system or component to evaluate its relative performance.
 
-*(References: Menascé & Almeida, Ch. 3 & 10; Law, "Simulation Modeling and Analysis", Ch. 6; Calzarossa et al., ACM CSUR 2016; R. Jain, "The Art of Computer Systems Performance Analysis".)*
