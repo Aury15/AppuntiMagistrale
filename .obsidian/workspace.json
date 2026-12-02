@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "93e9fd02af425379",
+        "id": "26e79d8a0f6d35b0",
         "type": "tabs",
         "children": [
           {
-            "id": "c215ce53b9279141",
+            "id": "47b843054a4e53f1",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -83,7 +83,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "f6cc322df633c375",
@@ -189,8 +190,10 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "c215ce53b9279141",
+  "active": "47b843054a4e53f1",
   "lastOpenFiles": [
+    "Dependable Distributed System/DDS part 2.md",
+    "Dependable Distributed System/Slide/DEP4. DDS-Lecture23-BUILDING A PERFORMANCE MODEL 1 – OPERATIONAL LAWS AND QUEUEING THEORY (1).pdf",
     "Dependable Distributed System/DDS Vitaletti.md",
     "30.11.2026.md",
     "Dependable Distributed System/Slide/DEP4. DDS-Lecture23-BUILDING A PERFORMANCE MODEL 1 – OPERATIONAL LAWS AND QUEUEING THEORY.pdf",
@@ -209,12 +212,10 @@
     "Introduction to DDS, Blockchain and Dependability.md",
     "Schema_Terapia.pdf",
     "Dependable Distributed System/Slide/DEP1. Intro DDS_ Blockchain and Dependability.pdf",
-    "Dependable Distributed System/DDS part 2.md",
     "immagini DS/slides",
     "Dependable Distributed System/Slide/4. Smart Contracts_ Beyond transactions.pdf",
     "Dependable Distributed System/Slide/2. Blockchain Tech ingredients.pdf",
     "Dependable Distributed System/Slide/3. Consensus.pdf",
-    "Dependable Distributed System/Slide/3.5 Safety and Liveness of Bitcoin (1).pdf",
     "Dependable Distributed System/Dependable distributed system.md",
     "Dependable Distributed System/DDS, per argomenti/Time in distributed system.md",
     "Dependable Distributed System/DDS, per argomenti/Modelling distributed system.md",
