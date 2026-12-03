@@ -19,6 +19,7 @@ tags:
 4. [[#4. Smart Contracts: Beyond Transactions]]
 5. [[#5. Overview on Capacity Planning (Lecture 22A)]]
 6. [[#6. Modeling the Workload of a System (Lecture 22B)]]
+7. [[#7. Building a Performance Model 1 — Operational Laws and Queueing Theory (Lecture 23)]]
 
 ---
 
@@ -1069,4 +1070,192 @@ Common continuous distributions used in workload and dependability modeling:
 
 - **Workload Forecasting**: Predicts how workloads will evolve in the future by evaluating organizational trends, analyzing historical usage data, and mapping strategic/business plans into workload scenarios.
 - **Benchmarking**: Running a standardized program or suite of operations designed to mimic a specific workload on a system or component to evaluate its relative performance.
+
+
+---
+
+# 7. Building a Performance Model 1 — Operational Laws and Queueing Theory (Lecture 23)
+
+## 7.1 Performance Evaluation & Modeling Overview
+
+Performance evaluation is needed throughout a computer system's entire life cycle:
+- **Design**: compare alternative architectures and choose the best one.
+- **Operation**: verify whether the running system meets targets or needs tuning.
+- **Maintenance**: compare candidate systems for a given workload.
+
+Measuring a system requires at least a **load generator** and a **monitor**, and is only possible if the system already exists. For new concepts, we rely on **analytical modeling** (formulas and computational algorithms: lower detail, less accurate, but very fast) or **simulation modeling** (executable programs simulating resources and dataflow: higher detail, but expensive to build, run, and validate). A good performance model takes **system**, **resource**, and **workload** parameters and predicts **response time**, **throughput**, **utilization**, and **queue length**.
+
+Performance can be viewed from two perspectives:
+- **User viewpoint**: time to obtain a service or waiting time before service begins.
+- **System viewpoint**: number of users served per unit time (throughput) or resource utilization.
+
+---
+
+## 7.2 Operational Laws (Valid for Every Performance Model)
+
+**Operational laws** are distribution-free mathematical identities that hold for *any* observed system over an observation interval $T$:
+- $A$: number of arrivals in $T$.
+- $C$: number of completions in $T$.
+- $B$: total **busy period** time in $T$ (time the server is actively processing requests).
+- $W$: total time spent in the system by all requests during $T$ (the area under the $n(t)$ curve, where $n(t)$ is the instantaneous number of requests in the system).
+
+From these measurable quantities, we define:
+- **Throughput**: $X = \dfrac{C}{T}$ (completions per unit time).
+- **Utilization**: $U = \dfrac{B}{T}$ (fraction of time the resource is busy; the resource with the highest utilization is the **bottleneck**).
+- **Average Service Time per completion**: $S = \dfrac{B}{C}$ (active server time per request, excluding queueing).
+- **Average Number of Requests in the system**: $N = \dfrac{W}{T}$.
+- **Average Response Time (or Residence Time)**: $R = \dfrac{W}{C}$ (waiting time + service time).
+
+> [!important] Fundamental Operational Laws
+> 1. **Utilization Law**:
+>    $$U = \frac{B}{T} = \frac{B}{C} \cdot \frac{C}{T} = S \cdot X$$
+> 2. **Little's Law**:
+>    $$N = \frac{W}{T} = \frac{W}{C} \cdot \frac{C}{T} = R \cdot X$$
+> 3. **Stability Condition**: For queue lengths and response times to remain finite over the long run, the arrival rate $\lambda$ cannot exceed the maximum service rate:
+>    $$\lambda \le \frac{1}{S}$$
+
+![[DDS_DEP4_17_utilization_law.png]]
+![[DDS_DEP4_18_little_law_area.png]]
+![[DDS_DEP4_21_little_law.png]]
+
+### Why Queueing Occurs & Capacity Operating Points
+Even when the average arrival rate is below the server's capacity ($\lambda < 1/S$), **non-determinism (randomness) in inter-arrival times** and **service times** (characterized by rate, regularity, and correlation) causes requests to bunch up and form queues.
+
+![[DDS_DEP4_26_det_interarrival.png]]
+![[DDS_DEP4_27_rand_interarrival.png]]
+
+For capacity planning, we distinguish:
+- **Nominal capacity**: maximum achievable throughput under ideal conditions (often with unacceptably high response time).
+- **Usable capacity**: maximum throughput achievable without exceeding a specified response-time limit.
+- **Optimal operating point (the "knee")**: the knee of the throughput/response-time curve, beyond which adding load yields minimal extra throughput while response time shoots up rapidly.
+
+![[DDS_DEP4_29_nominal_usable_cap.png]]
+
+---
+
+## 7.3 Queueing Theory & the M/M/1 Queue
+
+Because concurrent requests contend for finite shared resources (CPUs, disks, network links, locks), waiting lines build up and computer systems are naturally modeled as **networks of queues**.
+
+![[DDS_DEP4_31_queueing_network.png]]
+
+### Single Open Queue — M/M/1
+An **M/M/1** queue models a single-server station with an infinite queue and a single homogeneous class of requests:
+- **Arrivals (M)**: memoryless **Poisson process** with rate $\lambda$ (exponentially distributed inter-arrival times, mean $1/\lambda$).
+- **Service (M)**: load-independent **exponential** service times with rate $\mu$ (mean service time $S = 1/\mu$).
+- **Servers (1)**: one server; infinite capacity; FIFO discipline.
+- **Traffic intensity / Utilization**: $\rho = \dfrac{\lambda}{\mu} = \lambda S$. Under stability ($\rho < 1$), throughput equals arrival rate ($X = \lambda$).
+
+### Birth–Death Markov Chain & Closed-Form Solution
+Modeling the number of jobs $n$ in the M/M/1 system as a **birth–death Markov chain** (with arrival rate $\lambda$ going $n \to n+1$ and service rate $\mu$ going $n+1 \to n$), **local balance** (*flow into state $n$ = flow out of state $n$*) gives:
+$$\lambda P_n = \mu P_{n+1} \implies P_{n+1} = \rho P_n \implies P_n = \rho^n P_0$$
+Normalizing $\sum_{n=0}^{\infty} P_n = 1$ yields $P_0 = 1 - \rho$, so the steady-state distribution is geometric:
+$$P_n = (1 - \rho)\rho^n$$
+Taking the expectation $N = \sum_{n=0}^{\infty} n P_n$ and applying Little's Law ($R = N/\lambda$):
+$$N = \frac{\rho}{1 - \rho} = \frac{\lambda}{\mu - \lambda}, \qquad R = \frac{N}{\lambda} = \frac{1}{\mu - \lambda} = \frac{S}{1 - U}$$
+
+![[DDS_DEP4_36_mm1_markov.png]]
+![[DDS_DEP4_37_local_balance.png]]
+![[DDS_DEP4_38_mm1_summary.png]]
+
+---
+
+## 7.4 Kendall's Notation & Multi-Server Queues (M/M/k)
+
+**Kendall's notation** classifies single queues using 3 to 6 fields:
+$$A / S / c \,[/ k \,[/ p]] \,[/ Q]$$
+- **$A$**: arrival process distribution (e.g., $M$ = Markovian/Exponential, $D$ = Deterministic, $G$ = General).
+- **$S$**: service time distribution.
+- **$c$**: number of parallel servers.
+- **$k$**: maximum system capacity (queue + servers; default $\infty$).
+- **$p$**: population size (default $\infty$).
+- **$Q$**: service discipline (default FIFO).
+
+![[DDS_DEP4_41_kendall.png]]
+
+In an **M/M/k** queue, $k$ identical servers (each with rate $\mu$) share a single common queue; an arriving job only waits if all $k$ servers are busy (with queueing probability $P_Q$).
+
+![[DDS_DEP4_43_mmk.png]]
+
+### Comparing Server Organizations: FDM vs. M/M/1 vs. M/M/k
+Suppose we have total service capacity $k\mu$ and arrival rate $\lambda$, organized in three ways:
+1. **Frequency-Division Multiplexing (FDM)**: $k$ separate queues, each with rate $\mu$ and arrival rate $\lambda/k$:
+   $$\mathbb{E}[T]^{\text{FDM}} = \frac{1}{\mu - \lambda/k} = \frac{k}{k\mu - \lambda}$$
+2. **Single Fast Server (M/M/1)**: one queue with one server of rate $k\mu$:
+   $$\mathbb{E}[T]^{\text{M/M/1}} = \frac{1}{k\mu - \lambda} = \frac{1}{k\mu(1-\rho)}$$
+3. **Shared Multi-Server (M/M/k)**: one queue feeding $k$ servers of rate $\mu$ each:
+   $$\mathbb{E}[T]^{\text{M/M/k}} = \frac{P_Q}{k\mu(1-\rho)} + \frac{1}{\mu}$$
+
+![[DDS_DEP4_44_server_orgs.png]]
+![[DDS_DEP4_45_comparing_orgs.png]]
+
+**Key comparisons:**
+- **FDM is strictly worse than M/M/1** ($\text{FDM} > \text{M/M/1}$): one server in FDM can sit idle while another has a long queue.
+- **Low load** ($\rho \to 0, P_Q \to 0$): **M/M/1 is $k$ times faster than M/M/k** because processing time dominates queueing.
+- **High load** ($\rho \to 1$): queueing dominates, and **$\mathbb{E}[T]^{\text{M/M/k}} \approx \mathbb{E}[T]^{\text{M/M/1}} + \frac{k-1}{k\mu}$** (essentially a single $k\mu$ queue plus a constant residual service term).
+
+![[DDS_DEP4_46_mmk_approx.png]]
+![[DDS_DEP4_48_comparing_plot.png]]
+
+### Why M/M/k Prevails in the Real World
+Despite M/M/1's lower latency at low load, real distributed systems use **M/M/k** (horizontal scaling) for five practical reasons:
+1. **Heavy-tailed service times**: avoids **Head-of-Line (HoL) blocking**, where one huge "elephant" job stalls hundreds of tiny jobs on a single server.
+2. **Fault tolerance & availability**: eliminates the single point of failure (losing 1 of $k$ servers degrades capacity gracefully).
+3. **Hardware scaling limits**: CPU thermal/power walls make $k$ commodity servers far cheaper/feasible than one $k\times$-faster core.
+4. **Energy efficiency**: idle servers can be powered down under low load.
+5. **Non-preemptive parallelism**: single-threaded sequential requests run concurrently across $k$ servers without complex parallelization.
+
+---
+
+## 7.5 Queueing Networks: Open Jackson & Closed Networks
+
+Real systems consist of interconnected stations (**queueing networks**). In an **Open Jackson Network** (composed of M/M/k queues with probabilistic routing), **Jackson's Theorem** allows **piecewise (product-form) analysis**: each queue $i$ can be analyzed independently, and network-wide metrics are obtained by composition.
+
+![[DDS_DEP4_49_queuing_networks.png]]
+
+### Visits, Service Demand & Residence Time
+Because requests may visit a station $i$ zero, one, or multiple times (according to routing probabilities $p$), we define for each station $i$:
+- **Visit ratio ($V_i$)**: average number of visits a request makes to station $i$ during its stay in the network ($X_i = \lambda \cdot V_i$).
+- **Service Demand ($D_i$)**: total active service time required at station $i$ across all visits:
+  $$D_i = V_i \cdot S_i$$
+- **Response Time ($R_i$)**: average time spent in queue $i$ *per single visit*.
+- **Residence Time ($R'_i$)**: total average time spent at queue $i$ across *all visits* during a request's stay in the network:
+  $$R'_i = V_i \cdot R_i = \frac{D_i}{1 - U_i}$$
+
+![[DDS_DEP4_51_visits.png]]
+![[DDS_DEP4_52_service_demand.png]]
+![[DDS_DEP4_54_resp_res_serv_dem.png]]
+
+### Operational Laws & Network Indices in Open Jackson Networks
+For each single-server station $i$ (or adapted for M/M/k when $V_i \neq 1$):
+- **Utilization**: $U_i = X_i \cdot S_i = \lambda \cdot V_i \cdot S_i = \lambda \cdot D_i$
+- **Average jobs at station $i$**: $N_i = \dfrac{U_i}{1 - U_i} = R'_i \cdot \lambda$
+- **Response time per visit**: $R_i = \dfrac{S_i}{1 - U_i}$
+- **Residence time**: $R'_i = V_i \cdot R_i = \dfrac{D_i}{1 - U_i}$
+
+Summing across all stations gives the **network-wide performance indices** (and Little's Law holds system-wide: $N = R \cdot \lambda$):
+$$N = \sum_i N_i, \qquad R = \sum_i R'_i$$
+*(Note: system response time $R$ is the sum of **residence times** $R'_i$, not per-visit response times $R_i$!)*
+
+![[DDS_DEP4_55_little_util_visits.png]]
+![[DDS_DEP4_56_net_indices_N.png]]
+![[DDS_DEP4_57_net_indices_R.png]]
+![[DDS_DEP4_58_jackson_single_q.png]]
+
+### Bottleneck Identification, Multi-Class & Closed Networks
+- **Bottleneck Identification**: Since every queue must satisfy $U_i = \lambda D_i \le 1$, the station with the **largest service demand $\max_i D_i$** saturates first and caps the maximum sustainable arrival rate:
+  $$\lambda \le \frac{1}{\max_i D_i}$$
+
+![[DDS_DEP4_59_bottleneck.png]]
+
+- **Multiple Classes**: If arrivals for each workload class $r$ are exponentially distributed with rate $\lambda_r$ and per-class service demands $D_{i,r}$, classes can still be analyzed almost independently (summing utilizations across classes at each station).
+- **Closed Networks**: Model a **finite population** of $M$ request sources, where each source submits a request, waits for the response, and spends an average **think time $Z$** before submitting the next request.
+
+![[DDS_DEP4_60_multiclass.png]]
+![[DDS_DEP4_61_closed_network.png]]
+
+Finally, just like workload models, the **performance model** undergoes **validation and calibration** against real system measurements until its predictions match reality within acceptable tolerances.
+
+![[DDS_DEP4_62_perf_validation.png]]
+
 
