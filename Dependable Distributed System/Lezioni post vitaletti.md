@@ -10,7 +10,7 @@ tags:
   - Consistency
 ---
 
-# CAP Theorem & Distributed Storage (Lecture 29)
+# CAP Theorem & Distributed Storage 
 
 ## Table of Contents
 1. [[#1. From Centralized to Distributed Storage]]
