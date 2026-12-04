@@ -32,4 +32,12 @@ For every algorithm we have two type of property:
 - **Safety property**: that ensure that the algorithm does not do anything wrong;
 - **Liveness property**: that ensure that something good happens.
 Then we have the failure model. We have different type of failure:
-- **Crash stop:** the process that crash never recover
+- **Crash stop:** the process crashes at time t and never recovers.
+- **Crash recovery**: the process crashes but it recovers.
+- **Eavesdropping:** the process leaks information obtained in to an outside entity.
+- **Byzantine:** the process may deviate arbitrarily by its algorithm.
+
+A process is called *faulty* if it crashes as some time t during the execution. 
+A process is called *correct* if it never crashes.
+
+We want to build algorithm that work despite the fault. So we want an algorithm that has fault tolerance. **Fault tolerance** means designing an algorithm that works despite faults, by assuming that at most $f$ of the $N$ processes are faulty. The relation between $f$ and $N$ is called resilience that means: an upper bound $f$ means that any number of processes up to $f$ may fail. 
