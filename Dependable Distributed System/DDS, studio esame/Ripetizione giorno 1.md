@@ -22,4 +22,7 @@ I can model a distributed system using a **system model**, so I have to describe
 
 The algorithms are written in pseudo-code. The algorithm is a set of event. In these algorithms we have some components:
 - **Upon event**: this is an event handler, it trigger the subsequent code block if the event is received. 
-- **Component**: the instance responb handle 
+- **Component**: the instance responsible for handling the event.
+- **Attributes**: carry event parameters.
+- **Event name**: specifies the type of action. 
+- **Upon condition**

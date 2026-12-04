@@ -49,8 +49,7 @@
               "title": "Ripetizione giorno 1"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -219,11 +218,11 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "0ef3a961d91951d6",
+  "active": "71f79a6e484ac400",
   "lastOpenFiles": [
-    "Dependable Distributed System/Dependable distributed system.md",
-    "Dependable Distributed System/DDS, studio esame/Ripetizione giorno 1.md",
     "Significati.md",
+    "Dependable Distributed System/DDS, studio esame/Ripetizione giorno 1.md",
+    "Dependable Distributed System/Dependable distributed system.md",
     "Dependable Distributed System/DDS, studio esame/Piano di Studio DDS (8 Gennaio).md",
     "Dependable Distributed System/DDS part 2.md",
     "Dependable Distributed System/DDS, per argomenti/Abstracting communication.md",
