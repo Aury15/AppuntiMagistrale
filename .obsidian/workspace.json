@@ -49,7 +49,8 @@
               "title": "Ripetizione giorno 1"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -218,10 +219,11 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "71f79a6e484ac400",
+  "active": "0ef3a961d91951d6",
   "lastOpenFiles": [
-    "Dependable Distributed System/DDS, studio esame/Ripetizione giorno 1.md",
     "Dependable Distributed System/Dependable distributed system.md",
+    "Dependable Distributed System/DDS, studio esame/Ripetizione giorno 1.md",
+    "Altro/CV_Aurora_Di_Giovanna.pdf",
     "Significati.md",
     "Dependable Distributed System/DDS, studio esame/Piano di Studio DDS (8 Gennaio).md",
     "Dependable Distributed System/DDS part 2.md",
@@ -230,7 +232,6 @@
     "Dependable Distributed System/DDS, per argomenti/Modelling distributed system.md",
     "Dependable Distributed System/DDS, per argomenti/Time in distributed system.md",
     "Dependable Distributed System/DDS, per argomenti/Distributed system.md",
-    "Altro/CV_Aurora_Di_Giovanna.pdf",
     "Altro",
     "Altro/Biglietto_Compleanno_Papa_61_Goldrake.pdf",
     "Altro/Biglietto_Compleanno_Papa_61_Goldrake.png",
@@ -264,7 +265,6 @@
     "Dependable Distributed System/Dependable distributed system 1.md",
     "Cybersecurity/Lesson 9 - AES.md",
     "Cybersecurity/Lezione 8.md",
-    "Cybersecurity/Lesson 6 - Block ciphers and DES.md",
-    "Cybersecurity/Lesson 7 - Finite Fields.md"
+    "Cybersecurity/Lesson 6 - Block ciphers and DES.md"
   ]
 }

@@ -26,3 +26,10 @@ The algorithms are written in pseudo-code. The algorithm is a set of event. In t
 - **Attributes**: carry event parameters.
 - **Event name**: specifies the type of action. 
 - **Upon condition**
+
+$\Pi$ denotes the set of processes. Another set that goes from $1$ to $N$ gives each process a unique index. In the code the process named "self" is the one that execute the process. Processes can communicate by exchanging messages over links. Also the messages has a unique index. 
+For every algorithm we have two type of property:
+- **Safety property**: that ensure that the algorithm does not do anything wrong;
+- **Liveness property**: that ensure that something good happens.
+Then we have the failure model. We have different type of failure:
+- **Crash stop:** the process that crash never recover
