@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "976c604b53d28068",
+        "id": "6dfb693d22b3ed6e",
         "type": "tabs",
         "children": [
           {
-            "id": "0113471190d5191e",
+            "id": "71f79a6e484ac400",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -35,8 +35,7 @@
               "title": "Ripetizione giorno 1"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -204,8 +203,9 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "0ef3a961d91951d6",
+  "active": "71f79a6e484ac400",
   "lastOpenFiles": [
+    "Significati.md",
     "Dependable Distributed System/Dependable distributed system.md",
     "Dependable Distributed System/DDS, studio esame/Ripetizione giorno 1.md",
     "Dependable Distributed System/DDS, studio esame/Piano di Studio DDS (8 Gennaio).md",
@@ -216,7 +216,6 @@
     "Dependable Distributed System/DDS, per argomenti/Time in distributed system.md",
     "Dependable Distributed System/DDS, per argomenti/Distributed system.md",
     "Altro/CV_Aurora_Di_Giovanna.pdf",
-    "Senza nome.md",
     "Altro",
     "Altro/Biglietto_Compleanno_Papa_61_Goldrake.pdf",
     "Altro/Biglietto_Compleanno_Papa_61_Goldrake.png",
