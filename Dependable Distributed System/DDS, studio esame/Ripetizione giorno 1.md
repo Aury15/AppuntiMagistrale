@@ -18,3 +18,8 @@ Then we have the properties of a dependable distributed system:
 11. Scalability: the system keep running well if the number of resources changes.
 12. Fault tolerance.
 13. Concurrency: multiple access to the shared resources.
+I can model a distributed system using a **system model**, so I have to describe in an abstracted way the actors of the system, how they communicate, and what can go wrong. Then I have to create the d**istributed abstraction**, so the protocol or algorithm that solves the current problem on the system model, and this type of algorithm has a specification, so what guarantee. And then we have the **implementation/deployment** of this algorithm, so the translation on real code like Java, C++. 
+
+The algorithms are written in pseudo-code. The algorithm is a set of event. In these algorithms we have some components:
+- **Upon event**: this is an event handler, it trigger the subsequent code block if the event is received. 
+- **Component**: the instance responb handle 
