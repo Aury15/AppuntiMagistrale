@@ -4,24 +4,39 @@
     "type": "split",
     "children": [
       {
-        "id": "03a6253c428a85bd",
+        "id": "976c604b53d28068",
         "type": "tabs",
         "children": [
           {
-            "id": "a3ea2e7696fa2de1",
+            "id": "0113471190d5191e",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dependable Distributed System/Lezioni post vitaletti.md",
+                "file": "Dependable Distributed System/Dependable distributed system.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Lezioni post vitaletti"
+              "title": "Dependable distributed system"
+            }
+          },
+          {
+            "id": "0ef3a961d91951d6",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Dependable Distributed System/DDS, studio esame/Ripetizione giorno 1.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Ripetizione giorno 1"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -189,9 +204,23 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "e085b63d3534c645",
+  "active": "0ef3a961d91951d6",
   "lastOpenFiles": [
-    "Dependable Distributed System/Piano di Studio DDS (8 Gennaio).md",
+    "Dependable Distributed System/Dependable distributed system.md",
+    "Dependable Distributed System/DDS, studio esame/Ripetizione giorno 1.md",
+    "Dependable Distributed System/DDS, studio esame/Piano di Studio DDS (8 Gennaio).md",
+    "Dependable Distributed System/DDS part 2.md",
+    "Dependable Distributed System/DDS, per argomenti/Abstracting communication.md",
+    "Dependable Distributed System/DDS, per argomenti/Logical Clocks and Distributed Mutual Exclusion.md",
+    "Dependable Distributed System/DDS, per argomenti/Modelling distributed system.md",
+    "Dependable Distributed System/DDS, per argomenti/Time in distributed system.md",
+    "Dependable Distributed System/DDS, per argomenti/Distributed system.md",
+    "Altro/CV_Aurora_Di_Giovanna.pdf",
+    "Senza nome.md",
+    "Altro",
+    "Altro/Biglietto_Compleanno_Papa_61_Goldrake.pdf",
+    "Altro/Biglietto_Compleanno_Papa_61_Goldrake.png",
+    "Dependable Distributed System/Lezioni post vitaletti.md",
     "Dependable Distributed System/EserciziBonomi/EsamiPassati/2017-01-09.pdf",
     "Dependable Distributed System/EserciziBonomi/EsamiPassati/2017-07-20.pdf",
     "Dependable Distributed System/EserciziBonomi/EsamiPassati/2017-09-18.pdf",
@@ -199,30 +228,18 @@
     "Dependable Distributed System/EserciziBonomi/EsamiPassati/2018-02-09.pdf",
     "Dependable Distributed System/EserciziBonomi/EsamiPassati/2018-06-14.pdf",
     "Dependable Distributed System/EserciziBonomi/EsamiPassati/2018-07-06.pdf",
-    "Dependable Distributed System/EserciziBonomi/EsamiPassati/2016-06-17.pdf",
-    "Dependable Distributed System/EserciziBonomi/EsamiPassati",
-    "Dependable Distributed System/EserciziBonomi/Exercises 1.pdf",
-    "immagini DS/slides/DDS_L29_47_version_vectors.png",
-    "immagini DS/slides/DDS_L29_42_partition_detection.png",
-    "immagini DS/slides/DDS_L29_41_partition_mgmt.png",
-    "immagini DS/slides/DDS_L29_38_consistency_latency.png",
-    "immagini DS/slides/DDS_L29_34_cap_normal_vs_partition.png",
-    "immagini DS/slides/DDS_L29_23_cap_triangle.png",
-    "immagini DS/slides/DDS_L29_22_cap_proof.png",
-    "immagini DS/slides/DDS_L29_18_active_replication.png",
-    "immagini DS/slides/DDS_L29_17_passive_replication.png",
-    "immagini DS/slides/DDS_L29_12_replication_model.png",
-    "Dependable Distributed System/Dependable distributed system.md",
-    "Dependable Distributed System/Lezioni post vitaletti.md",
+    "Dependable Distributed System/immagini DS/slides/DDS_L29_47_version_vectors.png",
+    "Dependable Distributed System/immagini DS/slides/DDS_L29_42_partition_detection.png",
+    "Dependable Distributed System/immagini DS/slides/DDS_L29_41_partition_mgmt.png",
+    "Dependable Distributed System/immagini DS/slides/DDS_L29_38_consistency_latency.png",
+    "Dependable Distributed System/immagini DS/slides/DDS_L29_34_cap_normal_vs_partition.png",
+    "Dependable Distributed System/immagini DS/slides/DDS_L29_23_cap_triangle.png",
+    "Dependable Distributed System/immagini DS/slides/DDS_L29_22_cap_proof.png",
+    "Dependable Distributed System/immagini DS/slides/DDS_L29_18_active_replication.png",
+    "Dependable Distributed System/immagini DS/slides/DDS_L29_17_passive_replication.png",
     "Dependable Distributed System/DDS Vitaletti.md",
-    "Dependable Distributed System/DDS part 2.md",
     "30.11.2026.md",
     "Introduction to DDS, Blockchain and Dependability.md",
-    "Dependable Distributed System/DDS, per argomenti/Time in distributed system.md",
-    "Dependable Distributed System/DDS, per argomenti/Modelling distributed system.md",
-    "Dependable Distributed System/DDS, per argomenti/Logical Clocks and Distributed Mutual Exclusion.md",
-    "Dependable Distributed System/DDS, per argomenti/Distributed system.md",
-    "Dependable Distributed System/DDS, per argomenti/Abstracting communication.md",
     "Dependable Distributed System/Dependable distributed system 1 1.md",
     "2026-11-19.md",
     "Dependable Distributed System/Dependable distributed system 1 1 1.md",
@@ -234,8 +251,6 @@
     "Cybersecurity/Lesson 9 - AES.md",
     "Cybersecurity/Lezione 8.md",
     "Cybersecurity/Lesson 6 - Block ciphers and DES.md",
-    "Cybersecurity/Lesson 7 - Finite Fields.md",
-    "Cybersecurity/Lesson 5 - Classic cryptography.md",
-    "Cybersecurity/Lesson 3 - E-mail security.md"
+    "Cybersecurity/Lesson 7 - Finite Fields.md"
   ]
 }
