@@ -47,4 +47,4 @@ We want to build algorithm that work despite the fault. So we want an algorithm 
 Every pair of processes are connected by a bidirectional link. We have three type of links:
 - Stubborn links
 - Perfect links
-- Fair-loss links
+- Fair-loss links: message can get lost, but if it is continuously re-transmitted, under certain condition then the message i
