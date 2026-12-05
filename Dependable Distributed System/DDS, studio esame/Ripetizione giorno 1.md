@@ -55,3 +55,5 @@ The time is important in distributed system, but why? Is important because many 
 2. Data consistency: for example we save some data twice because we didn't update using a correct timing;
 3. Double processing avoidance: two processes for an error time can process the same thing at the same time.
 So ordering events is fundamental.
+
+A distributed system is composed by $\Pi={p_1, ..., p_n}$ processes. Every process has a state $s_i$, there is no shared memory and every process has  
