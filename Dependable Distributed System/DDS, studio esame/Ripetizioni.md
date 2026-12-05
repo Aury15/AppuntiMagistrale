@@ -71,4 +71,7 @@ We have some definitions:
 On a single machine every processes reads the exact same hardware clock, so the timestamps reflect the real execution order without delays. On a different machines you have two ways to try to give processes a common clock, but both fail:
 1. One central master clock, think: a process asks the master server what time is it, but the request and the reply both need time, so when the process get the answer it's not the ex act time it asked.
 2. Each machine can read its own quarts clock oscillator, but even if you set them to the exact same value at the startup, every clocks has its own clock drift or/and clock skew. 
-So, a single shared clock is impossible, so we can periodically run a clock synchronization algorithm, so each machine can adjusts its local physical clock. But we can never have zero error on the synchronization, but this type of algorithm can guarantee a bounded synchronization error $\epsilon$.   
+So, a single shared clock is impossible, so we can periodically run a clock synchronization algorithm, so each machine can adjusts its local physical clock. But we can never have zero error on the synchronization, but this type of algorithm can guarantee a bounded synchronization error $\epsilon$. So, the difference, between two clock at a time $t$ its at most $\epsilon$. 
+We have two type of synchronization:
+- **Internal synchronization**:
+- **External synchronization**: 
