@@ -57,3 +57,6 @@ The time is important in distributed system, but why? Is important because many 
 So ordering events is fundamental.
 
 A distributed system is composed by $\Pi={p_1, ..., p_n}$ processes. Every process has a state $s_i$, there is no shared memory and every process runs on a single machine. The state $s_i$ includes all the value maintained by $p_i$.
+Each process can generate event, we have two type of event:
+- Internal event: this event change the internal state $s_i$ of the process;
+- External event: send/ receive messages
