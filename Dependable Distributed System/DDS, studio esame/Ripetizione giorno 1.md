@@ -50,4 +50,5 @@ Every pair of processes are connected by a bidirectional link. We have three typ
 - Fair-loss links: Messages can get lost, but if a message is continuously re-transmitted, under certain conditions it is delivered.
 
 # Ripetizione giorno 2
-The time is important in distributed system, but why? Is important because many algorithm 
+The time is important in distributed system, but why? Is important because many algorithm depends on time and we have many problem related to the time:
+1. Authentication: for example if we have to authenticate our self with a token, we have a range of time
