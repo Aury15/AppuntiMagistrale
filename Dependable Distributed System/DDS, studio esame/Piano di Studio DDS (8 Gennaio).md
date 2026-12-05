@@ -49,6 +49,7 @@ ritmo: 3-4 ore/giorno
 ## Fase 1 — Modulo 1: Sistemi Distribuiti (4 – 15 dicembre, 12 giorni)
 
 - [x] **Gio 4 dic:** Introduzione, Dependability, Modello di sistema e astrazione della comunicazione (`Dependable distributed system.md` fino a *Abstracting communication*)
+- [ ] Poco del time
 - [ ] **Ven 5 dic:** Tempo fisico e logico, Logical Clocks (Lamport, Vector Clocks) e Mutual Exclusion (`Time in distributed systems`, `Logical Clocks...`) + inizia `Exercises 1.pdf` / [[Scheda 1]]
 - [ ] **Sab 6 dic:** Coordinator, Token e Quorum Algorithms per Mutual Exclusion + completa `Exercises 1.pdf`
 - [ ] **Dom 7 dic:** Failure Detection & Leader Election + inizia `Exercises 2.pdf`
