@@ -51,4 +51,5 @@ Every pair of processes are connected by a bidirectional link. We have three typ
 
 # Ripetizione giorno 2
 The time is important in distributed system, but why? Is important because many algorithm depends on time and we have many problem related to the time:
-1. Authentication: for example if we have to authenticate our self with a token, we have a range of time
+1. Authentication: for example if we have to authenticate our self with a token, we have a range of time. If the time isn't accurate then we have problem;
+2. Data consistency: for example we save some data twice because we 
