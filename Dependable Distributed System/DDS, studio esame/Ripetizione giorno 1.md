@@ -53,4 +53,5 @@ Every pair of processes are connected by a bidirectional link. We have three typ
 The time is important in distributed system, but why? Is important because many algorithm depends on time and we have many problem related to the time:
 1. Authentication: for example if we have to authenticate our self with a token, we have a range of time. If the time isn't accurate then we have problem;
 2. Data consistency: for example we save some data twice because we didn't update using a correct timing;
-3. Double processing avoidance: two p
+3. Double processing avoidance: two processes for an error time can process the same thing at the same time.
+So ordering events is fundamental.
