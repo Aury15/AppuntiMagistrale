@@ -69,4 +69,5 @@ We have some definitions:
 - **Global history**: $H =  \bigcup_{i=1}^n h_i$ 
 
 On a single machine every processes reads the exact same hardware clock, so the timestamps reflect the real execution order without delays. On a different machines you have two ways to try to give processes a common clock, but both fail:
-1. One central master clock, think: a process asks the master server what time is it, but the request and the reply both need time, so when the process get the answer it's not the exact time he asked
+1. One central master clock, think: a process asks the master server what time is it, but the request and the reply both need time, so when the process get the answer it's not the ex act time it asked.
+2. Each machine can read its own quarts clock o
