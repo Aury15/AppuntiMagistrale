@@ -74,4 +74,4 @@ On a single machine every processes reads the exact same hardware clock, so the 
 So, a single shared clock is impossible, so we can periodically run a clock synchronization algorithm, so each machine can adjusts its local physical clock. But we can never have zero error on the synchronization, but this type of algorithm can guarantee a bounded synchronization error $\epsilon$. So, the difference, between two clock at a time $t$ its at most $\epsilon$. 
 We have two type of synchronization:
 - **Internal synchronization**:
-- **External synchronization**: Let D be the synchronization bound and S the external source, like UTC. Clocks $C_i$  $\forall i = 1, ..., N$ are externally synchronized with a time source S if |$S(t) - C_i(t)$| < D
+- **External synchronization**: Let D be the synchronization bound and S the external source, like UTC. Clocks $C_i$  $\forall i = 1, ..., N$ are externally synchronized with a time source S if |$S(t) - C_i(t)$| < D.+
