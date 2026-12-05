@@ -68,3 +68,4 @@ We have some definitions:
 - **Partial local history**: $h_1^m = e_1^1, ... e_1^m$
 - **Global history**: $H =  \bigcup_{i=1}^n h_i$ 
 
+On a single machine every processes reads the exact same hardware clock, so the timestamps reflect the real execution order without delays. On a different machines you have two ways to try to give 
