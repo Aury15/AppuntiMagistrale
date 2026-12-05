@@ -1,3 +1,4 @@
+# Ripetizione giorno 1
 A distributed system is a piece of software that ensure that a collection of computers appears to the user like a only one single coherent system. 
 A distributed system is characterized by:
 - A single coherent system, where coherent means that it behaves to the user's expectations;
@@ -66,3 +67,4 @@ We have some definitions:
 - **Local history**: $history(p_1) = h_1 = <e_1^1, e_1^2, e_1^3, e_1^4, e_1^5, e_1^6>$ 
 - **Partial local history**: $h_1^m = e_1^1, ... e_1^m$
 - **Global history**: $H =  \bigcup_{i=1}^n h_i$ 
+
