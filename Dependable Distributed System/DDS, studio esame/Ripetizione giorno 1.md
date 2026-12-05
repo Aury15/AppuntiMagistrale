@@ -48,3 +48,5 @@ Every pair of processes are connected by a bidirectional link. We have three typ
 - Stubborn links: they guarantee continuous re-transmission of message until they are delivered, so the same message can be received multiple times. 
 - Perfect links: They ensure that messages are delivered reliably, without duplication and without creating non-existent messages.
 - Fair-loss links: Messages can get lost, but if a message is continuously re-transmitted, under certain conditions it is delivered.
+
+# Ripetizione giorno 2
