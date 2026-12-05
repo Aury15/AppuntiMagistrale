@@ -20,7 +20,7 @@ Then we have the properties of a dependable distributed system:
 6. Fault tolerance.
 7. Concurrency: multiple access to the shared resources.
 8. 
-I can model a distributed system using a **system model**, so I have to describe in an abstracted way the actors of the system, how they communicate, and what can go wrong. Then I have to create the d**istributed abstraction**, so the protocol or algorithm that solves the current problem on the system model, and this type of algorithm has a specification, so what guarantee. And then we have the **implementation/deployment** of this algorithm, so the translation on real code like Java, C++. 
+I can model a distributed system using a **system model**, so I have to describe in an abstracted way the actors of the system, how they communicate, and what can go wrong. Then I have to create the **distributed abstraction**, so the protocol or algorithm that solves the current problem on the system model, and this type of algorithm has a specification, so what guarantee. And then we have the **implementation/deployment** of this algorithm, so the translation on real code like Java, C++. 
 
 The algorithms are written in pseudo-code. The algorithm is a set of event. In these algorithms we have some components:
 - **Upon event**: this is an event handler, it trigger the subsequent code block if the event is received. 
@@ -43,3 +43,6 @@ A process is called *faulty* if it crashes as some time t during the execution.
 A process is called *correct* if it never crashes.
 
 We want to build algorithm that work despite the fault. So we want an algorithm that has fault tolerance. **Fault tolerance** means designing an algorithm that works despite faults, by assuming that at most $f$ of the $N$ processes are faulty. The relation between $f$ and $N$ is called resilience that means: an upper bound $f$ means that any number of processes up to $f$ may fail. 
+
+Every pair of processes are connected by a bidirectional link. We have three type of links:
+- Stubborn 
