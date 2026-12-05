@@ -76,3 +76,4 @@ We have two type of synchronization:
 - **Internal synchronization**: Let D be the synchronization bound, all the processes synchronize their clock $C_i$ between them. Let $C_i, C_j$ be the clocks at processes $p_i, p_j$. Clocks are internally synchronized in a time interval $I$ if |$C_i(t) - C_j$| < D $\forall i, j = 1, ..., N$. 
 - **External synchronization**: Let D be the synchronization bound and S the external source, like UTC. Clocks $C_i$  $\forall i = 1, ..., N$ are externally synchronized in a time interval $I$ with a time source S if |$S(t) - C_i(t)$| < D.
 
+Internally synchronized clock are not necessar
