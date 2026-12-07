@@ -153,4 +153,6 @@ How it works:
 - Then $p_i$ insert its request into the queue $Q$. 
 - When a process $p_j$ receives the request message form $p_i$ insert the request into its local queue $Q$ and immediately replies with an $ACK$ (acknownedgment which carries $p_j$ updated logical clock). 
 - Then $p_i$ can enter in the Critical Section **only if** three conditions are simultaneously true: 
-	- Its request is at the
+	- Its request is at the top of the queue, so it has the smallest timestamp of all the pending request;
+	- $p_i$ already received an ACK from all other processes;
+	- The timestamps of received ACKs are strictly greater than the timestamp of its own request
