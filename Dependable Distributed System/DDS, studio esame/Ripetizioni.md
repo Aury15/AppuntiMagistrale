@@ -149,4 +149,5 @@ We have some algorithms and methods for the mutual exclusion, the first one is t
 - A local logical clock counter $ck$ 
 - A local request queue $Q$, in which all requests for access to the CS are stored in chronological order. 
 How it works:
-- When a process $p_i$ want to enter in the critical section, it sends a request, so increase its own logical clock
+- When a process $p_i$ want to enter in the critical section, it sends a request, so increase its own logical clock. The request contain its ID and its timestamp. 
+- 
