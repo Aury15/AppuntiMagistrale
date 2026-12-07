@@ -158,4 +158,5 @@ How it works:
 	- The timestamps of received ACKs are strictly greater than the timestamp of its own request.
 - **Relase():** $p_i$ removes its request from $Q$ and sends $relase$ to everyone so they remove it from their $Q$. 
 This algorithm has two property of **fairness**:
-\- 
+1. Absence of starvation: request are processed strictly in the chronological order established by the logical clock;
+2. Mutual exclusion: two processes are quaranteed never to enter 
