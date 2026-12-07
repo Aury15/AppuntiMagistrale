@@ -134,4 +134,5 @@ We can save the logical clock using a vector called vector clock. This vector ha
 - **Receiving:** $V_i[j] = max(ts[j], V_i[j])$. 
 ![[Ripetizioni-1796641580879.webp|546]]We have some properties of vector clocks:
 - **Equality:** $V = V' \iff V[j] = V'[j]$ 
-- **Less than or equal**: $V \min$
+- **Less than or equal**: $V \leq V' \iff V[j] \leq V'[j]$ 
+- **Causal precedence:** $$
