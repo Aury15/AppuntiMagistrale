@@ -135,4 +135,8 @@ We can save the logical clock using a vector called vector clock. This vector ha
 ![[Ripetizioni-1796641580879.webp|546]]We have some properties of vector clocks:
 - **Equality:** $V = V' \iff V[j] = V'[j]$ 
 - **Less than or equal**: $V \leq V' \iff V[j] \leq V'[j]$ 
-- **Causal precedence:** $$
+- **Causal precedence:** the event associated with V happened before event associated with V' $\iff$ $V < V' \iff (V \leq V') \land (V \neq V')$ 
+	-   Equivalently, expressed in components:
+  $\forall i = 1 \dots N, \quad V'[i] \ge V[i]$
+  $\exists i \in \{1 \dots N\} \mid V'[i] > 
+- 
