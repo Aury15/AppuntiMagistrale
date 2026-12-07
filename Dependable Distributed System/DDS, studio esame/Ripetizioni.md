@@ -155,4 +155,5 @@ How it works:
 - Then $p_i$ can enter in the Critical Section **only if** three conditions are simultaneously true: 
 	- Its request is at the top of the queue, so it has the smallest timestamp of all the pending request;
 	- $p_i$ already received an ACK from all other processes;
-	- The timestamps of received ACKs are strictly greater than the timestamp of its own request
+	- The timestamps of received ACKs are strictly greater than the timestamp of its own request.
+- **Relase():** $p_i$ removes its request from $Q$ and sends $relase$ to e
