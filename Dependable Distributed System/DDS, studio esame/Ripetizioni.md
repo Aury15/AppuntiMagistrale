@@ -143,4 +143,4 @@ We can save the logical clock using a vector called vector clock. This vector ha
 ![[Ripetizioni-1796641869664.webp|487x354]]In distributed system the processes don't share memory, they only communicate by sending messages. If multiple processes want to use a shared resource or want to enter in the **critical section** (CS) we need a protocol. Processes need to access resources exclusively. The mutual exclusion problem involves designing a coordination mechanism that allows processes to access it in a safe and orderly manner. The mutual exclusion has some property:
 1. **Mutual exclusion (safety):** at most one process is in the CS at any time;
 2. **No deadlock:** if any processes want to enter, someone eventually gets in;
-3. 
+3. **No-starvation (Fairness):** every process that asks to enter eventually gets its turn.
