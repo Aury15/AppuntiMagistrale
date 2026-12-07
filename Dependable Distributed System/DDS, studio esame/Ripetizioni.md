@@ -144,3 +144,5 @@ We can save the logical clock using a vector called vector clock. This vector ha
 1. **Mutual exclusion (safety):** at most one process is in the CS at any time;
 2. **No deadlock:** if any processes want to enter, someone eventually gets in;
 3. **No-starvation (Fairness):** every process that asks to enter eventually gets its turn.
+
+We have some algorithms and methods for the mutual exclusion, the first one is the 
