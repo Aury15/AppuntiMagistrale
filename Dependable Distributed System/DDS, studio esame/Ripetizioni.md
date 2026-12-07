@@ -147,4 +147,4 @@ We can save the logical clock using a vector called vector clock. This vector ha
 
 We have some algorithms and methods for the mutual exclusion, the first one is the Lamport's algorithm. This algorithm uses scalar logical timestamps, each process $p_i$ maintains two fundamental structures: 
 - A local logical clock counter $ck$ 
-- A
+- A local request queue $Q$, in which all requests for access to the CS are stored in chronological order. 
