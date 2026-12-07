@@ -129,3 +129,4 @@ The logical clock Is introduced by lamport, Is a software that increase monotica
 
 ## Ripetizione giorno 4 
 
+We can save the logical clock using a vector called vector clock. This vector has length $N$. Each process $p_i$ maintains a vector clock $V_i$. Vector clock allows nodes to order events in happens-before just
