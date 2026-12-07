@@ -161,4 +161,5 @@ This algorithm has two property of **fairness**:
 1. Absence of starvation: request are processed strictly in the chronological order established by the logical clock;
 2. Mutual exclusion: two processes are guaranteed never to enter the CS at the same time. 
 
-Then we have the Ricart-Agrawala's algorithm that is an evolution and optimization of the Lamport's algorithm. So we need to study the difference: Lamport requires sending request, ack and relase message separately, ricart
+Then we have the Ricart-Agrawala's algorithm that is an evolution and optimization of the Lamport's algorithm. So we need to study the difference: Lamport requires sending request, ack and relase message separately, ricart-agrawala merges the ACK and RELASE messages into a single message called **reply**. How it works:
+- $p
