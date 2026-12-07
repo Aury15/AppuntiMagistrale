@@ -140,4 +140,4 @@ We can save the logical clock using a vector called vector clock. This vector ha
 	  $\forall i = 1 \dots N, \quad V'[i] \ge V[i]$
 	  $\exists i \in \{1 \dots N\} \mid V'[i] > V[i]$
 
-![[Ripetizioni-1796641869664.webp|487x354]]
+![[Ripetizioni-1796641869664.webp|487x354]]In distributed system the processes don't share memory, they only communicate by sending messages. If multiple processes want to use a shared resource or want to enter in te c
