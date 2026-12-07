@@ -162,4 +162,4 @@ This algorithm has two property of **fairness**:
 2. Mutual exclusion: two processes are guaranteed never to enter the CS at the same time. 
 
 Then we have the Ricart-Agrawala's algorithm that is an evolution and optimization of the Lamport's algorithm. So we need to study the difference: Lamport requires sending request, ack and relase message separately, ricart-agrawala merges the ACK and RELASE messages into a single message called **reply**. How it works:
-- $p
+- $p_i$ sends the request to all the processes (sending timestamp and its own ID). It waits until it gets 
