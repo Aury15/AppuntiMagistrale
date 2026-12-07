@@ -145,4 +145,6 @@ We can save the logical clock using a vector called vector clock. This vector ha
 2. **No deadlock:** if any processes want to enter, someone eventually gets in;
 3. **No-starvation (Fairness):** every process that asks to enter eventually gets its turn.
 
-We have some algorithms and methods for the mutual exclusion, the first one is the 
+We have some algorithms and methods for the mutual exclusion, the first one is the Lamport's algorithm. This algorithm uses scalar logical timestamps, each process $p_i$ maintains two fundamental structures: 
+- A local logical clock counter $ck$ 
+- A
