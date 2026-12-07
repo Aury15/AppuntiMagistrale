@@ -157,3 +157,5 @@ How it works:
 	- $p_i$ already received an ACK from all other processes;
 	- The timestamps of received ACKs are strictly greater than the timestamp of its own request.
 - **Relase():** $p_i$ removes its request from $Q$ and sends $relase$ to everyone so they remove it from their $Q$. 
+This algorithm has two property of **fairness**:
+\- 
