@@ -153,4 +153,4 @@ How it works:
 - Then $p_i$ insert its request into the queue $Q$. 
 - When a process $p_j$ receives the request message form $p_i$ insert the request into its local queue $Q$ and immediately replies with an $ACK$ (acknownedgment which carries $p_j$ updated logical clock). 
 - Then $p_i$ can enter in the Critical Section **only if** three conditions are simultaneously true: 
-	- 
+	- Its request is at the
