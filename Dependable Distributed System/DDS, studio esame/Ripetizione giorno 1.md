@@ -41,3 +41,8 @@ A process is called *faulty* if it crashes as some time t during the execution.
 A process is called *correct* if it never crashes.
 
 We want to build algorithm that work despite the fault. So we want an algorithm that has fault tolerance. **Fault tolerance** means designing an algorithm that works despite faults, by assuming that at most $f$ of the $N$ processes are faulty. The relation between $f$ and $N$ is called resilience that means: an upper bound $f$ means that any number of processes up to $f$ may fail. 
+Every pair of process is connected by a bidirectional link. We have three type of links:
+1. **Fair-loss links**: messages can get lost, but if a message is continuously re-transmitted, under certain condition it is delivered. 
+2. **Stubborn links**:  They guarantee continuous re-transmission of messages until they are delivered, so the same message can be received multiple times.
+3. **Perfect links**: They ensure that messages are delivered reliably, without duplication and without creating non-existent messages.
+
