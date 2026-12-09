@@ -266,11 +266,11 @@ Single Point of Failure (SPOF): If the coordinator crashes, the entire system st
 $$
 \begin{aligned}
 &\textbf{Init:} \\
-&\quad \text{state} := \text{idle}; && \text{// Process is initially not in or requesting the critical section} \\
-&\quad \text{coordinator} := \text{getCoordinatorId()}; \\
+&\quad \text{state} := \text{idle}; && \text{// the process is in an "idle state" because does not need the resource } \\
+&\quad \text{coordinator} := \text{getCoordinatorId()}; && \text{//  the process locates and stores the identifier of coordinator} \\
 & \\
 &\textbf{upon event } \text{request}() \textbf{ do} \\
-&\quad \text{state} := \text{waiting}; \\
+&\quad \text{state} := \text{waiting}; && \text{//  the process } \\
 &\quad \text{trigger } \text{pp2pSend}(\text{REQ}, i) \text{ to coordinator}; \\
 & \\
 &\textbf{upon event } \text{pp2pDeliver}(\text{GRANT\_CS}) \textbf{ do} \\
