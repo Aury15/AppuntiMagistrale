@@ -266,7 +266,7 @@ Single Point of Failure (SPOF): If the coordinator crashes, the entire system st
 $$
 \begin{aligned}
 &\textbf{Init:} \\
-&\quad \text{state} := \text{idle}; \\
+&\quad \text{state} := \text{idle}; && \text{// Process is initially not in or requesting the critical section} \\
 &\quad \text{coordinator} := \text{getCoordinatorId()}; \\
 & \\
 &\textbf{upon event } \text{request}() \textbf{ do} \\
