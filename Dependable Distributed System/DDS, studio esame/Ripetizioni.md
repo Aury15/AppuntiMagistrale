@@ -295,12 +295,12 @@ $$
 & \\
 &\textbf{when } \text{pending} \neq \emptyset \land \text{current\_in\_CS} = \bot \text{ do} \\
 &\quad \text{candidate} := \text{select\_process}(\text{pending}); && \text{// select a process from the waiting list, in FIFO order} \\
-&\quad \text{pending} := \text{pending} \setminus \{\text{candidate}\}; && \text{// } \\
-&\quad \text{current\_in\_CS} := \text{candidate}; \\
-&\quad \text{trigger } \text{pp2pSend}(\text{GRANT\_CS}) \text{ to candidate}; \\
+&\quad \text{pending} := \text{pending} \setminus \{\text{candidate}\}; && \text{// Removes the selected one from the waiting list} \\
+&\quad \text{current\_in\_CS} := \text{candidate}; && \text{// assigns the resource to the candidate} \\
+&\quad \text{trigger } \text{pp2pSend}(\text{GRANT\_CS}) \text{ to candidate}; && \text{// sends the authorization message directly to that process} \\
 & \\
 &\textbf{upon event } \text{pp2pDeliver}(\text{REL}, j) \text{ from } p_j \textbf{ do} \\
-&\quad \textbf{if } \text{current\_in\_CS} = j \textbf{ then} \\
+&\quad \textbf{if } \text{current\_in\_CS} = j \textbf{ then} && \text{//  verifies that the } \\
 &\quad \quad \text{current\_in\_CS} := \bot;
 \end{aligned}
 $$
