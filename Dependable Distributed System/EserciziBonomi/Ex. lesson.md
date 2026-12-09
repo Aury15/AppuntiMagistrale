@@ -31,3 +31,18 @@ Upon event pp2pDeliver (UNSUB, T, $s_j$)
 
 
 2. How many crash 
+
+
+esercizio sui byzant: parlando della fifo delivery ogni processo corretto deve consegnare m1 prima di m2 (se sono stati broadcatstati) e un processo bizantino puo dire ok faccio broadcast prima m1 e poi m2 ma metto delle sequence number diverse a m1 metto m,3 e ad m2 metto m,1 così viene inviato prima m2 e tutti i processi sono sbagliati. 
+
+
+
+ex3:
+
+Sequence operations:
+- $ADD(1)p_{1}$
+- $GET_{2}() \rightarrow {1}_{p_{3}}$
+- $GET_{3}() \rightarrow {1}_{p_{3}}$ fino a qua diventa no legal
+- $REMOVE(1)_{p_{1}}$ 
+- $ADD(3)_{p_{1}}$
+- $GET_{4}()_{p_{2}} \rightarrow {3}$
