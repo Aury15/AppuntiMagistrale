@@ -204,3 +204,5 @@ The second one is the **quorum-based**. The core idea is: each process $p_{i}$ a
 	- If $p_{k}$ hasn't given its **vote** to anyone else, it sends ok() to $p_{i}$ that is its vote. 
 	- If already gave its **vote** to someone else, it puts $p_{i}$'s request in a local queue and waits.
 - Once $p_{i}$ collects all the "ok()" it **enters** the CS.
+- When $p_{i}$ exits the CS, it sends **release** to all processes in the $V_{i}$ voting set, freeing their votes for the next process in their queue. 
+
