@@ -201,4 +201,6 @@ We have a disadvantage: The token continues to cycle incessantly, consuming netw
 The second one is the **quorum-based**. The core idea is: each process $p_{i}$ asks permission only to a smaller subset of processes called its quorum (or voting set) $Q_{i}$. The *intersection* between any two sets is never empty: $V_i \cap V_j \neq \emptyset$ and every $p_{i}$ is part of its own voting set. All sets have the same size $|V_i| = K$. How it works:
 - When $p_{i}$ wants to enter the CS, sends a **request** only to the processes in its own quorum $V_{i}$ (can I call it also $Q_{i}$)
 - Each process $p_{k}$ in $V_{i}$ acts like a mini-coordinator with 1 vote:
-	- If $p_{k}$ hasn't given its vote to anyone else, it sends ok() to $p_{i}$ that is its vote. 
+	- If $p_{k}$ hasn't given its **vote** to anyone else, it sends ok() to $p_{i}$ that is its vote. 
+	- If already gave its **vote** to someone else, it puts $p_{i}$'s request in a local queue and waits.
+- Once $p_{i}$ collects all the "ok()" it **enters** the CS.
