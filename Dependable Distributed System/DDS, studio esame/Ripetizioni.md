@@ -270,12 +270,12 @@ $$
 &\quad \text{coordinator} := \text{getCoordinatorId()}; && \text{//  the process locates and stores the identifier of coordinator} \\
 & \\
 &\textbf{upon event } \text{request}() \textbf{ do} \\
-&\quad \text{state} := \text{waiting}; && \text{//  the process } \\
-&\quad \text{trigger } \text{pp2pSend}(\text{REQ}, i) \text{ to coordinator}; \\
+&\quad \text{state} := \text{waiting}; && \text{//  the process changes its state to "waiting" } \\
+&\quad \text{trigger } \text{pp2pSend}(\text{REQ}, i) \text{ to coordinator}; && \text{//  sends a pp2p request to the coordinator, knowing its ID} \\
 & \\
 &\textbf{upon event } \text{pp2pDeliver}(\text{GRANT\_CS}) \textbf{ do} \\
-&\quad \text{state} := \text{CS}; \\
-&\quad \text{trigger } \text{ok}(); \\
+&\quad \text{state} := \text{CS}; && \text{// the process enter in the critical section state} \\
+&\quad \text{trigger } \text{ok}();  && \text{// notifies the  } \\
 & \\
 &\textbf{upon event } \text{release}() \textbf{ do} \\
 &\quad \text{state} := \text{idle}; \\
