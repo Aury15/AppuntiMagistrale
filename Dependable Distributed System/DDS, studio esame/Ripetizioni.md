@@ -279,7 +279,7 @@ $$
 & \\
 &\textbf{upon event } \text{release}() \textbf{ do} \\
 &\quad \text{state} := \text{idle}; && \text{//  returns to the idle state} \\
-&\quad \text{trigger } \text{pp2pSend}(\text{REL}, i) \text{ to coordinator}; && \text{// sends a release mess to the coordinator to notify that it has fr } \\
+&\quad \text{trigger } \text{pp2pSend}(\text{REL}, i) \text{ to coordinator}; && \text{// sends a release mess to the coordinator to notify that it has free the cs } \\
 \end{aligned}
 $$
 
