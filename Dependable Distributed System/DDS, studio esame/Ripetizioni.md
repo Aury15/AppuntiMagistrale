@@ -167,5 +167,6 @@ Then we have the Ricart-Agrawala's algorithm that is an evolution and optimizati
 	- Otherwise $p_j$ immediately sends reply;
 - Then we have the **release** when $p_i$ exits the CS, it sends REPLY to everyone waiting in its queue Q.
 
-## Ripetizione giorno 5
-
+## Ripetizione giorno 5 
+We have three other method to ask to enter in the CS.
+The first one is the token based (or token ring).
