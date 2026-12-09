@@ -174,4 +174,5 @@ The first one is the token based (or token ring). The core idea of this method i
 2. Passing the token: when $p_i$ receives the token:
 	1. If $p_{i}$ does not want to enter the critical section it forwards the token to its neighbor $p_{i \text{ mod } n}$ .  Every $p_{i}$ has a local variable where is stored the name of its neighbor.
 	2. If $p_{i}$ wants to enter in the critical section it holds the token, enters the CS, does its work and then forwards the token to its neighbor.
+Generally, when a $p_{i}$ wants a token  
 	
