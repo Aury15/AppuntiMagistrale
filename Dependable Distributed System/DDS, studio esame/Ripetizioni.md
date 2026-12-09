@@ -206,3 +206,5 @@ The second one is the **quorum-based**. The core idea is: each process $p_{i}$ a
 - Once $p_{i}$ collects all the "ok()" it **enters** the CS.
 - When $p_{i}$ exits the CS, it sends **release** to all processes in the $V_{i}$ voting set, freeing their votes for the next process in their queue. 
 The **mutual exclusion is guaranteed** because $p_{k}$ has only one vote, it can say ok() to either some $p_{i}$ or $p_{j}$. 
+**Deadlock is possible** if $p_i$ gets some votes, $p_j$ gets other votes, and they wait on each other (requires extra rules, like timestamp-ordered queues or `INQUIRE`/`YIELD` messages in Maekawa's algorithm, to prevent deadlock).
+
