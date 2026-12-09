@@ -291,11 +291,11 @@ $$
 &\quad \text{current\_in\_CS} := \bot; && \text{// a variable that keeps track of which process is currently in the CS, initially empty} \\
 & \\
 &\textbf{upon event } \text{pp2pDeliver}(\text{REQ}, j) \text{ from } p_j \textbf{ do} \\
-&\quad \text{pending} := \text{pending} \cup \{p_j\}; 
+&\quad \text{pending} := \text{pending} \cup \{p_j\}; && \text{//  takes the req of pj and adds it to the queue} \\
 & \\
 &\textbf{when } \text{pending} \neq \emptyset \land \text{current\_in\_CS} = \bot \text{ do} \\
-&\quad \text{candidate} := \text{select\_process}(\text{pending}); \\
-&\quad \text{pending} := \text{pending} \setminus \{\text{candidate}\}; \\
+&\quad \text{candidate} := \text{select\_process}(\text{pending}); && \text{// select a process from the waiting list, in FIFO order} \\
+&\quad \text{pending} := \text{pending} \setminus \{\text{candidate}\}; && \text{// } \\
 &\quad \text{current\_in\_CS} := \text{candidate}; \\
 &\quad \text{trigger } \text{pp2pSend}(\text{GRANT\_CS}) \text{ to candidate}; \\
 & \\
