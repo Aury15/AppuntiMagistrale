@@ -172,7 +172,27 @@ We have three other method to ask to enter in the CS.
 The first one is the token based (or token ring). The core idea of this method is: instead of asking everyone for permission, there is a single special message called "token" circulating around a logical ring of processes (From $p_1$ to $p_n$ to $p_1$ again). Who holds the token can enter in the critical section. How it works:
 1. Initialization: one process starts with the token;
 2. Passing the token: when $p_i$ receives the token:
-	1. If $p_{i}$ does not want to enter the critical section it forwards the token to its neighbor $p_{i \text{ mod } n}$ .  Every $p_{i}$ has a local variable where is stored the name of its neighbor.
+	1. If $p_{i}$ does not want to enter the critical section it forwards the token to its neighbor $p_{i+1 \text{ mod } n}$ .  Every $p_{i}$ has a local variable where is stored the name of its neighbor.
 	2. If $p_{i}$ wants to enter in the critical section it holds the token, enters the CS, does its work and then forwards the token to its neighbor.
 Generally, when a $p_{i}$ wants a token it enters in the waiting state and waits. When the token arrives the process notify with ok() and then release() the token and it passes to the next node.
-	
+
+$$
+\begin{aligned}
+&\textbf{Init:} \\
+&\quad \text{state} := \text{idle}; \\
+&\quad \text{next} := p_{(i+1) \bmod N}; \\
+&\quad \textbf{if } \text{self} = p_0 \textbf{ then} \\
+&\quad \quad \text{trigger } \text{pp2pSend}(\text{TOKEN}) \text{ to next};; \\
+&\textbf{upon event } \text{request}() \textbf{ do} \\
+&\quad \text{state} := \text{waiting}; \\
+&\textbf{upon event } \text{pp2pDeliver}(\text{TOKEN}) \textbf{ do} \\
+&\quad \textbf{if } \text{state} = \text{waiting} \textbf{ then} \\
+&\quad \quad \text{state} := \text{CS}; \\
+&\quad \quad \text{trigger } \text{ok}(); \\
+&\quad \textbf{else} \\
+&\quad \quad \text{trigger } \text{pp2pSend}(\text{TOKEN}) \text{ to next};; \\
+&\textbf{upon event } \text{release}() \textbf{ do} \\
+&\quad \text{state} := \text{idle}; \\
+&\quad \text{trigger } \text{pp2pSend}(\text{TOKEN}) \text{ to next};;
+\end{aligned}
+$$
