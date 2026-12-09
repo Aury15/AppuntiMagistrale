@@ -168,7 +168,7 @@ Then we have the Ricart-Agrawala's algorithm that is an evolution and optimizati
 - Then we have the **release** when $p_i$ exits the CS, it sends REPLY to everyone waiting in its queue Q.
 
 ## Ripetizione giorno 5 
-We have three other method to ask to enter in the CS.
+We have three other method to ask to enter in the CS. We are in the same situations as before: async, one resource, pp-links.
 The first one is the token based (or token ring). The core idea of this method is: instead of asking everyone for permission, there is a single special message called "token" circulating around a logical ring of processes (From $p_1$ to $p_n$ to $p_1$ again). Who holds the token can enter in the critical section. How it works:
 1. Initialization: one process starts with the token;
 2. Passing the token: when $p_i$ receives the token:
