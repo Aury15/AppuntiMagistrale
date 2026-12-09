@@ -275,11 +275,11 @@ $$
 & \\
 &\textbf{upon event } \text{pp2pDeliver}(\text{GRANT\_CS}) \textbf{ do} \\
 &\quad \text{state} := \text{CS}; && \text{// the process enter in the critical section state} \\
-&\quad \text{trigger } \text{ok}();  && \text{// notifies the  } \\
+&\quad \text{trigger } \text{ok}();  && \text{// notifies the local application that can proceed } \\
 & \\
 &\textbf{upon event } \text{release}() \textbf{ do} \\
-&\quad \text{state} := \text{idle}; \\
-&\quad \text{trigger } \text{pp2pSend}(\text{REL}, i) \text{ to coordinator};
+&\quad \text{state} := \text{idle}; && \text{//  returns to the idle state} \\
+&\quad \text{trigger } \text{pp2pSend}(\text{REL}, i) \text{ to coordinator}; && \text{// sends a release mess to the coordinator to notify that it has fr } \\
 \end{aligned}
 $$
 
