@@ -198,4 +198,4 @@ $$
 $$
 We have a disadvantage: The token continues to cycle incessantly, consuming network resources and bandwidth even when no process is interested in accessing the CS. **Mutual exclusion guaranteed** because we have only one token. **No starvation guaranteed** because the token visits every process in the ring in order. 
 
-
+The second one is the **quorum-based**. The 
