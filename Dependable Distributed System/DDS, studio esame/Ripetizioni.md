@@ -287,11 +287,11 @@ $$
 $$
 \begin{aligned}
 &\textbf{Init:} \\
-&\quad \text{pending} := \emptyset; \\
-&\quad \text{current\_in\_CS} := \bot; \\
+&\quad \text{pending} := \emptyset; && \text{// initialize the queue to empty set} \\
+&\quad \text{current\_in\_CS} := \bot; && \text{// a variable that keeps track of which process is currently in the CS, initially empty} \\
 & \\
 &\textbf{upon event } \text{pp2pDeliver}(\text{REQ}, j) \text{ from } p_j \textbf{ do} \\
-&\quad \text{pending} := \text{pending} \cup \{p_j\}; \\
+&\quad \text{pending} := \text{pending} \cup \{p_j\}; 
 & \\
 &\textbf{when } \text{pending} \neq \emptyset \land \text{current\_in\_CS} = \bot \text{ do} \\
 &\quad \text{candidate} := \text{select\_process}(\text{pending}); \\
