@@ -166,3 +166,6 @@ Then we have the Ricart-Agrawala's algorithm that is an evolution and optimizati
 - When $p_j$ **receives** the request if it is in the CS o it is requesting with an higher priority (smaller time stamp), puts $p_i$ in its local queue and does not reply yet.
 	- Otherwise $p_j$ immediately sends reply;
 - Then we have the **release** when $p_i$ exits the CS, it sends REPLY to everyone waiting in its queue Q.
+
+## Ripetizione giorno 5
+
