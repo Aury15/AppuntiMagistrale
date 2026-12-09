@@ -169,7 +169,7 @@ Then we have the Ricart-Agrawala's algorithm that is an evolution and optimizati
 
 ## Ripetizione giorno 5 
 We have three other method to ask to enter in the CS. We are in the same situations as before: async, one resource, pp-links.
-The first one is the token based (or token ring). The core idea of this method is: instead of asking everyone for permission, there is a single special message called "token" circulating around a logical ring of processes (From $p_1$ to $p_n$ to $p_1$ again). Who holds the token can enter in the critical section. How it works:
+The first one is the **token based** (or token ring). The core idea of this method is: instead of asking everyone for permission, there is a single special message called "token" circulating around a logical ring of processes (From $p_1$ to $p_n$ to $p_1$ again). Who holds the token can enter in the critical section. How it works:
 1. Initialization: one process starts with the token;
 2. Passing the token: when $p_i$ receives the token:
 	1. If $p_{i}$ does not want to enter the critical section it forwards the token to its neighbor $p_{i+1 \text{ mod } n}$ .  Every $p_{i}$ has a local variable where is stored the name of its neighbor.
@@ -196,4 +196,6 @@ $$
 &\quad \text{trigger } \text{pp2pSend}(\text{TOKEN}) \text{ to next};;
 \end{aligned}
 $$
-We have a disadvantage: The token continues to cycle incessantly, consuming network resources and bandwidth even when no process is interested in accessing the CS. **Mutual exclusion guaranteed** because we have only one token. **No starvation guaranteed** because the token visits every process 
+We have a disadvantage: The token continues to cycle incessantly, consuming network resources and bandwidth even when no process is interested in accessing the CS. **Mutual exclusion guaranteed** because we have only one token. **No starvation guaranteed** because the token visits every process in the ring in order. 
+
+
