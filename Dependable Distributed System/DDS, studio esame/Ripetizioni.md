@@ -196,3 +196,4 @@ $$
 &\quad \text{trigger } \text{pp2pSend}(\text{TOKEN}) \text{ to next};;
 \end{aligned}
 $$
+We have a disadvantage: The token continues to cycle incessantly, consuming network resources and bandwidth even when no process is interested in accessing the CS. **Mutual exclusion guaranteed** because we have only one token. **No starvation guaranteed** because the token visits every process 
