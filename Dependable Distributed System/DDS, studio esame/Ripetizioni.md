@@ -165,4 +165,4 @@ Then we have the Ricart-Agrawala's algorithm that is an evolution and optimizati
 - $p_i$ sends the **request** to all the processes (sending timestamp and its own ID). It waits until it gets the reply by every other processes.
 - When $p_j$ **receives** the request if it is in the CS o it is requesting with an higher priority (smaller time stamp), puts $p_i$ in its local queue and does not reply yet.
 	- Otherwise $p_j$ immediately sends reply;
-- Then we have the **relase** 
+- Then we have the **release**  
