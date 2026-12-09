@@ -300,7 +300,8 @@ $$
 &\quad \text{trigger } \text{pp2pSend}(\text{GRANT\_CS}) \text{ to candidate}; && \text{// sends the authorization message directly to that process} \\
 & \\
 &\textbf{upon event } \text{pp2pDeliver}(\text{REL}, j) \text{ from } p_j \textbf{ do} \\
-&\quad \textbf{if } \text{current\_in\_CS} = j \textbf{ then} && \text{//  verifies that the } \\
-&\quad \quad \text{current\_in\_CS} := \bot;
+&\quad \textbf{if } \text{current\_in\_CS} = j \textbf{ then} && \text{//  verifies that the process that was using the CS is actually releasing it} \\
+&\quad \quad \text{current\_in\_CS} := \bot; && \text{// frees the resource by setting it to the empty set} \\
 \end{aligned}
 $$
+
