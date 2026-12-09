@@ -1,0 +1,264 @@
+# Ripetizione giorno 1
+A distributed system is a piece of software that ensure that a collection of computers appears to the user like a only one single coherent system. 
+A distributed system is characterized by:
+- A single coherent system, where coherent means that it behaves to the user's expectations;
+- A collection of autonomous computers. 
+Then we have the dependability: the ability of a system to ensure the delivery of a service that can be justifiably trusted, so its the ability to avoid failure on the delivery. 
+The dependability has some properties: 
+1. Availability: the system is always available; 
+2. Safety: no catastrophic consequences; 
+3. Integrity:
+4. Reliability: 
+5. Maintainability: the ability of modify and repair;
+6. Robustness: keep the system available even if the environment change
+
+Then we have the properties of a dependable distributed system: 
+1. Openness: the ability of the system to be extended or re-implemented;
+2. Heterogeneity.
+3. Security: availability, integrity, confidentiality
+4. Transparency.
+5. Scalability: the system keep running well if the number of resources changes.
+6. Fault tolerance.
+7. Concurrency: multiple access to the shared resources.
+8. 
+I can model a distributed system using a **system model**, so I have to describe in an abstracted way the actors of the system, how they communicate, and what can go wrong. Then I have to create the **distributed abstraction**, so the protocol or algorithm that solves the current problem on the system model, and this type of algorithm has a specification, so what guarantee. And then we have the **implementation/deployment** of this algorithm, so the translation on real code like Java, C++. 
+
+The algorithms are written in pseudo-code. The algorithm is a set of event. In these algorithms we have some components:
+- **Upon event**: this is an event handler, it trigger the subsequent code block if the event is received. 
+- **Component**: the instance responsible for handling the event.
+- **Attributes**: carry event parameters.
+- **Event name**: specifies the type of action. 
+- **Upon condition**
+
+$\Pi$ denotes the set of processes. Another set that goes from $1$ to $N$ gives each process a unique index. In the code the process named "self" is the one that execute the process. Processes can communicate by exchanging messages over links. Also the messages has a unique index. 
+For every algorithm we have two type of property:
+- **Safety property**: that ensure that the algorithm does not do anything wrong;
+- **Liveness property**: that ensure that something good happens.
+Then we have the failure model. We have different type of failure:
+- **Crash stop:** the process crashes at time t and never recovers.
+- **Crash recovery**: the process crashes but it recovers.
+- **Eavesdropping:** the process leaks information obtained in to an outside entity.
+- **Byzantine:** the process may deviate arbitrarily by its algorithm.
+
+A process is called *faulty* if it crashes as some time t during the execution. 
+A process is called *correct* if it never crashes.
+
+We want to build algorithm that work despite the fault. So we want an algorithm that has fault tolerance. **Fault tolerance** means designing an algorithm that works despite faults, by assuming that at most $f$ of the $N$ processes are faulty. The relation between $f$ and $N$ is called resilience that means: an upper bound $f$ means that any number of processes up to $f$ may fail. 
+
+Every pair of processes are connected by a bidirectional link. We have three type of links:
+- Stubborn links: they guarantee continuous re-transmission of message until they are delivered, so the same message can be received multiple times. 
+- Perfect links: They ensure that messages are delivered reliably, without duplication and without creating non-existent messages.
+- Fair-loss links: Messages can get lost, but if a message is continuously re-transmitted, under certain conditions it is delivered.
+
+# Ripetizione giorno 2
+The time is important in distributed system, but why? Is important because many algorithm depends on time and we have many problem related to the time:
+1. Authentication: for example if we have to authenticate our self with a token, we have a range of time. If the time isn't accurate then we have problem;
+2. Data consistency: for example we save some data twice because we didn't update using a correct timing;
+3. Double processing avoidance: two processes for an error time can process the same thing at the same time.
+So ordering events is fundamental.
+
+A distributed system is composed by $\Pi={p_1, ..., p_n}$ processes. Every process has a state $s_i$, there is no shared memory and every process runs on a single machine. The state $s_i$ includes all the value maintained by $p_i$.
+Each process can generate event, we have two type of event:
+- Internal event: this event change the internal state $s_i$ of the process;
+- External event: send/ receive messages;
+$e_i^k$ is the $k-th$ event generated by $p_i$ 
+![[Ripetizione giorno 1-1796469228780.webp|646]]We denote with $\rightarrow_i$ the ordering relationship between two event on the same process $p_i$, $p_i$ : $e \rightarrow_i e'$ if $e$ is happened before $e'$ in $p_i$. 
+We have some definitions:
+- **Local history**: $history(p_1) = h_1 = <e_1^1, e_1^2, e_1^3, e_1^4, e_1^5, e_1^6>$ 
+- **Partial local history**: $h_1^m = e_1^1, ... e_1^m$
+- **Global history**: $H =  \bigcup_{i=1}^n h_i$ 
+
+On a single machine every processes reads the exact same hardware clock, so the timestamps reflect the real execution order without delays. On a different machines you have two ways to try to give processes a common clock, but both fail:
+1. One central master clock, think: a process asks the master server what time is it, but the request and the reply both need time, so when the process get the answer it's not the ex act time it asked.
+2. Each machine can read its own quarts clock oscillator, but even if you set them to the exact same value at the startup, every clocks has its own clock drift (the gradual misalignment of once synchronized clocks caused by the slight inaccuracies of the time keeping-mechanism) or/and clock skew (difference between two clock at the same time). 
+So, a single shared clock is impossible, so we can periodically run a clock synchronization algorithm, so each machine can adjusts its local physical clock. But we can never have zero error on the synchronization, but this type of algorithm can guarantee a bounded synchronization error $\epsilon$. So, the difference, between two clock at a time $t$ its at most $\epsilon$. 
+We have two type of synchronization:
+- **Internal synchronization**: Let D be the synchronization bound, all the processes synchronize their clock $C_i$ between them. Let $C_i, C_j$ be the clocks at processes $p_i, p_j$. Clocks are internally synchronized in a time interval $I$ if |$C_i(t) - C_j$| < D $\forall i, j = 1, ..., N$. 
+- **External synchronization**: Let D be the synchronization bound and S the external source, like UTC. Clocks $C_i$  $\forall i = 1, ..., N$ are externally synchronized in a time interval $I$ with a time source S if |$S(t) - C_i(t)$| < D.
+
+Internally synchronized clock are not necessary externally synchronized, viceversa  processes externally synchronized within D are internally synchronized within 2D (by the triangle inequality).
+
+## Ripetizione giorno 3
+A Hardware clock H Is correct if its drift rate is bounded by $\rho>0$ : $1 -\rho \leq \frac{dC}{dt} \leq 1 + \rho$ .
+In presence of a Hardware correct clock we can quantity and limit the error in s time interval $[t, t']$: $(1 - \rho)(t' - t) \leq H(t') - H(t) \leq (1 + \rho)(t' - t)$. The lower bound represent  the slow Hardware clock, viceversa the upper bound represent the fast Hardware clock.
+Now we study two algorithms for the synchronization:
+The First One is the Christian's algorithm that study the external synchronization:
+How It works: 
+- A process $p$ send a time request to the source $S$ using a message $m_r$. 
+- The source send the time stamp $t$ via $m_t$. 
+- The process receive $t$ and set its own clock in this way: $t + \frac{RTT}{2}$ where $RTT$ (round trip time) Is the total time needed for the messages. 
+- So, messages need time to travel over the network, the stime can NOT be exact. So the algorithm guarantees that the max error Is bounded at: $\pm\left(\frac{\text{RTT}}{2} - \min\right)$ 
+The algorithm has some limitations:
+- Single point of failure (SPOF): using a only time server its problematic because It can goes in crash. So we could use redundant server clusters and authentication mechanisms.
+- There could exist periods in which the synchronization is not possible.
+The second One its the berkeley's algorithm that study the internal synchronization and Is based on the master-slave architecture. How It works:
+- The master process $p_m$ periodically polls the slaves sending its own timestamp $t_1$ and receiving the node's local time stamp $t_2$. 
+- The master calculates the differences $\Delta$ ($\Delta = \frac{t_1 + t_3}{2} - t_2$ where $t_3$ is the local clock when the master receive the timestamps $t_2$ in return) between its own clock and that of each process. 
+- Then the master calculate the AVG of the valid $\Delta p_i$ and send the correction to apply $Adj p_i = avg - \Delta p_i$.  ( A process Is valid if does not overcome the threshold )
+Some slave can has some delay and some slave can be in advances. The slave that are in advances can NOT goes back in time so we apply the "slow down" management. (solution is to slow down the slave's clock speed until the rest of the system "*reach it*). 
+If the master crash another master Will be elected, It Is tolerant to arbitrary behavior. The algorithm accuracy depend on the max round trip time.
+
+The external synchronization used the protocol NTP (Network time protocol) that synchronize the clients with the UTC source. This protocol has several security mechanism. Its has a layer hierarchy:
+1. First layer: the server are connected directly to the UTC source. 
+2. Second layer: synchronized to the primary server. ( The server in the First layer )
+3. Third layer and above : sync subnets
+In presence of fault the NTP hierarchy Is re-configurable because if the primary server loses connection with the UTC they became secondary server. If the secondary server loses connection with the primary server they can connect with another primary server. 
+
+Synchronizing physical clock in distributed system Is complex, the accuracy depends on the network delay. So we want to find a way to order events without using physical clock sync.
+
+Happened before relationship according to Lamport
+
+Two events $e$ and $e'$ are related by the happened before relationship $e \rightarrow e'$  if One of these conditions are verified:
+- $\exists p | e \rightarrow_i e'$ : exists a process p that has two events e and e' and e precedes e' in time
+- $\exists m | e = send(m) \text{ and } e' = deliver(m)$ : exists a message m that Is sent by e and delivered by e' by different processes
+- $\exists e, e', e'' | (e \rightarrow e'') \land (e'' \rightarrow e') \Rightarrow  e \rightarrow e'$ 
+Happened before relationship imposes some rules:
+1. If two events $e_i, e_j$ are not linked by any cause-effect relationship they are called concurrent $e_i || e_j$ 
+2. In a distributed system, for any pair of events only one of three conditions is always true:
+	1. $e_i \rightarrow e_j$;
+	2. $e_j \rightarrow e_i$;
+	3. $e_i \parallel e_j$.
+
+The logical clock Is introduced by lamport, Is a software that increase monotically. A logical clock $L_i$ can be used to timestamp events : $ts_e = L_i(e)$ (if $e \rightarrow e' \text{ then } ts_e < ts_{e'}$). We have some implementations rules:
+- Each process initializes its own logocal clock to 0
+- The process increases $L_i$ When there Is a local event:
+- Sending: increases with One 
+- Receiving: increases with $max(TS, L_i) + 1$
+
+ We can save the logical clock using a Vector called Vector clock. This Vector has length $N$ 
+
+## Ripetizione giorno 4 
+
+We can save the logical clock using a vector called vector clock. This vector has length $N$. Each process $p_i$ maintains a vector clock $V_i$. Vector clock allows nodes to order events in happens-before just looking at their timestamps: $e \rightarrow e' \iff L(e) < L(e')$. So, the vector $V_i[i]$ tracks the number of events autonomously generated by $p_i$, $V_i[j]$ represent the updated knowledge that $p_i$ has about events generated by $p_j$. Generating an event $p_i$ increments its own vector clock:
+- **Sending**: $V_i[i] = V_i[i] + 1$.
+- **Receiving:** $V_i[j] = max(ts[j], V_i[j])$. 
+![[Ripetizioni-1796641580879.webp|546]]We have some properties of vector clocks:
+- **Equality:** $V = V' \iff V[j] = V'[j]$ 
+- **Less than or equal**: $V \leq V' \iff V[j] \leq V'[j]$ 
+- **Causal precedence:** the event associated with V happened before event associated with V' $\iff$ $V < V' \iff (V \leq V') \land (V \neq V')$ 
+	-   Equivalently, expressed in components:
+	  $\forall i = 1 \dots N, \quad V'[i] \ge V[i]$
+	  $\exists i \in \{1 \dots N\} \mid V'[i] > V[i]$
+
+![[Ripetizioni-1796641869664.webp|487x354]]In distributed system the processes don't share memory, they only communicate by sending messages. If multiple processes want to use a shared resource or want to enter in the **critical section** (CS) we need a protocol. Processes need to access resources exclusively. The mutual exclusion problem involves designing a coordination mechanism that allows processes to access it in a safe and orderly manner. The mutual exclusion has some property:
+1. **Mutual exclusion (safety):** at most one process is in the CS at any time;
+2. **No deadlock:** if any processes want to enter, someone eventually gets in;
+3. **No-starvation (Fairness):** every process that asks to enter eventually gets its turn.
+
+We have some algorithms and methods for the mutual exclusion, the first one is the Lamport's algorithm. This algorithm uses scalar logical timestamps, each process $p_i$ maintains two fundamental structures: 
+- A local logical clock counter $ck$ 
+- A local request queue $Q$, in which all requests for access to the CS are stored in chronological order. 
+How it works:
+- **Request():** When a process $p_i$ want to enter in the critical section, it sends a request to **all** other processes, so increase its own logical clock. The request contain its ID and its timestamp.
+- Then $p_i$ insert its request into the queue $Q$. 
+- **Receive request:** When a process $p_j$ receives the request message form $p_i$ insert the request into its local queue $Q$ and immediately replies with an $ACK$ (acknownedgment which carries $p_j$ updated logical clock). 
+- **Enter in the CS** Then $p_i$ can enter in the Critical Section **only if** three conditions are simultaneously true: 
+	- Its request is at the top of the queue, so it has the smallest timestamp of all the pending request;
+	- $p_i$ already received an ACK from all other processes;
+	- The timestamps of received ACKs are strictly greater than the timestamp of its own request.
+- **Relase():** $p_i$ removes its request from $Q$ and sends $relase$ to everyone so they remove it from their $Q$. 
+This algorithm has two property of **fairness**:
+1. Absence of starvation: request are processed strictly in the chronological order established by the logical clock;
+2. Mutual exclusion: two processes are guaranteed never to enter the CS at the same time. 
+
+Then we have the Ricart-Agrawala's algorithm that is an evolution and optimization of the Lamport's algorithm. So we need to study the difference: Lamport requires sending request, ack and relase message separately, ricart-agrawala merges the ACK and RELASE messages into a single message called **reply**. How it works:
+- $p_i$ sends the **request** to all the processes (sending timestamp and its own ID). It waits until it gets the reply by every other processes.
+- When $p_j$ **receives** the request if it is in the CS o it is requesting with an higher priority (smaller time stamp), puts $p_i$ in its local queue and does not reply yet.
+	- Otherwise $p_j$ immediately sends reply;
+- Then we have the **release** when $p_i$ exits the CS, it sends REPLY to everyone waiting in its queue Q.
+
+## Ripetizione giorno 5 
+We have three other method to ask to enter in the CS. We are in the same situations as before: async, one resource, pp-links.
+The first one is the **token based** (or token ring). The core idea of this method is: instead of asking everyone for permission, there is a single special message called "token" circulating around a logical ring of processes (From $p_1$ to $p_n$ to $p_1$ again). Who holds the token can enter in the critical section. How it works:
+1. Initialization: one process starts with the token;
+2. Passing the token: when $p_i$ receives the token:
+	1. If $p_{i}$ does not want to enter the critical section it forwards the token to its neighbor $p_{i+1 \text{ mod } n}$ .  Every $p_{i}$ has a local variable where is stored the name of its neighbor.
+	2. If $p_{i}$ wants to enter in the critical section it holds the token, enters the CS, does its work and then forwards the token to its neighbor.
+Generally, when a $p_{i}$ wants a token it enters in the waiting state and waits. When the token arrives the process notify with ok() and then release() the token and it passes to the next node.
+
+$$
+\begin{aligned}
+&\textbf{Init:} \\
+&\quad \text{state} := \text{idle}; \\
+&\quad \text{next} := p_{(i+1) \bmod N}; \\
+&\quad \textbf{if } \text{self} = p_0 \textbf{ then} \\
+&\quad \quad \text{trigger } \text{pp2pSend}(\text{TOKEN}) \text{ to next};; \\
+&\textbf{upon event } \text{request}() \textbf{ do} \\
+&\quad \text{state} := \text{waiting}; \\
+&\textbf{upon event } \text{pp2pDeliver}(\text{TOKEN}) \textbf{ do} \\
+&\quad \textbf{if } \text{state} = \text{waiting} \textbf{ then} \\
+&\quad \quad \text{state} := \text{CS}; \\
+&\quad \quad \text{trigger } \text{ok}(); \\
+&\quad \textbf{else} \\
+&\quad \quad \text{trigger } \text{pp2pSend}(\text{TOKEN}) \text{ to next};; \\
+&\textbf{upon event } \text{release}() \textbf{ do} \\
+&\quad \text{state} := \text{idle}; \\
+&\quad \text{trigger } \text{pp2pSend}(\text{TOKEN}) \text{ to next};;
+\end{aligned}
+$$
+We have a disadvantage: The token continues to cycle incessantly, consuming network resources and bandwidth even when no process is interested in accessing the CS. **Mutual exclusion guaranteed** because we have only one token. **No starvation guaranteed** because the token visits every process in the ring in order. 
+
+The second one is the **quorum-based**. The core idea is: each process $p_{i}$ asks permission only to a smaller subset of processes called its quorum (or voting set) $Q_{i}$. The *intersection* between any two sets is never empty: $V_i \cap V_j \neq \emptyset$ and every $p_{i}$ is part of its own voting set. All sets have the same size $|V_i| = K$. How it works:
+- When $p_{i}$ wants to enter the CS, sends a **request** only to the processes in its own quorum $V_{i}$ (can I call it also $Q_{i}$)
+- Each process $p_{k}$ in $V_{i}$ acts like a mini-coordinator with 1 vote:
+	- If $p_{k}$ hasn't given its **vote** to anyone else, it sends ok() to $p_{i}$ that is its vote. 
+	- If already gave its **vote** to someone else, it puts $p_{i}$'s request in a local queue and waits.
+- Once $p_{i}$ collects all the "ok()" it **enters** the CS.
+- When $p_{i}$ exits the CS, it sends **release** to all processes in the $V_{i}$ voting set, freeing their votes for the next process in their queue. 
+The **mutual exclusion is guaranteed** because $p_{k}$ has only one vote, it can say ok() to either some $p_{i}$ or $p_{j}$. 
+**Deadlock is possible** if $p_i$ gets some votes, $p_j$ gets other votes, and they wait on each other (requires extra rules, like timestamp-ordered queues or `INQUIRE`/`YIELD` messages in Maekawa's algorithm, to prevent deadlock). In this case ack is the vote. 
+
+$$
+\begin{aligned}
+&\textbf{Init:} \\
+&\quad \text{state} := \text{released}; && \text{// Process is initially not in or requesting the critical section} \\
+&\quad \text{voted} := \text{false}; && \text{// Process has not granted its vote to anyone yet} \\
+&\quad V_i := \text{get\_voting\_set}(i); && \text{// Initialize the voting set (quorum) for process } p_i \\
+&\quad \text{replies} := \emptyset; && \text{// Set of processes that have sent an ACK} \\
+&\quad \text{pending} := \emptyset; && \text{// Set of processes waiting for this process's vote} \\
+& \\
+&\textbf{upon event } \text{request}() \textbf{ do} \\
+&\quad \text{state} := \text{wanted}; && \text{// Mark that the process wants to enter the critical section} \\
+&\quad \textbf{for each } p_j \in (V_i \setminus \{p_i\}) \textbf{ do} && \text{// Iterate over all other processes in the voting set} \\
+&\quad \quad \text{trigger } \text{pp2pSend}(\text{REQ}, i) \text{ to } p_j; && \text{// Send a vote request to each voter} \\
+& \\
+&\textbf{upon event } \text{pp2pDeliver}(\text{REQ}, j) \textbf{ do} \\
+&\quad \textbf{if } \text{state} = \text{held} \lor \text{voted} = \text{true} \textbf{ then} && \text{// If already in CS or already voted for someone else} \\
+&\quad \quad \text{pending} := \text{pending} \cup \{p_j\}; && \text{// Defer the request by adding } p_j \text{ to the pending set} \\
+&\quad \textbf{else} \\
+&\quad \quad \text{trigger } \text{pp2pSend}(\text{ACK}, i) \text{ to } p_j; && \text{// Grant the vote to } p_j \\
+&\quad \quad \text{voted} := \text{true}; && \text{// Mark that the vote has been used} \\
+& \\
+&\textbf{upon event } \text{pp2pDeliver}(\text{ACK}, j) \textbf{ do} \\
+&\quad \text{replies} := \text{replies} \cup \{p_j\}; && \text{// Record the received vote from } p_j \\
+& \\
+&\textbf{when } |\text{replies}| = |V_i| - 1 \textbf{ do} && \text{// Wait until all other members of } V_i \text{ have voted} \\
+&\quad \text{state} := \text{held}; && \text{// Enter the critical section} \\
+& \\
+&\textbf{upon event } \text{release}() \textbf{ do} \\
+&\quad \text{state} := \text{released}; && \text{// Exit the critical section} \\
+&\quad \text{replies} := \emptyset; && \text{// Reset collected votes for future requests} \\
+&\quad \textbf{for each } p_j \in (V_i \setminus \{p_i\}) \textbf{ do} && \text{// Iterate over all other processes in the voting set} \\
+&\quad \quad \text{trigger } \text{pp2pSend}(\text{REL}, i) \text{ to } p_j; && \text{// Notify voters that the critical section is released} \\
+& \\
+&\textbf{upon event } \text{pp2pDeliver}(\text{REL}, j) \textbf{ do} \\
+&\quad \textbf{if } |\text{pending}| > 0 \textbf{ then} && \text{// If there are deferred requests waiting} \\
+&\quad \quad \text{candidate} := \text{select\_next}(\text{pending}); && \text{// Pick the next process to grant the vote to} \\
+&\quad \quad \text{pending} := \text{pending} \setminus \{\text{candidate}\}; && \text{// Remove the chosen candidate from pending} \\
+&\quad \quad \text{trigger } \text{pp2pSend}(\text{ACK}, i) \text{ to candidate}; && \text{// Send the vote to the candidate} \\
+&\quad \quad \text{voted} := \text{true}; && \text{// Keep voted as true since the vote is reassigned} \\
+&\quad \textbf{else} \\
+&\quad \quad \text{voted} := \text{false}; && \text{// No pending requests, so the vote is now free}
+\end{aligned}
+$$
+
+
+The third one is the **Coordinator-based**. The core idea is: elect one process called coordinator, every single process ask to the coordinator if it can enters in the critical section. How it works:
+- When a $p_i$ want to enters in the critical section it sends a **request** message to the coordinator;
+	- If the CS is free, the coordinator marks it with "busy" and immediately sends "ok()" to $p_i$;
+	- If the CS is busy, the coordinator does not reply and puts $p_i$ into a FIFO local queue $Q$.
+- $p_i$ waits until receives the ok() by the coordinator then **enter** in CS
+- When $p_i$ finishes sends a **release** message to the coordinator. The coordinator removes the next process from $Q$ and sends it $ok$. 
+
+The **mutual exclusion and no-starvation are guaranteed** as long as the coordinator uses a FIFO queue. 
+Single Point of Failure (SPOF): If the coordinator crashes, the entire system stops working (nobody can get OK).

@@ -48,31 +48,30 @@ ritmo: 3-4 ore/giorno
 
 ## Fase 1 — Modulo 1: Sistemi Distribuiti (4 – 15 dicembre, 12 giorni)
 
-- [ ] **Gio 4 dic:** Introduzione, Dependability, Modello di sistema e astrazione della comunicazione (`Dependable distributed system.md` fino a *Abstracting communication*)
-- [ ] **Ven 5 dic:** Tempo fisico e logico, Logical Clocks (Lamport, Vector Clocks) e Mutual Exclusion (`Time in distributed systems`, `Logical Clocks...`) + inizia `Exercises 1.pdf` / [[Scheda 1]]
-- [ ] **Sab 6 dic:** Coordinator, Token e Quorum Algorithms per Mutual Exclusion + completa `Exercises 1.pdf`
-- [ ] **Dom 7 dic:** Failure Detection & Leader Election + inizia `Exercises 2.pdf`
-- [ ] **Lun 8 dic:** Broadcast Communications (Best-effort, Reliable, Uniform) & Probabilistic Broadcast + completa `Exercises 2.pdf`
-- [ ] **Mar 9 dic:** Consensus (Crash-stop) & Paxos — prima passata sui meccanismi e proprietà (Agreement, Validity, Termination)
-- [ ] **Mer 10 dic:** Ordered Communication & Total Order Broadcast + `Exercises 3.pdf` (prima parte)
-- [ ] **Gio 11 dic:** Software Replication (Passive/Active) & Distributed Registers (`(1,N)`, `(N,N)`, regular/atomic) + completa `Exercises 3.pdf`
-- [ ] **Ven 12 dic:** Byzantine Processes & Registers in presence of Byzantine Processes
-- [ ] **Sab 13 dic:** Consensus in presence of Byzantine Processes + inizia `Exercises 4.pdf`
-- [ ] **Dom 14 dic:** Completa `Exercises 4.pdf` + rivedi tutti gli pseudocodici di Modulo 1
-- [ ] **Lun 15 dic:** **Check Modulo 1:** Prova a svolgere 1 tema d'esame passato (`2016-06-17.pdf` o `2017-01-09.pdf`) solo sulla parte di Sistemi Distribuiti per capire il livello richiesto
+- [x] **Ven 4 dic:** Introduzione, Dependability, Modello di sistema e astrazione della comunicazione (`Dependable distributed system.md` fino a *Abstracting communication*)
+- [x] **Sab 5 – Dom 6 dic:** Tempo fisico e logico, Logical Clocks (Lamport, Vector Clocks) (`Time in distributed systems`, `Logical Clocks...`)
+- [ ] **Lun 7 dic (Oggi):** Mutual Exclusion (Coordinator, Token e Quorum Algorithms) + `Exercises 1.pdf` / [[Scheda 1]]
+- [ ] **Mar 8 dic:** Failure Detection & Leader Election + inizia `Exercises 2.pdf`
+- [ ] **Mer 9 dic:** Broadcast Communications (Best-effort, Reliable, Uniform) & Probabilistic Broadcast + completa `Exercises 2.pdf`
+- [ ] **Gio 10 dic:** Consensus (Crash-stop) & Paxos — prima passata sui meccanismi e proprietà (Agreement, Validity, Termination)
+- [ ] **Ven 11 dic:** Ordered Communication & Total Order Broadcast + `Exercises 3.pdf` (prima parte)
+- [ ] **Sab 12 dic:** Software Replication (Passive/Active) & Distributed Registers (`(1,N)`, `(N,N)`, regular/atomic) + completa `Exercises 3.pdf`
+- [ ] **Dom 13 dic:** Byzantine Processes & Registers in presence of Byzantine Processes
+- [ ] **Lun 14 dic:** Consensus in presence of Byzantine Processes + `Exercises 4.pdf`
+- [ ] **Mar 15 dic:** Rivedi tutti gli pseudocodici di Modulo 1 + **Check Modulo 1:** svolgi 1 tema d'esame passato (`2016-06-17.pdf` o `2017-01-09.pdf`) solo sulla parte di Sistemi Distribuiti
 
 ---
 
 ## Fase 2 — Modulo 2: Blockchain, Consensus & Smart Contracts (16 – 23 dicembre, 8 giorni)
 
-- [ ] **Mar 16 dic:** Intro DDS & Blockchain (`DDS Vitaletti.md` cap. 0) + Blockchain Tech Ingredients: Hash, Block structure, Malleability, SegWit (cap. 1.1–1.4)
-- [ ] **Mer 17 dic:** Tech Ingredients: Digital Signatures, UTXO Model, Node Types, Merkle Trees & Proofs, CBDCs (cap. 1.5–1.9)
-- [ ] **Gio 18 dic:** Consensus Foundations: Failure models, Sync Consensus, FLP Impossibility, BFT & limits (cap. 2.1–2.4)
-- [ ] **Ven 19 dic:** Proof-of-Work (PoW / Nakamoto Consensus) & Proof-of-Stake (PoS) (cap. 2.5–2.6)
-- [ ] **Sab 20 dic:** Algorand (Committee selection — vedi anche [[DDS part 2]]) & DAG-based DLTs / IOTA Tangle (cap. 2.7–2.8)
-- [ ] **Dom 21 dic:** Safety and Liveness of Bitcoin: Dependability mapping & formal proof intuition (cap. 3 + slide `3.5`)
-- [ ] **Lun 22 dic:** Smart Contracts & Ethereum: State machine, Accounts, Nonces, Transactions, World State & Merkle Patricia Trie (cap. 4.1–4.4)
-- [ ] **Mar 23 dic:** EVM, Gas, Bytecode/ABI, Vulnerabilità (cap. 4.5–4.7) + **ripasso lampo Modulo 2** prima della pausa
+- [ ] **Mer 16 dic:** Intro DDS & Blockchain (`DDS Vitaletti.md` cap. 0) + Blockchain Tech Ingredients: Hash, Block structure, Malleability, SegWit (cap. 1.1–1.4)
+- [ ] **Gio 17 dic:** Tech Ingredients: Digital Signatures, UTXO Model, Node Types, Merkle Trees & Proofs, CBDCs (cap. 1.5–1.9)
+- [ ] **Ven 18 dic:** Consensus Foundations: Failure models, Sync Consensus, FLP Impossibility, BFT & limits (cap. 2.1–2.4)
+- [ ] **Sab 19 dic:** Proof-of-Work (PoW / Nakamoto Consensus) & Proof-of-Stake (PoS) (cap. 2.5–2.6)
+- [ ] **Dom 20 dic:** Algorand (Committee selection — vedi anche [[DDS part 2]]) & DAG-based DLTs / IOTA Tangle (cap. 2.7–2.8)
+- [ ] **Lun 21 dic:** Safety and Liveness of Bitcoin: Dependability mapping & formal proof intuition (cap. 3 + slide `3.5`)
+- [ ] **Mar 22 dic:** Smart Contracts & Ethereum: State machine, Accounts, Nonces, Transactions, World State & Merkle Patricia Trie (cap. 4.1–4.4)
+- [ ] **Mer 23 dic:** EVM, Gas, Bytecode/ABI, Vulnerabilità (cap. 4.5–4.7) + **ripasso lampo Modulo 2** prima della pausa
 
 > [!success] Pausa Natale: 24, 25, 26 dicembre
 > Stacca completamente per ricaricare le energie!
@@ -102,5 +101,5 @@ ritmo: 3-4 ore/giorno
 
 ---
 
-## Obiettivo per oggi (3 dicembre)
-- [ ] Dare una prima sfogliata a `2018-07-06.pdf` (15 minuti, senza provare a risolverlo) solo per vedere com'è strutturato l'esame e che tipo di domande fa.
+## Obiettivo per oggi (7 dicembre)
+- [ ] Completare Mutual Exclusion (Coordinator, Token, Quorum) e svolgere `Exercises 1.pdf` / [[Scheda 1]].

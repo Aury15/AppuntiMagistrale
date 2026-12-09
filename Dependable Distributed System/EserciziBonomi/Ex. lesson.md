@@ -46,3 +46,7 @@ Sequence operations:
 - $REMOVE(1)_{p_{1}}$ 
 - $ADD(3)_{p_{1}}$
 - $GET_{4}()_{p_{2}} \rightarrow {3}$
+
+
+agreement: we deliver as soon as we can
+in uniform agreement: I need to be sure that ...
