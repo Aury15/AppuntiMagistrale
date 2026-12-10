@@ -346,9 +346,9 @@ $$
 & \\
 &\textbf{upon event } \langle \text{Timeout} \rangle \textbf{ do} \text{ // When the timer expires} \\
 &\quad \textbf{forall } p \in \Pi \textbf{ do} \\
-&\quad \quad \textbf{if } (p \notin \text{alive}) \land (p \notin \text{detected}) \textbf{ then} \\
-&\quad \quad \quad \text{detected} := \text{detected} \cup \{p\}; \\
-&\quad \quad \quad \textbf{trigger } \langle \mathcal{P}, \text{Crash} \mid p \rangle; \\
+&\quad \quad \textbf{if } (p \notin \text{alive}) \land (p \notin \text{detected}) \textbf{ then} \text{ // If p does not reply in this round and was not markes as crashed} \\
+&\quad \quad \quad \text{detected} := \text{detected} \cup \{p\}; \text{ //  Mark p as permanetely crashed} \\
+&\quad \quad \quad \textbf{trigger } \langle \mathcal{P}, \text{Crash} \mid p \rangle; \text{ //  Notify that p has crashed} \\
 &\quad \quad \textbf{trigger } \langle pl, \text{Send} \mid p, [\text{HEARTBEATREQUEST}] \rangle; \\
 &\quad \text{alive} := \emptyset; \\
 &\quad \text{starttimer}(\Delta); \\
@@ -365,3 +365,4 @@ $$
 
 
 
+\text{ // } \\
