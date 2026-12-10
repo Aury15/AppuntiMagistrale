@@ -350,8 +350,8 @@ $$
 &\quad \quad \quad \text{detected} := \text{detected} \cup \{p\}; \text{ //  Mark p as permanetely crashed} \\
 &\quad \quad \quad \textbf{trigger } \langle \mathcal{P}, \text{Crash} \mid p \rangle; \text{ //  Notify that p has crashed} \\
 &\quad \quad \textbf{trigger } \langle pl, \text{Send} \mid p, [\text{HEARTBEATREQUEST}] \rangle; \text{ // Sends a new heartbeat request to p for the next round } \\
-&\quad \text{alive} := \emptyset; \text{ // } \\
-&\quad \text{starttimer}(\Delta); \\
+&\quad \text{alive} := \emptyset; \text{ // Reset the alive } \\
+&\quad \text{starttimer}(\Delta); \text{ // Restart the timer} \\
 & \\
 &\textbf{upon event } \langle pl, \text{Deliver} \mid q, [\text{HEARTBEATREQUEST}] \rangle \textbf{ do} \\
 &\quad \textbf{trigger } \langle pl, \text{Send} \mid q, [\text{HEARTBEATREPLY}] \rangle; \\
