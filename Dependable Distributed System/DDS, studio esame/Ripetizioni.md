@@ -328,4 +328,5 @@ This algorithm work in a syncrhonous system with crash stop failures, using its 
 It has two property:
 - **PFD1, strong completeness**: every process that crashes is permanently detected by every correct process.
 - **PFD2, strong accuracy**: if one process $p$ is detected by any process, then $p$ has crashed.
-
+How it works? you must have a sync system, with a known maximum time $\Delta$ for message delivery. Then:
+- Every process $p_{i}$ periodically sends a heartbeat 
