@@ -405,4 +405,5 @@ $$
 &\textbf{upon event } \langle pl, \text{Deliver} \mid p, [\text{HEARTBEATREPLY}] \rangle \textbf{ do} \\
 &\quad \text{alive} := \text{alive} \cup \{p\};
 \end{aligned}
-$$To prove that $\diamond\mathcal{P}$ is **correct**, we have to prove that it satisfies both of its properties
+$$To prove that $\diamond\mathcal{P}$ is **correct**, we have to prove that it satisfies both of its properties:
+- **Strong completeness** is respected because i
