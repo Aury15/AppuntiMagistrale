@@ -306,3 +306,6 @@ $$
 \end{aligned}
 $$
 
+
+## Ripetizione giorno 6
+
