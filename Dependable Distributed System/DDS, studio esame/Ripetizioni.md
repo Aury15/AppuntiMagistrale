@@ -340,9 +340,9 @@ $$
 &\textbf{Uses:} \text{ PerfectPointToPointLinks, instance } pl. \\
 & \\
 &\textbf{upon event } \langle \mathcal{P}, \text{Init} \rangle \textbf{ do} \\
-&\quad \text{alive} := \Pi; \\
-&\quad \text{detected} := \emptyset; \\
-&\quad \text{starttimer}(\Delta); \\
+&\quad \text{alive} := \Pi; \text{Initially assumes all process are alive} \\
+&\quad \text{detected} := \emptyset; \text{The set of the detected processes is empty, initially} \\
+&\quad \text{starttimer}(\Delta); \text{Start the timer} \\
 & \\
 &\textbf{upon event } \langle \text{Timeout} \rangle \textbf{ do} \\
 &\quad \textbf{forall } p \in \Pi \textbf{ do} \\
