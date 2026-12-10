@@ -321,3 +321,6 @@ A failure detector is an oracle providing information about the failure state of
 	- **Strong**: healthy processes are never suspected;
 	- **Weak**: at least one healthy process is never suspected. 
 Combining the two properties we obtain four class: Perfect, Quasi-Perfect, Strong, Weak. The weak accuracy and completeness needs a healthy process that is never suspected, but is difficult to guarantee, so we can use the eventual accuracy and the eventual strong accuracy:
+- **Eventual Accuracy ($\diamond$)**: Accuracy is not required immediately, but applies "after a certain time" (_eventually_):
+- **Eventual Strong Accuracy** ($\diamond S$): There is a time after which no correct process is suspected by another correct process.
+![[Ripetizioni-1796914952485.webp|581x411]]
