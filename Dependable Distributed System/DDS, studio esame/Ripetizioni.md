@@ -309,4 +309,6 @@ $$
 
 ## Ripetizione giorno 6
 
-A failure detector is an oracle providing information about the failure state of a process
+A failure detector is an oracle providing information about the failure state of a process. Every failure detector is described by two property:
+- **Accuracy**:
+- **Completeness**:
