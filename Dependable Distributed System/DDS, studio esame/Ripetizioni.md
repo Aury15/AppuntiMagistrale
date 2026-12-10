@@ -310,5 +310,5 @@ $$
 ## Ripetizione giorno 6
 
 A failure detector is an oracle providing information about the failure state of a process. Every failure detector is described by two property:
-- **Accuracy**:
-- **Completeness**:
+- **Accuracy**: the ability to avoid mistakes in the detection, that is a **safety** property.
+- **Completeness**: the ability to detect all the failures, that is a l
