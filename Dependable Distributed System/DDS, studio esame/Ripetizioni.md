@@ -320,5 +320,4 @@ A failure detector is an oracle providing information about the failure state of
 - **Accuracy:**
 	- **Strong**: healthy processes are never suspected;
 	- **Weak**: at least one healthy process is never suspected. 
-Combining the two properties we obtain four class: Perfect, Quasi-Perfect, Strong, Weak.
-
+Combining the two properties we obtain four class: Perfect, Quasi-Perfect, Strong, Weak. The weak accuracy and completeness needs a healthy process that is never suspected, but is difficult to guarantee, 
