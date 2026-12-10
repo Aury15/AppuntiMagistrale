@@ -309,3 +309,4 @@ $$
 
 ## Ripetizione giorno 6
 
+A failure detector is an oracle providing information about the failure state of a process
