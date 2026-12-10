@@ -406,4 +406,4 @@ $$
 &\quad \text{alive} := \text{alive} \cup \{p\};
 \end{aligned}
 $$To prove that $\diamond\mathcal{P}$ is **correct**, we have to prove that it satisfies both of its properties:
-- **Strong completeness** is respected because i
+- **Strong completeness** is respected because if $p$ crashe
