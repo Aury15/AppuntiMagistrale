@@ -336,7 +336,7 @@ How it works? you must have a sync system, with a known maximum time $\Delta$ fo
 $$
 \begin{aligned}
 &\textbf{Algorithm 2.5: } \text{Exclude on Timeout} \\
-&\textbf{Implements:} \text{ PerfectFailureDetector, instance } \mathcal{P}. \\
+&\textbf{Implements:} \text{ \\ PerfectFailureDetector, instance } \mathcal{P}. \\
 &\textbf{Uses:} \text{ PerfectPointToPointLinks, instance } pl. \\
 & \\
 &\textbf{upon event } \langle \mathcal{P}, \text{Init} \rangle \textbf{ do} \\
@@ -344,8 +344,8 @@ $$
 &\quad \text{detected} := \emptyset; \text{The set of the detected processes is empty, initially} \\
 &\quad \text{starttimer}(\Delta); \text{Start the timer} \\
 & \\
-&\textbf{upon event } \langle \text{Timeout} \rangle \textbf{ do} \\
-&\quad \textbf{forall } p \in \Pi \textbf{ do} \\
+&\textbf{upon event } \langle \text{Timeout} \rangle \textbf{ do} \text{When the timer expires} \\
+&\quad \textbf{forall } p \in \Pi \textbf{ do} \text{If p does not reply in this round and was not markes as crashed} \\
 &\quad \quad \textbf{if } (p \notin \text{alive}) \land (p \notin \text{detected}) \textbf{ then} \\
 &\quad \quad \quad \text{detected} := \text{detected} \cup \{p\}; \\
 &\quad \quad \quad \textbf{trigger } \langle \mathcal{P}, \text{Crash} \mid p \rangle; \\
