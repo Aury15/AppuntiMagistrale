@@ -406,5 +406,14 @@ $$
 &\quad \text{alive} := \text{alive} \cup \{p\};
 \end{aligned}
 $$To prove that $\diamond\mathcal{P}$ is **correct**, we have to prove that it satisfies both of its properties:
-- **Strong completeness** is respected:
-	- p stops sending `HEARTBEATREPLY` messages.
+1. **Strong Completeness** (*Every crashed process is eventually permanently suspected by every correct process*):
+	   - Suppose process $p$ crashes. It stops sending `HEARTBEATREPLY` messages.
+	   - Once all replies sent by $p$ before crashing are delivered, $p$ is never added to `alive` again.
+	   - At the next `<Timeout>`, $q$ sees $p \notin \text{alive}$, adds $p$ to `suspected`, and triggers `Suspect(p)`.
+	   - Since $p$ will never reply again, `Restore(p)` is never triggered, so $p$ remains permanently suspected.
+2. **Eventual Strong Accuracy** (*Eventually, no correct process is ever suspected by any correct process*):
+	   - Suppose $q$ falsely suspects a correct process $p$.
+	   - Because $p$ is alive and links are reliable, $p$'s `HEARTBEATREPLY` will eventually arrive at $q$.
+	   - When $q$ detects `alive ∩ suspected ≠ ∅`, it triggers `Restore(p)` and **increases `delay`** (`delay := delay + Δ`).
+	   - Since `delay` grows on every false suspicion, after $\text{GST}$ it will eventually exceed the real round-trip time ($2\Delta^*$).
+	   - From that point on, every `HEARTBEATREQUEST` and `HEARTBEATREPLY` between $q$ and $p$ completes before `<Timeout>`, so $p$ is always in `alive` and is never suspected again.
