@@ -315,5 +315,8 @@ A failure detector is an oracle providing information about the failure state of
 
 ![[Ripetizioni-1796914431604.webp|565x366]]The classification of failure detectors is based on the different levels of accuracy and completeness:
 - **Completeness**:
-	- **Strong**: sooner or later, every process that crashes is permanently suspected by all healthy processes.
-	- **Weak**: sooner or later, every 
+	- **Strong**: sooner or later, every process that crashes is permanently suspected by *all* healthy processes.
+	- **Weak**: sooner or later, every process that crashes is permanently suspected by *at least one* healthy process.
+- **Accuracy:**
+	- **Strong**: healthy processes are never suspected;
+	- **Weak:** 
