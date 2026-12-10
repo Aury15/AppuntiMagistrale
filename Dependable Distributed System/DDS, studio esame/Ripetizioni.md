@@ -364,5 +364,3 @@ $$
 >In an asynchronous system this algorithm is impossible to implement.
 
 
-
-\text{ // } \\
