@@ -311,4 +311,6 @@ $$
 
 A failure detector is an oracle providing information about the failure state of a process. Every failure detector is described by two property:
 - **Accuracy**: the ability to avoid mistakes in the detection, that is a **safety** property.
-- **Completeness**: the ability to detect all the failures, that is a l
+- **Completeness**: the ability to detect all the failures, that is a **liveness** property.
+
+![[Ripetizioni-1796914431604.webp|565x366]]The classification of failure detectors is based on the different levels of accuracy and completeness
