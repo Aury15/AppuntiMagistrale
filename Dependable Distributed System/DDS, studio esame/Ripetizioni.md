@@ -349,8 +349,8 @@ $$
 &\quad \quad \textbf{if } (p \notin \text{alive}) \land (p \notin \text{detected}) \textbf{ then} \text{ // If p does not reply in this round and was not markes as crashed} \\
 &\quad \quad \quad \text{detected} := \text{detected} \cup \{p\}; \text{ //  Mark p as permanetely crashed} \\
 &\quad \quad \quad \textbf{trigger } \langle \mathcal{P}, \text{Crash} \mid p \rangle; \text{ //  Notify that p has crashed} \\
-&\quad \quad \textbf{trigger } \langle pl, \text{Send} \mid p, [\text{HEARTBEATREQUEST}] \rangle; \\
-&\quad \text{alive} := \emptyset; \\
+&\quad \quad \textbf{trigger } \langle pl, \text{Send} \mid p, [\text{HEARTBEATREQUEST}] \rangle; \text{ // Sends a new heartbeat request to p for the next round } \\
+&\quad \text{alive} := \emptyset; \text{ // } \\
 &\quad \text{starttimer}(\Delta); \\
 & \\
 &\textbf{upon event } \langle pl, \text{Deliver} \mid q, [\text{HEARTBEATREQUEST}] \rangle \textbf{ do} \\
