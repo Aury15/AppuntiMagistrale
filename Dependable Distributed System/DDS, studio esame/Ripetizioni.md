@@ -370,4 +370,7 @@ In this case we need partial synchrony. Before an unknown time $t$ the systems b
 - **EPFD2 eventual strong accuracy**: after time $t$ no correct process is ever suspected again. 
 What's the difference between this and the perfect failure detector? In $\mathbb{P}$ we permanently declare crash($p$), in $\diamond \mathbb{P}$ we can not be sure if $p$ crashed or if the network just slower than our current timeout delay. So:
 - **Suspected instead of detected**: if $p$ does not reply before delay expires, we put $p$ in $suspected$.
-- **Restore if we were wrong**: if a ha
+- **Restore if we were wrong**: if a heartbeat reply arrives later from a process in suspected, we realize it's alive so we:
+	- Remove $p$ from suspected and trigger restore(p)
+	- Increase delay because our previous timeout was too short.
+-
