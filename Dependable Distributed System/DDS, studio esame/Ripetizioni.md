@@ -331,4 +331,32 @@ It has two property:
 How it works? you must have a sync system, with a known maximum time $\Delta$ for message delivery. Then:
 - Every process $p_{i}$ periodically sends a heartbeat message to everyone else;
 - Each process $p_{j}$ sets a timer based on $\Delta$;
-- If $p_{j}$ does not receive a heartbeat from $p_{i}$ before the timer expires, $p_{j}$ triggers crash($p_{i}$)
+- If $p_{j}$ does not receive a heartbeat from $p_{i}$ before the timer expires, $p_{j}$ triggers crash($p_{i}$).
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 2.5: } \text{Exclude on Timeout} \\
+&\textbf{Implements:} \text{ PerfectFailureDetector, instance } \mathcal{P}. \\
+&\textbf{Uses:} \text{ PerfectPointToPointLinks, instance } pl. \\
+& \\
+&\textbf{upon event } \langle \mathcal{P}, \text{Init} \rangle \textbf{ do} \\
+&\quad \text{alive} := \Pi; \\
+&\quad \text{detected} := \emptyset; \\
+&\quad \text{starttimer}(\Delta); \\
+& \\
+&\textbf{upon event } \langle \text{Timeout} \rangle \textbf{ do} \\
+&\quad \textbf{forall } p \in \Pi \textbf{ do} \\
+&\quad \quad \textbf{if } (p \notin \text{alive}) \land (p \notin \text{detected}) \textbf{ then} \\
+&\quad \quad \quad \text{detected} := \text{detected} \cup \{p\}; \\
+&\quad \quad \quad \textbf{trigger } \langle \mathcal{P}, \text{Crash} \mid p \rangle; \\
+&\quad \quad \textbf{trigger } \langle pl, \text{Send} \mid p, [\text{HEARTBEATREQUEST}] \rangle; \\
+&\quad \text{alive} := \emptyset; \\
+&\quad \text{starttimer}(\Delta); \\
+& \\
+&\textbf{upon event } \langle pl, \text{Deliver} \mid q, [\text{HEARTBEATREQUEST}] \rangle \textbf{ do} \\
+&\quad \textbf{trigger } \langle pl, \text{Send} \mid q, [\text{HEARTBEATREPLY}] \rangle; \\
+& \\
+&\textbf{upon event } \langle pl, \text{Deliver} \mid p, [\text{HEARTBEATREPLY}] \rangle \textbf{ do} \\
+&\quad \text{alive} := \text{alive} \cup \{p\};
+\end{aligned}
+$$
