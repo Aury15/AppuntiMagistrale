@@ -373,4 +373,36 @@ What's the difference between this and the perfect failure detector? In $\mathbb
 - **Restore if we were wrong**: if a heartbeat reply arrives later from a process in suspected, we realize it's alive so we:
 	- Remove $p$ from suspected and trigger restore(p)
 	- Increase delay because our previous timeout was too short.
--
+$$
+\begin{aligned}
+&\textbf{Algorithm 2.7: } \text{Increasing Timeout} \\
+&\textbf{Implements:} \text{ EventuallyPerfectFailureDetector, instance } \diamond\mathcal{P}. \\
+&\textbf{Uses:} \text{ PerfectPointToPointLinks, instance } pl. \\
+& \\
+&\textbf{upon event } \langle \diamond\mathcal{P}, \text{Init} \rangle \textbf{ do} \\
+&\quad \text{alive} := \Pi; \\
+&\quad \text{suspected} := \emptyset; \\
+&\quad \text{delay} := \Delta; \\
+&\quad \text{starttimer}(\text{delay}); \\
+& \\
+&\textbf{upon event } \langle \text{Timeout} \rangle \textbf{ do} \\
+&\quad \textbf{if } \text{alive} \cap \text{suspected} \neq \emptyset \text{ then} \\
+&\quad \quad \text{delay} := \text{delay} + \Delta; \\
+&\quad \textbf{forall } p \in \Pi \text{ do} \\
+&\quad \quad \textbf{if } (p \notin \text{alive}) \land (p \notin \text{suspected}) \text{ then} \\
+&\quad \quad \quad \text{suspected} := \text{suspected} \cup \{p\}; \\
+&\quad \quad \quad \textbf{trigger } \langle \diamond\mathcal{P}, \text{Suspect} \mid p \rangle; \\
+&\quad \quad \textbf{else if } (p \in \text{alive}) \land (p \in \text{suspected}) \text{ then} \\
+&\quad \quad \quad \text{suspected} := \text{suspected} \setminus \{p\}; \\
+&\quad \quad \quad \textbf{trigger } \langle \diamond\mathcal{P}, \text{Restore} \mid p \rangle; \\
+&\quad \quad \textbf{trigger } \langle pl, \text{Send} \mid p, [\text{HEARTBEATREQUEST}] \rangle; \\
+&\quad \text{alive} := \emptyset; \\
+&\quad \text{starttimer}(\text{delay}); \\
+& \\
+&\textbf{upon event } \langle pl, \text{Deliver} \mid q, [\text{HEARTBEATREQUEST}] \rangle \text{ do} \\
+&\quad \textbf{trigger } \langle pl, \text{Send} \mid q, [\text{HEARTBEATREPLY}] \rangle; \\
+& \\
+&\textbf{upon event } \langle pl, \text{Deliver} \mid p, [\text{HEARTBEATREPLY}] \rangle \textbf{ do} \\
+&\quad \text{alive} := \text{alive} \cup \{p\};
+\end{aligned}
+$$
