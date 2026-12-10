@@ -368,4 +368,5 @@ $$
 In this case we need partial synchrony. Before an unknown time $t$ the systems behaves asynchronously (so the detector can makes error), after time $t$ becomes synchronous. This algorithm has two property:
 - **EPFD1, strong completeness**: every crashed process is permanently suspected.
 - **EPFD2 eventual strong accuracy**: after time $t$ no correct process is ever suspected again. 
-What's the difference between this and the perfect failure detector? In $\mathbb{P}$ we permanently declare crash($p$), in $\diamond \mathbb{}$ 
+What's the difference between this and the perfect failure detector? In $\mathbb{P}$ we permanently declare crash($p$), in $\diamond \mathbb{P}$ we can not be sure if $p$ crashed or if the network just slower than our current timeout delay. So:
+- Suspected instead of detected: if $p$ does not reply
