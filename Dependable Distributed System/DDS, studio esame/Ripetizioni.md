@@ -365,4 +365,6 @@ $$
 
 
 **Eventually perfect failure detector**
-In this case we need partial synchrony. Before an unknown time $t$ the systems behaves asynchrono
+In this case we need partial synchrony. Before an unknown time $t$ the systems behaves asynchronously (so the detector can makes error), after time $t$ becomes synchronous. This algorithm has two property:
+- **EPFD1, strong completeness**
+- **EPFD2 eventual strong accuracy**
