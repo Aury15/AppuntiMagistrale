@@ -360,3 +360,8 @@ $$
 &\quad \text{alive} := \text{alive} \cup \{p\};
 \end{aligned}
 $$
+>[!Warning]
+>In an asynchronous system this algorithm is impossible to implement.
+
+
+
