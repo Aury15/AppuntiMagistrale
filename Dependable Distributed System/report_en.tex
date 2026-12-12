@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Encoding & Language ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+
+% --- Layout & Typography (Sapienza Report Style) ---
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\onehalfspacing
+
+% --- Colors (Sapienza Burgundy) ---
+\usepackage{xcolor}
+\definecolor{sapienza}{RGB}{130, 36, 51}
+
+% --- Math & Symbols ---
+\usepackage{amsmath, amssymb, amsfonts}
+
+% --- Figures & Tables ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{array}
+
+% --- Headers & Footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{sapienza}{Sapienza University of Rome}}
+\rhead{\small Machine Learning — Homework Report}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- Section Styling ---
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{sapienza}}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{sapienza}}{\thesubsection}{1em}{}
+
+% --- Hyperlinks ---
+\usepackage[colorlinks=true, linkcolor=sapienza, urlcolor=sapienza, citecolor=sapienza]{hyperref}
+
+\begin{document}
+
+% ==============================================================================
+% TITLE PAGE (Sapienza Report Template — Overleaf vhrykwbrfgcq)
+% ==============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+
+    % Uncomment or upload images/sapienza-logo.png on Overleaf to show the logo
+    \IfFileExists{images/sapienza-logo.png}{%
+        \includegraphics[width=0.42\textwidth]{images/sapienza-logo.png}\\[1.2cm]
+    }{%
+        {\Large\bfseries\textcolor{sapienza}{SAPIENZA UNIVERSITY OF ROME}}\\[0.3cm]
+    }
+
+    {\large Faculty of Information Engineering, Informatics, and Statistics}\\[0.2cm]
+    {\normalsize Department of Computer, Control, and Management Engineering (DIAG)}\\[2.2cm]
+
+    \textcolor{sapienza}{\rule{\textwidth}{1.5pt}}\\[0.6cm]
+    {\LARGE\bfseries From Linear Classifiers to Learned Representations}\\[0.4cm]
+    {\large\itshape Machine Learning — Homework Report}\\[0.4cm]
+    \textcolor{sapienza}{\rule{\textwidth}{1.5pt}}\\[2.2cm]
+
+    \begin{minipage}{0.45\textwidth}
+        \begin{flushleft}
+            \textbf{Author:}\\
+            {[Your Name]}
+        \end{flushleft}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \begin{flushright}
+            \textbf{Instructor:}\\
+            Dr.\ Federico Fusco
+        \end{flushright}
+    \end{minipage}
+
+    \vfill
+    {\large December 2026}
+\end{titlepage}
+
+% ==============================================================================
+% TABLE OF CONTENTS
+% ==============================================================================
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% SECTION 1
+% ==============================================================================
+\section{Introduction and Pre-Training Hypotheses}
+
+A central question in supervised learning is distinguishing an \textbf{optimization failure} (a model poorly trained due to step size, initialization, or budget) from an \textbf{approximation failure} (a model class incapable of expressing an adequate decision boundary). We investigate this question on three binary datasets in $\mathbb{R}^2$---\texttt{linear}, \texttt{xor}, and \texttt{circles} (each with 6,000 training, 2,000 validation, and 1,000 test examples)---comparing hand-written NumPy implementations of $L_2$-regularized Logistic Regression and a single-hidden-layer ReLU Neural Network against a Linear SVM (\texttt{sklearn.svm.SVC(kernel="linear")}) and explicit non-linear feature maps.
+
+\paragraph{My pre-training prediction (Section 5.1).}
+Before training any model, my expectation is that linear classifiers (Logistic Regression and Linear SVM) will cleanly separate the \texttt{linear} dataset, but will fail on both \texttt{xor} and \texttt{circles}---staying close to random guessing ($\approx 0.50$ error)---because a single straight line ($w^\top x + b = 0$) cannot separate opposite quadrants or concentric rings. Since the regularized logistic objective is convex, 1,000 steps of full-batch gradient descent should reliably reach its global optimum, meaning that failure on \texttt{xor} and \texttt{circles} will be a model-class (approximation) limitation rather than an optimization issue. Conversely, a ReLU neural network with sufficient hidden units $h$ (or Logistic Regression combined with explicit non-linear feature maps) should be able to separate both \texttt{xor} and \texttt{circles} down to the label noise, although narrow ReLU networks ($h = 2$) may struggle with optimization and depend heavily on the random seed due to non-convexity.
+
+% ==============================================================================
+% SECTION 2
+% ==============================================================================
+\section{Preprocessing, Numerical Stability, and Verification}
+
+\paragraph{Why training-only preprocessing:}
+Before training, we standardize each coordinate via $u_j = (x_j - \mu_j)/s_j$ (with $s_j$ computed using \texttt{ddof=0}, and set to $1$ if zero). This brings all coordinates---especially the third non-linear feature $x_1^2 + x_2^2$ in Experiment~B, which has a different scale from $x_1, x_2$---to zero mean and unit variance, making gradient descent well-conditioned with fixed step sizes ($\alpha = 0.1, 0.05$). Mean and standard deviation are estimated exclusively on the training set to prevent data leakage from validation and test; biases remain separate, unregularized parameters so they are not zeroed out by standardization.
+
+\paragraph{Why $\frac{1}{2}(1 + \tanh(z/2))$ instead of the direct sigmoid formula:}
+Rather than directly evaluating $1/(1 + e^{-z})$, we compute probabilities via the exact algebraic identity
+\[
+\sigma(z) = \frac{1}{2}\!\left(1 + \tanh\!\left(\frac{z}{2}\right)\right).
+\]
+The two expressions are mathematically identical, but for very negative $z$ ($z < -709$) the direct formula overflows $e^{-z}$ in \texttt{float64}, producing warnings and potential \texttt{NaN}s, whereas \texttt{np.tanh} saturates cleanly between $-1$ and $+1$ without ever overflowing.
+
+\paragraph{Why preliminary checks (Section 4):}
+Before interpreting any results, we run \texttt{checks.py} to guarantee the absence of corrupted/\texttt{NaN} values, label errors, split leakage, or backpropagation shape bugs:
+\begin{enumerate}
+    \item \textbf{Data integrity and standardization:} The archives matched shapes \texttt{(6000, 2)}, \texttt{(2000, 2)}, \texttt{(1000, 2)} (\texttt{float64}) and \texttt{(6000,)}, \texttt{(2000,)}, \texttt{(1000,)} (\texttt{int64}), with finite values and labels in $\{0, 1\}$. After standardization, the training features achieved $\max_j |\bar{u}_j| \le 1.29 \times 10^{-16}$ and $\max_j |\mathrm{std}(u_j) - 1| \le 1.89 \times 10^{-15}$ on the raw data (and $\le 1.48 \times 10^{-16}$ / $\le 1.55 \times 10^{-15}$ on the mapped 3D splits).
+    \item \textbf{Vectorized evaluation and gradient shapes:} Comparing vectorized predictions against a per-example loop on 5 points yielded a maximum difference of $5.55 \times 10^{-17}$ (Logistic) and $0.00$ (ReLU Network). Gradient shapes matched all parameters (\texttt{dw}: \texttt{(2,)}/\texttt{(3,)}, \texttt{db} scalar; \texttt{dW1}: \texttt{(h, 2)}, \texttt{db1}: \texttt{(h,)}, \texttt{dW2}: \texttt{(1, h)}, \texttt{db2}: \texttt{(1,)} with $\mathrm{ReLU}'(0)=0$). All runs completed 1,000 steps with finite values.
+\end{enumerate}
+
+% ==============================================================================
+% SECTION 3
+% ==============================================================================
+\section{Experiments, Decision Boundaries, and Training Curves}
+
+All hand-written models ran for exactly 1,000 full-gradient updates ($\alpha = 0.1$ from zero for Logistic; $\alpha = 0.05$ for the ReLU Network with seeds 0, 1, 2 from $W^{(1)}_{ij} \sim \mathcal{N}(0, 2/d)$, $W^{(2)}_{1j} \sim \mathcal{N}(0, 1/h)$, zero biases) without early stopping\footnote{\textbf{Early stopping:} a technique that halts training (or restores an earlier checkpoint) when validation loss stops improving; it is disabled here to compare models under an equal fixed budget (1,000 steps).}. Hyperparameters were selected based on final validation error using the prescribed tie-breaking criteria and evaluated once on the test set without retraining on validation (Table~\ref{tab:results}, Figure~\ref{fig:boundaries}).
+
+\paragraph{Computational cost:}
+Both models perform 1,000 passes over 6,000 examples, but Logistic updates 3--4 parameters ($\approx 0.84\text{--}1.31\text{ s}$ including diagnostics every 10 steps), whereas the ReLU Network with $h = 16$ updates 65 parameters with intermediate activations of shape \texttt{(6000, 16)} ($\approx 2.42\text{--}2.56\text{ s}$).
+
+\paragraph{Does decreasing the optimized objective necessarily reduce classification error at every step?}
+Figure~\ref{fig:curves} shows that it does not. For seed 1 (orange) on \texttt{circles}, between updates 20 and 30 the regularized training objective decreases smoothly from $0.6625$ to $0.6421$, yet the training classification error rises from $0.4378$ to $0.4598$ and the validation error rises from $0.4265$ to $0.4680$ (similarly, seed 2 rises on train from $0.3477$ to $0.3548$). Gradient descent minimizes the continuous cross-entropy surrogate rather than the discrete 0--1 loss: calibrating probabilities away from $0.5$ lowers the log-loss even when points near the threshold temporarily cross $0.5$ in the opposite direction.
+
+\begin{table}[H]
+\centering
+\caption{Selected hyperparameters, classification errors across splits ($E_S = \frac{1}{m}\sum \mathbf{1}\{\hat{y}_i \neq y_i\}$, not accuracies), mean unregularized binary cross-entropy (BCE) on the test set, and wall-clock training times. For the ReLU Neural Network, mean $\pm$ sample standard deviation (\texttt{ddof=1}) across fixed seeds $\{0, 1, 2\}$ is reported. Gradient descent timings include diagnostic evaluations every 10 steps; SVM timings reflect the compiled \texttt{libsvm} solver and are not directly comparable to Python loops.}
+\label{tab:results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllccccc}
+\toprule
+\textbf{Dataset} & \textbf{Model} & \textbf{Chosen Hyperparameters} & \textbf{Train Error} & \textbf{Val Error} & \textbf{Test Error} & \textbf{Test BCE} & \textbf{Time (s)} \\
+\midrule
+\texttt{linear}  & Logistic Regression          & $\lambda = 10^{-2}$          & $0.0000$            & $0.0000$            & $0.0000$            & $0.1030$            & $1.128$ \\
+\texttt{linear}  & Linear SVM                   & $C = 0.1$                    & $0.0000$            & $0.0000$            & $0.0000$            & ---                 & $0.201$ \\
+\texttt{linear}  & ReLU Network                 & $h = 2,\ \lambda = 10^{-3}$  & $0.0000 \pm 0.0000$ & $0.0000 \pm 0.0000$ & $0.0000 \pm 0.0000$ & $0.0219 \pm 0.0083$ & $1.078 \pm 0.030$ \\
+\midrule
+\texttt{xor}     & Logistic Regression          & $\lambda = 10^{-2}$          & $0.4830$            & $0.4770$            & $0.4810$            & $0.6929$            & $0.932$ \\
+\texttt{xor}     & Linear SVM                   & $C = 0.1$                    & $0.4855$            & $0.4815$            & $0.4810$            & ---                 & $1.155$ \\
+\texttt{xor}     & ReLU Network                 & $h = 16,\ \lambda = 10^{-3}$ & $0.1088 \pm 0.0002$ & $0.1077 \pm 0.0008$ & $0.1083 \pm 0.0006$ & $0.3574 \pm 0.0024$ & $2.422 \pm 0.167$ \\
+\texttt{xor}     & Logistic ($\phi_{\text{xor}}$) & $\lambda = 10^{-2}$        & $0.1088$            & $0.1065$            & $0.1090$            & $0.3804$            & $0.865$ \\
+\midrule
+\texttt{circles} & Logistic Regression          & $\lambda = 10^{-2}$          & $0.4913$            & $0.4960$            & $0.4990$            & $0.6931$            & $1.314$ \\
+\texttt{circles} & Linear SVM                   & $C = 0.1$                    & $0.4913$            & $0.4960$            & $0.4990$            & ---                 & $0.965$ \\
+\texttt{circles} & ReLU Network                 & $h = 16,\ \lambda = 10^{-3}$ & $0.0513 \pm 0.0001$ & $0.0505 \pm 0.0000$ & $0.0450 \pm 0.0000$ & $0.2433 \pm 0.0006$ & $2.558 \pm 0.315$ \\
+\texttt{circles} & Logistic ($\phi_{\text{circles}}$) & $\lambda = 10^{-3}$    & $0.0518$            & $0.0510$            & $0.0450$            & $0.2353$            & $0.844$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/figure_1.png}
+    \caption{Decision regions and boundaries on the three datasets for all selected models. Each panel shows the original 2D plane with training points (blue: class 0, red: class 1), shared axis limits per dataset, and the boundary curve $\hat{p} = 0.5$ (or score $0$ for SVM). Top to bottom: \texttt{linear}, \texttt{xor}, \texttt{circles}. For the neural network, seed 0 of the selected configuration is shown. On \texttt{circles}, Logistic Regression and Linear SVM collapse to a constant class-1 classifier and exhibit no visible boundary curve.}
+    \label{fig:boundaries}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/figure_2.png}
+    \caption{Training and validation curves over 1,000 full-gradient updates on \texttt{circles}. Chosen before observing the test set, the plot compares the selected Logistic Regression ($\lambda = 10^{-2}$, black) against all three seeds of the selected ReLU Neural Network ($h = 16, \lambda = 10^{-3}$), distinguishing the regularized training objective (top left) from the unregularized validation cross-entropy (top right) and the discrete classification error (bottom row).}
+    \label{fig:curves}
+\end{figure}
+
+% ==============================================================================
+% SECTION 4
+% ==============================================================================
+\section{Discussion of Core Questions}
+
+\subsection{Affine Limitations vs.\ Optimization, Regularization, and Data}
+
+Table~\ref{tab:results}, Figure~\ref{fig:boundaries}, and the validation logs cleanly separate the causes of error:
+\begin{itemize}
+    \item \textbf{Limitations of affine boundaries:} On \texttt{xor} and \texttt{circles}, Logistic Regression achieves test errors of $0.4810$ and $0.4990$ ($\mathrm{BCE} \approx \ln 2 = 0.693$). Linear SVM---solved by a convex solver over $C \in \{0.1, 1, 10\}$---achieves the exact same test errors ($0.4810$ and $0.4990$), and Figure~\ref{fig:curves} shows the logistic loss remaining flat from the very start. The radial symmetry of \texttt{circles} causes linear models to degenerate into a constant classifier (Figure~\ref{fig:boundaries}, bottom left). Analogously, the ReLU network with $h = 2$ fails on \texttt{circles} across all seeds (val error $0.2417 \pm 0.0064$) due to a model-class limitation: two ReLU folds cannot enclose a bounded disk in $\mathbb{R}^2$ (at least three half-spaces are required).
+    \item \textbf{Optimization and regularization:} On \texttt{xor} with $h = 2$ ($\lambda = 0$), the three seeds achieve val errors $\{0.3095, 0.1175, 0.3070\}$ (mean $0.2447 \pm 0.1101$). Because seed 1 reaches $0.1175$, the $h = 2$ class can nearly express XOR; the $\approx 0.31$ error of seeds 0 and 2 is therefore a non-convex optimization failure (suboptimal local basins). Across our grid, $\lambda \in \{0, 10^{-3}, 10^{-2}\}$ left the 0--1 error unchanged while slightly increasing BCE on \texttt{linear} (val BCE $0.0357 \to 0.1029$) due to weight-norm shrinkage.
+\end{itemize}
+
+\subsection{Hidden Units ($h = 2$ vs.\ $h = 16$) and Cross-Seed Variability}
+
+Increasing the hidden width from $h = 2$ to $h = 16$ improves both training and test error on the non-linear problems: on \texttt{xor}, training error drops $0.2443 \to 0.1088$ and val/test error drops $0.2447 \to 0.1077 / 0.1083$; on \texttt{circles}, training error drops $0.2353 \to 0.0513$ and val/test error drops $0.2417 \to 0.0505 / 0.0450$. More units provide polygonal flexibility (Figure~\ref{fig:boundaries}, row 3, col 3) and eliminate poor local minima. On \texttt{linear}, $h = 2$ already achieves $0.0000$.
+
+\paragraph{What cross-seed variability indicates (and what it does not establish):}
+The sample standard deviation (\texttt{ddof=1}) across seeds $\{0, 1, 2\}$ measures the algorithm's sensitivity to random initialization on a fixed dataset. The sharp drop on \texttt{xor} from $0.1101$ ($h = 2$) to $0.0008$ ($h = 16$) demonstrates robust convergence at greater width, but it does not provide confidence intervals on generalization with respect to newly sampled datasets from the population, nor does it prove global optimality.
+
+\subsection{Feature Lifting ($\mathbb{R}^2 \to \mathbb{R}^3$) vs.\ Learned Representations}
+
+In Experiment~B, we increase the feature-space dimensionality from 2 to 3 variables by adding a third non-linear coordinate computed from the raw coordinates, and then re-standardizing on the training split. Although Logistic Regression remains a linear model in $\phi(x) \in \mathbb{R}^3$ whose boundary is a 3D hyperplane $w_1 \phi_1 + w_2 \phi_2 + w_3 \phi_3 + b = 0$, ``lifting'' points into an extra dimension allows a plane to slice apart classes that were intertwined in 2D; projecting that plane back into $\mathbb{R}^2$, the intersection becomes a non-linear curve:
+\begin{itemize}
+    \item $\phi_{\text{xor}}(x) = (x_1, x_2, x_1 x_2)^\top$ adds the product variable $x_1 x_2$, which encodes the quadrant sign interaction ($x_1 x_2 < 0$ for class-1 quadrants and $> 0$ for class-0 quadrants). In 3D the two classes separate along the vertical axis; in 2D the plane produces smooth hyperbolic branches (Figure~\ref{fig:boundaries}, row 2, col 4) and a test error of $0.1090$, matching the $h = 16$ network ($0.1083$).
+    \item $\phi_{\text{circles}}(x) = (x_1, x_2, x_1^2 + x_2^2)^\top$ adds the squared radial distance $r^2$ from the origin, lifting the outer ring above the inner disk onto a 3D paraboloid. A horizontal plane in 3D cuts the paraboloid to yield an exact circle in 2D (Figure~\ref{fig:boundaries}, row 3, col 4), achieving a test error of $0.0450$ and lower test BCE ($0.2353$ vs.\ $0.2433$) in one-third of the time ($0.844\text{ s}$ vs.\ $2.558\text{ s}$).
+\end{itemize}
+When geometric priors are known, manually lifting features turns the problem into fast convex optimization; when priors are absent, the ReLU network automatically learns an equally accurate representation from the original 2 coordinates alone.
+
+\subsection{Label Noise, Finite Samples, and Zero Training Error}
+
+The data generators introduce deliberate random label flips ($10\%$ in \texttt{xor}, $5\%$ in \texttt{circles}), setting irreducible Bayes error floors around $0.10$ and $0.05$, where both the $h = 16$ network and the feature-mapped Logistic model settle without overfitting. Finite validation ($m = 2{,}000$) and test ($m = 1{,}000$) splits introduce a binomial sampling standard deviation $\sqrt{E(1 - E)/m} \approx 0.0069$ at $E = 0.05$, explaining why the test error on \texttt{circles} ($0.0450$) dips slightly below $0.0500$ ($< 0.8\text{ std}$) and why tiny validation differences ($\le 0.001$) are statistical fluctuations.
+
+\paragraph{Would zero training error suffice to prefer a model?}
+No: on noisy data, achieving $0.0000$ training error would mean memorizing flipped labels with irregular decision islands, worsening test error and BCE. Zero training error is desirable only on noiseless, separable data such as \texttt{linear}.
+
+\subsection{Convex Optimization vs.\ Network Non-Convexity}
+
+For Logistic Regression on the standardized matrix $U \in \mathbb{R}^{n \times d}$, the unregularized mean cross-entropy is convex and $L$-smooth:
+\[
+\nabla^2 L(w) = \frac{1}{n} U^\top \operatorname{diag}\!\big(\hat{p}(1 - \hat{p})\big) U \preceq \frac{1}{4n} U^\top U.
+\]
+\begin{itemize}
+    \item \textbf{Regularized ($\lambda > 0$):} Adding $\lambda \|w\|_2^2$ makes the objective strongly convex in $w$ (with modulus $2\lambda$) and $(L + 2\lambda)$-smooth, guaranteeing a unique finite global minimum and linear convergence for $\alpha < 2/(L + 2\lambda)$.
+    \item \textbf{Unregularized ($\lambda = 0$) on separable data (\texttt{linear}):} Gradient descent ($\alpha < 2/L$) drives the loss toward $\inf L = 0$ at rate $\mathcal{O}(1/k)$, but no finite minimum exists: rescaling any separating direction $c(w, b)$ as $c \to +\infty$ strictly decreases BCE toward $0$ without ever reaching it, so $\|w_k\|_2 \to \infty$.
+\end{itemize}
+
+\paragraph{Why these conclusions do not transfer to the ReLU network:}
+Composing two affine layers with ReLU ($W_2 \max(0, W_1 x + b_1) + b_2$) destroys convexity and global $L$-smoothness. Bilinear products between weights, neuron permutation symmetries, inactive ReLU units, and kinks at $Z^{(1)}_{ij} = 0$ create saddle points and suboptimal local minima even when $\lambda > 0$, explaining the spread $\{0.3105, 0.1175, 0.3075\}$ across seeds for $h = 2$ on \texttt{xor}.
+
+\begin{quote}
+\textbf{Summary (Core Question):} Classifiers fail due to \textbf{model-class limitations} when affine rules face non-linear geometries (\texttt{xor}, \texttt{circles}) or when an $h = 2$ ReLU network must enclose a disk; they fail due to \textbf{optimization} when non-convex, narrow networks ($h = 2$ on \texttt{xor}) become trapped in unfavorable initializations.
+\end{quote}
+
+\end{document}
