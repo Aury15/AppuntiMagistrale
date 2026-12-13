@@ -541,4 +541,6 @@ Until now we studied how a process can communicate with another process, but now
 
 Best effort broadcast (BEB)
  
-When a process wants to send a message, the system tries to deliver it to all processes. It guarantees the reliability 
+When a process wants to send a message, the system tries to deliver it to all processes. It guarantees the reliability only if the sender does not crashes. This algorithm has three properties: 
+- **BEB1, validity**: if a correct process broadcast a message m, then every correct process eventually delivers m
+- **BEB2, no duplicatio**
