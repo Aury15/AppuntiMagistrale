@@ -691,3 +691,5 @@ If a process wants to broadcast a message:
 Its used random selection to makes dissemination more scalable in large and dynamic ds.
 
 
+Eager probabilistic gossip 
+
