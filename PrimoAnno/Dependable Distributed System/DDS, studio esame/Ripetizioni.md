@@ -618,3 +618,5 @@ $$
 &\quad \quad \textbf{trigger } \langle beb, \text{Broadcast} \mid [\text{DATA}, s, m] \rangle;
 \end{aligned}
 $$
+Each process maintains a delivered set. The first time it receives $m$ (i.e., $m \notin \text{delivered}$), it adds it to delivered, delivers it to the application (rb, Deliver), and immediately rebroadcasts it to everyone via beb, Broadcast.
+
