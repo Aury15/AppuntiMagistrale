@@ -633,31 +633,32 @@ So in this algorithm when a process receive $m$ for the first time puts it into 
 In a synchronous system
 $$
 \begin{aligned}
-&\textbf{Algorithm 3.4: } \text{All-Ack Uniform Reliable Broadcast.  } \\
+&\textbf{Algorithm 3.4: } \text{All-Ack Uniform Reliable Broadcast} \\
 &\textbf{Implements:} \text{ UniformReliableBroadcast, instance } urb. \\
-&\textbf{Uses:} \text{ BestEffortBroadcast, instance } beb. \\
+&\textbf{Uses:} \text{ BestEffortBroadcast, instance } beb; \\
 &\quad \text{PerfectFailureDetector, instance } \mathcal{P}. \\[0.8em]
 &\textbf{upon event } \langle urb, \text{Init} \rangle \textbf{ do} \\
-&\quad \text{delivered} := \emptyset; \\
-&\quad \text{pending} := \emptyset; \\
-&\quad \text{correct} := \Pi; \\
-&\quad \textbf{forall } m \textbf{ do } \text{ack}[m] := \emptyset; \\[0.8em]
+&\quad \text{delivered} := \emptyset; \quad \text{// Set of messages already urb-delivered} \\
+&\quad \text{pending} := \emptyset; \quad \text{// Set of } (s, m) \text{ pairs seen and currently being relayed} \\
+&\quad \text{correct} := \Pi; \quad \text{// Initially assume all processes are alive} \\
+&\quad \textbf{forall } m \textbf{ do } \text{ack}[m] := \emptyset; \quad \text{// Track processes that have acknowledged (relayed) } m \\[0.8em]
 &\textbf{upon event } \langle urb, \text{Broadcast} \mid m \rangle \textbf{ do} \\
-&\quad \text{pending} := \text{pending} \cup \{(\text{self}, m)\}; \\
-&\quad \textbf{trigger } \langle beb, \text{Broadcast} \mid [\text{DATA}, \text{self}, m] \rangle; \\[0.8em]
+&\quad \text{pending} := \text{pending} \cup \{(\text{self}, m)\}; \quad \text{// Mark } m \text{ as pending to avoid re-sending on self-delivery} \\
+&\quad \textbf{trigger } \langle beb, \text{Broadcast} \mid [\text{DATA}, \text{self}, m] \rangle; \quad \text{// Send } m \text{ tagged with original sender via BEB} \\[0.8em]
 &\textbf{upon event } \langle beb, \text{Deliver} \mid p, [\text{DATA}, s, m] \rangle \textbf{ do} \\
-&\quad \text{ack}[m] := \text{ack}[m] \cup \{p\}; \\
-&\quad \textbf{if } (s, m) \notin \text{pending} \textbf{ then} \\
-&\quad \quad \text{pending} := \text{pending} \cup \{(s, m)\}; \\
-&\quad \quad \textbf{trigger } \langle beb, \text{Broadcast} \mid [\text{DATA}, s, m] \rangle; \\[0.8em]
+&\quad \text{ack}[m] := \text{ack}[m] \cup \{p\}; \quad \text{// Record that process } p \text{ has received and relayed } m \\
+&\quad \textbf{if } (s, m) \notin \text{pending} \textbf{ then} \quad \text{// If this is the first time seeing } m \\
+&\quad \quad \text{pending} := \text{pending} \cup \{(s, m)\}; \quad \text{// Add } (s, m) \text{ to pending} \\
+&\quad \quad \textbf{trigger } \langle beb, \text{Broadcast} \mid [\text{DATA}, s, m] \rangle; \quad \text{// Relay } m \text{ to everyone (acts as implicit ack)} \\[0.8em]
 &\textbf{upon event } \langle \mathcal{P}, \text{Crash} \mid p \rangle \textbf{ do} \\
-&\quad \text{correct} := \text{correct} \setminus \{p\}; \\[0.8em]
+&\quad \text{correct} := \text{correct} \setminus \{p\}; \quad \text{// Remove crashed process } p \text{ from the set of alive processes} \\[0.8em]
 &\textbf{function } \text{candeliver}(m) \textbf{ returns } \text{Boolean} \textbf{ is} \\
-&\quad \textbf{return } (\text{correct} \subseteq \text{ack}[m]); \\[0.8em]
+&\quad \textbf{return } (\text{correct} \subseteq \text{ack}[m]); \quad \text{// True once every currently alive process has acked } m \\[0.8em]
 &\textbf{upon exists } (s, m) \in \text{pending} \textbf{ such that } \text{candeliver}(m) \land m \notin \text{delivered} \textbf{ do} \\
-&\quad \text{delivered} := \text{delivered} \cup \{m\}; \\
-&\quad \textbf{trigger } \langle urb, \text{Deliver} \mid s, m \rangle;
+&\quad \text{delivered} := \text{delivered} \cup \{m\}; \quad \text{// Mark } m \text{ as delivered to prevent duplicates (URB2)} \\
+&\quad \textbf{trigger } \langle urb, \text{Deliver} \mid s, m \rangle; \quad \text{// Safely deliver } m \text{ to the application (ensures URB4)}
 \end{aligned}
 $$
+
 
 
