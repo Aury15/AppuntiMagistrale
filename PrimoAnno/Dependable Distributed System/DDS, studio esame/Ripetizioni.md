@@ -668,4 +668,4 @@ The majority of processes is correct when: $\boxed{ \#Correct>\frac{n}{2} }$
 ![[Ripetizioni-1797177345093.webp]]
 
 Probabilistic broadcast 
-We need an algorithm that is m
+We need an algorithm that is less scalable, so we sacrifice the deterministic guarantee. 
