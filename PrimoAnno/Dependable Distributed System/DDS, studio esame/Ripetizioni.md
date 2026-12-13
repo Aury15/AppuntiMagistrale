@@ -483,3 +483,40 @@ $$
 $$
 
 
+$$
+\begin{aligned}
+&\textbf{Algorithm 2.9: } \text{Elect Lower Epoch} \\
+&\textbf{Implements: } \text{EventualLeaderDetector, instance } \Omega \\
+&\textbf{Uses: } \text{FairLossPointToPointLinks, instance } fll \\[6pt]
+&\textbf{upon event } \langle \Omega, \text{Init} \rangle \text{ do} \\
+&\quad \text{epoch} := 0; \\
+&\quad \text{store}(\text{epoch}); \\
+&\quad \text{candidates} := \emptyset; \\
+&\quad \text{trigger } \langle \Omega, \text{Recovery} \rangle; \\[6pt]
+&\textbf{upon event } \langle \Omega, \text{Recovery} \rangle \text{ do} \\
+&\quad \text{leader} := \text{maxrank}(\Pi); \\
+&\quad \text{trigger } \langle \Omega, \text{Trust} \mid \text{leader} \rangle; \\
+&\quad \text{delay} := \Delta; \\
+&\quad \text{retrieve}(\text{epoch}); \\
+&\quad \text{epoch} := \text{epoch} + 1; \\
+&\quad \text{store}(\text{epoch}); \\
+&\quad \textbf{forall } p \in \Pi \text{ do} \\
+&\qquad \text{trigger } \langle fll, \text{Send} \mid p, [\text{HEARTBEAT}, \text{epoch}] \rangle; \\
+&\quad \text{candidates} := \emptyset; \\
+&\quad \text{starttimer}(\text{delay}); \\
+&\textbf{upon event } \langle \text{Timeout} \rangle \text{ do} \\
+&\quad \text{newleader} := \text{select}(\text{candidates}); \\
+&\quad \textbf{if } \text{newleader} \neq \text{leader} \textbf{ then}\\
+&\qquad \text{delay} := \text{delay} + \Delta; \\
+&\qquad \text{leader} := \text{newleader};\\
+&\qquad \text{trigger } \langle \Omega, \text{Trust} \mid \text{leader} \rangle;\\
+&\quad \textbf{forall } p \in \Pi \text{ do} \\
+&\qquad \text{trigger } \langle fll, \text{Send} \mid p, [\text{HEARTBEAT}, \text{epoch}] \rangle;\\
+&\quad \text{candidates} := \emptyset; \\
+&\quad \text{starttimer}(\text{delay}); \\[6pt]
+&\textbf{upon event } \langle fll, \text{Deliver} \mid q, [\text{HEARTBEAT}, ep] \rangle \text{ do} \\
+&\quad \textbf{if exists } (s, e) \in \text{candidates} \text{ such that } s = q \land e < ep \textbf{ then} \\
+&\qquad \text{candidates} := \text{candidates} \setminus \{(q, e)\}; \\
+&\quad \text{candidates} := \text{candidates} \cup (q, ep);
+\end{aligned}
+$$
