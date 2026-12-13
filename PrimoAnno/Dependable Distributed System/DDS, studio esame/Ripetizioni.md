@@ -669,3 +669,4 @@ The majority of processes is correct when: $\boxed{ \#Correct>\frac{n}{2} }$
 
 Probabilistic broadcast 
 We need an algorithm that is less scalable, so we sacrifice the deterministic guarantee. 
+Probabilistic Broadcast follows a different philosophy: It does not guarantee delivery of every message to every process, but it does attempt to guarantee a very high probability of delivery. This algorithm has three propert
