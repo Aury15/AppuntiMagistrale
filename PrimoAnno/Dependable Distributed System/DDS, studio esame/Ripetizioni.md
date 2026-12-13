@@ -541,4 +541,4 @@ Until now we studied how a process can communicate with another process, but now
 
 Best effort broadcast (BEB)
  
-BEB guarantee 
+When a process wants to send a message, the system tries to deliver it to all processes. It guarantees the reliability 
