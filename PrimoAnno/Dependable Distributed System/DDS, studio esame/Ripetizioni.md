@@ -623,4 +623,4 @@ Each process maintains a delivered set. The first time it receives $m$ (i.e., $m
 ![[Ripetizioni-1797175989403.webp]]
 
 Uniform reliable broadcast
-This algorithm answ
+This algorithm answer to the question "What happen if a faulty process delivers a message and then fails/crashes?"
