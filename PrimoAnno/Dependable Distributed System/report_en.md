@@ -101,13 +101,13 @@ All hand-written models ran for exactly 1,000 full-gradient updates ($\alpha = 0
 
 ### Figure 1: Decision Regions and Boundaries
 
-![Figure 1: Decision regions and boundaries](images/figure_1.png)
+![Figure 1: Decision regions and boundaries](figure_1.png)
 
 > **Figure 1:** Decision regions and boundaries on the three datasets for all selected models. Each panel shows the original 2D plane with training points (blue: class 0, red: class 1), shared axis limits per dataset, and the boundary curve $\hat{p} = 0.5$ (or score 0 for SVM). Top to bottom: `linear`, `xor`, `circles`. For the neural network, seed 0 of the selected configuration is shown. On `circles`, Logistic Regression and Linear SVM collapse to a constant class-1 classifier and exhibit no visible boundary curve.
 
 ### Figure 2: Training and Validation Curves on `circles`
 
-![Figure 2: Training and validation curves on circles](images/figure_2.png)
+![Figure 2: Training and validation curves on circles](figure_2.png)
 
 > **Figure 2:** Training and validation curves over 1,000 full-gradient updates on `circles`. Chosen before observing the test set, the plot compares the selected Logistic Regression ($\lambda = 10^{-2}$, black) against all three seeds of the selected ReLU Neural Network ($h = 16, \lambda = 10^{-3}$), distinguishing the regularized training objective (top left) from the unregularized validation cross-entropy (top right) and the discrete classification error (bottom row).
 
