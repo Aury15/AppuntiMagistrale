@@ -682,4 +682,5 @@ Probabilistic Broadcast follows a different philosophy: It does not guarantee de
 - **PB1, probabilistic validity**: there is a positive value $\epsilon$ such that when a correct process broadcasts a message $m$ the probability that every correct process eventually delivers $m$ is at leas $1 - \epsilon$ 
 - **PB2, no duplication**: no message is delivered more than once
 - **PB3, no creation**: if a process delivers a message $m$ with a sender $s$ then $m$ was previously broadcast by $s$.
-Probabilistic broadcast relies on a technique called **gossip dissemination**. The main idea is that each process forwards a received message to a limited number of randomly selected processes. Instead of sending a mess
+Probabilistic broadcast relies on a technique called **gossip dissemination**. The main idea is that each process forwards a received message to a limited number of randomly selected processes. Instead of sending a message to every process in the systems, each process selects only $k$ targets. 
+
