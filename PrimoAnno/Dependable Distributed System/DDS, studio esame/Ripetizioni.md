@@ -599,3 +599,4 @@ $$
 \end{aligned}
 $$
 
+The eager reliable broadcast uses only beb. ERB can be used also in asynchronous 
