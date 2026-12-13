@@ -662,7 +662,11 @@ $$
 
 Asynchronous system
 >[!Warning]
->We need to assume a majority of correct processes.
-Supponiamo che il sistema contenga \(n\) processi.
+>We need to assume a majority of correct processes. Suppose the system contains \(n\) processes.
+
+The majority of processes is correct when: $\boxed{ \#Correct>\frac{n}{2} }$
+![[Ripetizioni-1797177345093.webp]]
+
+Probabilistic broadcast 
 
 
