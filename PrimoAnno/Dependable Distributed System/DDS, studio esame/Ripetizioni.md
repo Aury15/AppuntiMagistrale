@@ -417,3 +417,8 @@ $$To prove that $\diamond\mathcal{P}$ is **correct**, we have to prove that it s
 	   - When $q$ detects `alive ∩ suspected ≠ ∅`, it triggers `Restore(p)` and **increases `delay`** (`delay := delay + Δ`).
 	   - Since `delay` grows on every false suspicion, after $\text{GST}$ it will eventually exceed the real round-trip time ($2\Delta^*$).
 	   - From that point on, every `HEARTBEATREQUEST` and `HEARTBEATREPLY` between $q$ and $p$ completes before `<Timeout>`, so $p$ is always in `alive` and is never suspected again.
+
+## Ripetizione giorno 7
+
+Leader election
+
