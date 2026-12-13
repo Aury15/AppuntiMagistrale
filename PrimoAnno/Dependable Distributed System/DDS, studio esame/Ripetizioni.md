@@ -455,3 +455,5 @@ In real-world systems, **which are asynchronous or partially synchronous**, impl
 - We do not elect a leader but we elect a trusted one for the moment
 - Processes can changes idea and elect another trusted one
 This algorithm has two property:
+- **ELD1, Eventual accuracy:** there is a time after which all correct processes place their trust in the same correct process
+- **ELD2, eventual agreement:** there is a time after 
