@@ -627,3 +627,6 @@ This algorithm answer to the question "What happen if a faulty process delivers 
 - **URB4, Uniform Agreement:**  if a message $m$ is delivered by any process, correct or faulty, then all correct processes must eventually deliver $m$. 
 
 So in this algorithm when a process receive $m$ for the first time puts it into a pending set and re-transmit it using beb to everyone else.  Every process know who has already received $m$ or re-transmitted it using a set ack[m]. A process do urb, delivery only when the condition "canDeliver(m)" when it has mathematical certainty that at least one correct process has already $m$. 
+
+![[Ripetizioni-1797176909417.webp|673]]
+![[Ripetizioni-1797176920342.webp|678]]
