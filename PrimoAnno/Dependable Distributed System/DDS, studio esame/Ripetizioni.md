@@ -582,21 +582,22 @@ $$
 &\quad \text{BestEffortBroadcast, instance } beb; \\
 &\quad \text{PerfectFailureDetector, instance } \mathcal{P}. \\[0.8em]
 &\textbf{upon event } \langle rb, \text{Init} \rangle \textbf{ do} \\
-&\quad \text{correct} := \Pi; \\
-&\quad \text{from}[p] := [\emptyset]^N; \\[0.8em]
+&\quad \text{correct} := \Pi; \quad \text{// Initially assume all processes are alive} \\
+&\quad \text{from}[p] := [\emptyset]^N; \quad \text{// Store delivered messages per original sender } p \\[0.8em]
 &\textbf{upon event } \langle rb, \text{Broadcast} \mid m \rangle \textbf{ do} \\
-&\quad \textbf{trigger } \langle beb, \text{Broadcast} \mid [\text{Data}, \textit{self}, m] \rangle; \\[0.8em]
+&\quad \textbf{trigger } \langle beb, \text{Broadcast} \mid [\text{Data}, \textit{self}, m] \rangle; \quad \text{// Tag } m \text{ with original sender and send via BEB} \\[0.8em]
 &\textbf{upon event } \langle beb, \text{Deliver} \mid p, [\text{Data}, s, m] \rangle \textbf{ do} \\
-&\quad \textbf{if } m \notin \text{from}[s] \textbf{ then} \\
-&\quad \quad \textbf{trigger } \langle rb, \text{Deliver} \mid s, m \rangle; \\
-&\quad \quad \text{from}[s] := \text{from}[s] \cup \{m\}; \\
-&\quad \quad \textbf{if } s \notin \text{correct} \textbf{ then} \\
-&\quad \quad \quad \textbf{trigger } \langle beb, \text{Broadcast} \mid [\text{Data}, s, m] \rangle; \\[0.8em]
+&\quad \textbf{if } m \notin \text{from}[s] \textbf{ then} \quad \text{// Prevent duplicate delivery (RB2)} \\
+&\quad \quad \textbf{trigger } \langle rb, \text{Deliver} \mid s, m \rangle; \quad \text{// Deliver } m \text{ to the application layer} \\
+&\quad \quad \text{from}[s] := \text{from}[s] \cup \{m\}; \quad \text{// Record } m \text{ as received from original sender } s \\
+&\quad \quad \textbf{if } s \notin \text{correct} \textbf{ then} \quad \text{// If original sender } s \text{ already crashed...} \\
+&\quad \quad \quad \textbf{trigger } \langle beb, \text{Broadcast} \mid [\text{Data}, s, m] \rangle; \quad \text{// ...relay } m \text{ to ensure Agreement (RB4)} \\[0.8em]
 &\textbf{upon event } \langle \mathcal{P}, \text{Crash} \mid p \rangle \textbf{ do} \\
-&\quad \text{correct} := \text{correct} \setminus \{p\}; \\
-&\quad \textbf{forall } m \in \text{from}[p] \textbf{ do} \\
-&\quad \quad \textbf{trigger } \langle beb, \text{Broadcast} \mid [\text{Data}, p, m] \rangle;
+&\quad \text{correct} := \text{correct} \setminus \{p\}; \quad \text{// Mark process } p \text{ as crashed} \\
+&\quad \textbf{forall } m \in \text{from}[p] \textbf{ do} \quad \text{// For every message previously received from } p \\
+&\quad \quad \textbf{trigger } \langle beb, \text{Broadcast} \mid [\text{Data}, p, m] \rangle; \quad \text{// Relay via BEB so all correct nodes receive it}
 \end{aligned}
 $$
 
-The eager reliable broadcast uses only beb. ERB can be used also in asynchronous 
+The eager reliable broadcast uses only beb. ERB can be used also in asynchronous system, we do not need failure detector. 
+Ever process manteni
