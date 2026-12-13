@@ -623,4 +623,5 @@ Each process maintains a delivered set. The first time it receives $m$ (i.e., $m
 ![[Ripetizioni-1797175989403.webp]]
 
 Uniform reliable broadcast
-This algorithm answer to the question "What happen if a faulty process delivers a message and then fails/crashes?". In the algorithm RB a process can deliver a message and then crashes before the ri-transmission. If anyone received $m$, the healthy process
+This algorithm answer to the question "What happen if a faulty process delivers a message and then fails/crashes?". In the algorithm RB a process can deliver a message and then crashes before the ri-transmission. If anyone received $m$, the healthy processes never delivers it. This is a problem if the crashed process already did an action. So URB introduces a stronger property:
+-**URB4, Uniform Agreement**
