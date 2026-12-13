@@ -534,3 +534,5 @@ $$
 | **Node Tracking Logic** | **By exclusion** (tracks `suspected`, assumes everyone else is alive) | **By inclusion** (resets `candidates` every round, tracks only received heartbeats) |
 | **Execution Style** | Reactive (updates leader immediately upon `Suspect`/`Restore`) | Round-based (re-evaluates leader only on `Timeout`) |
 | **Handling Flapping Nodes** | Not applicable (no recovery) | Penalizes frequent restarts by incrementing `epoch` on each `Recovery` |
+
+Broadcast communic
