@@ -540,5 +540,5 @@ Broadcast communications
 Until now we studied how a process can communicate with another process, but now we want to study how a process can communicate with an entire group of processes. This type of communication is called broadcast communications.  We have many algorithm
 
 Best effort broadcast (BEB)
-
+ 
 
