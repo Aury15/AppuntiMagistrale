@@ -52,7 +52,7 @@ ritmo: 3-4 ore/giorno
 - [x] **Sab 5 – Dom 6 dic:** Tempo fisico e logico, Logical Clocks (Lamport, Vector Clocks) (`Time in distributed systems`, `Logical Clocks...`)
 - [x] **Lun 7 dic (Oggi):** Mutual Exclusion (Coordinator, Token e Quorum Algorithms) + `Exercises 1.pdf` / [[Scheda 1]]
 - [x] **Mar 8 dic:** Failure Detection &
-- [ ] Leader Election + inizia `Exercises 2.pdf`
+- [x] Leader Election + inizia `Exercises 2.pdf`
 - [ ] **Mer 9 dic:** Broadcast Communications (Best-effort, Reliable, Uniform) & Probabilistic Broadcast + completa `Exercises 2.pdf`
 - [ ] **Gio 10 dic:** Consensus (Crash-stop) & Paxos — prima passata sui meccanismi e proprietà (Agreement, Validity, Termination)
 - [ ] **Ven 11 dic:** Ordered Communication & Total Order Broadcast + `Exercises 3.pdf` (prima parte)
