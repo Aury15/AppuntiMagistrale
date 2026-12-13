@@ -543,4 +543,19 @@ Best effort broadcast (BEB)
  
 When a process wants to send a message, the system tries to deliver it to all processes. It guarantees the reliability only if the sender does not crashes. This algorithm has three properties: 
 - **BEB1, validity**: if a correct process broadcast a message m, then every correct process eventually delivers m
-- **BEB2, no duplicatio**
+- **BEB2, no duplication**: no message is delivered more than once. 
+- **BEB3, no creation**: if a process delivers a message m with sender s, then m was previously broadcast by process s.
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 3.1: } \text{Basic Broadcast} \\
+&\textbf{Implements:} \text{ BestEffortBroadcast, instance } beb. \\
+&\textbf{Uses:} \text{ PerfectPointToPointLinks, instance } pl. \\[0.8em]
+&\textbf{upon event } \langle beb, \text{Broadcast} \mid m \rangle \textbf{ do} \\
+&\quad \textbf{forall } q \in \Pi \textbf{ do} \\
+&\quad \quad \textbf{trigger } \langle pl, \text{Send} \mid q, m \rangle; \\[0.8em]
+&\textbf{upon event } \langle pl, \text{Deliver} \mid p, m \rangle \textbf{ do} \\
+&\quad \textbf{trigger } \langle beb, \text{Deliver} \mid p, m \rangle;
+\end{aligned}
+$$
+
