@@ -667,6 +667,15 @@ Asynchronous system
 The majority of processes is correct when: $\boxed{ \#Correct>\frac{n}{2} }$
 ![[Ripetizioni-1797177345093.webp]]
 
+
+Ack implosion
+Quando un mittente invia un messaggio in broadcast a $N$ processi e richiede una conferma di ricezione (**ACK**) da tutti (per sapere quando può liberare il buffer o garantire la consegna), tutti gli $N$ destinatari rispondono **contemporaneamente** allo stesso mittente. Il mittente viene sommerso da un'ondata di $O(N)$ pacchetti in ingresso nello stesso istante. - Saturazione della banda e della CPU del mittente, overflow dei buffer di rete e conseguente perdita degli ACK stessi. Questo innesca ritrasmissioni inutili che peggiorano ulteriormente la congestione, facendo crollare le prestazioni del sistema al crescere di $N$.
+ Per evitare che tutti parlino direttamente con il mittente, i processi vengono organizzati in una **topologia ad albero** con fattore di ramificazione (_branching factor_) $k$, in cui il mittente è la radice.
+ **Come funziona (aggregazione dal basso verso l'alto):**
+1. **Foglie:** Quando ricevono il messaggio, inviano il proprio ACK solo al proprio nodo **padre**.
+2. **Nodi interni:** Attendono di ricevere gli ACK da tutti i propri $k$ figli, li **aggregano in un unico ACK cumulativo** e lo inoltrano al proprio padre.
+3. **Radice (mittente):** Riceve solo $k$ ACK (uno per ciascun figlio diretto) invece di $N - 1$. Quando arrivano tutti, ha la certezza che l'intero albero ha ricevuto il messaggio.
+
 Probabilistic broadcast 
 We need an algorithm that is less scalable, so we sacrifice the deterministic guarantee. 
 Probabilistic Broadcast follows a different philosophy: It does not guarantee delivery of every message to every process, but it does attempt to guarantee a very high probability of delivery. This algorithm has three property:
