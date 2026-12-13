@@ -558,4 +558,9 @@ $$
 &\quad \textbf{trigger } \langle beb, \text{Deliver} \mid p, m \rangle;
 \end{aligned}
 $$
+>[!Warning]
+>If the sender crashes after sending $m$ to half of the nodes, the network does nothing for the remaining nodes: the system ends up in an inconsistent state.
+
+
+![[Ripetizioni-1797161672403.webp]]
 
