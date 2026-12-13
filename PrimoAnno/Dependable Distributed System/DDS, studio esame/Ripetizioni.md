@@ -422,3 +422,4 @@ $$To prove that $\diamond\mathcal{P}$ is **correct**, we have to prove that it s
 
 Leader election
 
+In distributed system, instead of monitoring the state of all nodes we can ele
