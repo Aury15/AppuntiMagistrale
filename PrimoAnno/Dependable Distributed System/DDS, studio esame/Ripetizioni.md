@@ -622,3 +622,4 @@ Each process maintains a delivered set. The first time it receives $m$ (i.e., $m
 
 ![[Ripetizioni-1797175989403.webp]]
 
+Uniform reliable broadcast
