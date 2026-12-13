@@ -687,5 +687,7 @@ How works the gossip dissemination?
 If a process wants to broadcast a message:
 - The original process sends the message to k randomly selected processes.
 - Each process that receives the message forwards it to another k randomly selected processes. 
-- This process continues for a limited number of rounds r. 
+- This process continues for a limited number of rounds r.
+Its used random selection to makes dissemination more scalable in large and dynamic ds.
+
 
