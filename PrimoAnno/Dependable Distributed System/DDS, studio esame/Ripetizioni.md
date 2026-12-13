@@ -693,3 +693,12 @@ Its used random selection to makes dissemination more scalable in large and dyna
 
 Eager probabilistic gossip 
 
+The classic implementation uses Fair-Loss Links (`fll`) and is based on two fundamental parameters:
+- Fanout ($k$): The number of randomly chosen processes to forward the message to.
+- Rounds ($R$): The maximum number of "hops" (TTL) the message can make before stopping.
+1. Broadcast: The sender delivers $m$ to itself, adds it to `delivered`, and sends `[GOSSIP, self, m, R - 1]` to $k$ randomly chosen processes.
+2. Receive (`fll, Deliver`): When a node receives `[GOSSIP, s, m, r]`:
+- If $m \notin \text{delivered}$: adds it to `delivered` and does `pb, Deliver`.
+- If $r > 0$: chooses other $k$ nodes at random and forwards `[GOSSIP, s, m, r - 1]`.
+The spread grows exponentially like an epidemic. With a fanout $k$ proportional to $\log N$ (and $R \approx \log_k N$), the probability of the message reaching the entire network approaches $1$, using only $O(N \log N)$ messages instead of $O(N^2)$.
+
