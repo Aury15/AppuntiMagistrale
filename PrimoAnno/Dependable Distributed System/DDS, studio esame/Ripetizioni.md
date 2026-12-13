@@ -566,4 +566,4 @@ $$
 
 Reliable broadcast
 The reliable broadcast solve the sender-crash problem, adding a property:
-- **RB4, agreement** : if a correct process d
+- **RB4, agreement** : if a correct process delivers a message $m$, then all correct processes eventually deliver $m$. 
