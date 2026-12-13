@@ -424,5 +424,6 @@ Leader election
 
 In distributed system, instead of monitoring the state of all nodes we can elect one coordinator, the leader. So we known \hat{t} at least one process is alive. 
 This algorithm has two property:
-- **$LE_{1}$, Eventual detection**: there are no valid proce
-- $LE_{2}$**, accuracy**:
+- **$LE_{1}$, Eventual detection**: there are no valid processes or a valid process is eventually elected as a leader.
+- $LE_{2}$**, accuracy**: if a process is the leader, all prev. leaders have certainly failed. 
+This implementation uses a prefect failure \dete ctor.
