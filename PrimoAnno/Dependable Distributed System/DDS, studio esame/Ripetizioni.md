@@ -601,3 +601,20 @@ $$
 
 The eager reliable broadcast uses only beb. ERB can be used also in asynchronous system, we do not need failure detector. The logic of this algorithm is very easy: every process that receive a message for the first time re-send this message (immediately) to all the processes. So we don't have to wait that a process fail and we don't have to know if a process is failed or either.
 Ever process manteni
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 3.3: } \text{Eager Reliable Broadcast} \\
+&\textbf{Implements:} \text{ ReliableBroadcast, instance } rb. \\
+&\textbf{Uses:} \text{ BestEffortBroadcast, instance } beb. \\[0.8em]
+&\textbf{upon event } \langle rb, \text{Init} \rangle \textbf{ do} \\
+&\quad \text{delivered} := \emptyset; \\[0.8em]
+&\textbf{upon event } \langle rb, \text{Broadcast} \mid m \rangle \textbf{ do} \\
+&\quad \textbf{trigger } \langle beb, \text{Broadcast} \mid [\text{DATA}, \text{self}, m] \rangle; \\[0.8em]
+&\textbf{upon event } \langle beb, \text{Deliver} \mid p, [\text{DATA}, s, m] \rangle \textbf{ do} \\
+&\quad \textbf{if } m \notin \text{delivered} \textbf{ then} \\
+&\quad \quad \text{delivered} := \text{delivered} \cup \{m\}; \\
+&\quad \quad \textbf{trigger } \langle rb, \text{Deliver} \mid s, m \rangle; \\
+&\quad \quad \textbf{trigger } \langle beb, \text{Broadcast} \mid [\text{DATA}, s, m] \rangle;
+\end{aligned}
+$$
