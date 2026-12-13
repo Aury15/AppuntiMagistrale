@@ -626,4 +626,4 @@ Uniform reliable broadcast
 This algorithm answer to the question "What happen if a faulty process delivers a message and then fails/crashes?". In the algorithm RB a process can deliver a message and then crashes before the ri-transmission. If anyone received $m$, the healthy processes never delivers it. This is a problem if the crashed process already did an action. So URB introduces a stronger property:
 - **URB4, Uniform Agreement:**  if a message $m$ is delivered by any process, correct or faulty, then all correct processes must eventually deliver $m$. 
 
-So in this algorit
+So in this algorithm when a process receive $m$ for the first time puts it into a pending set and re-transmit it using beb to everyone else.  Every process know who has already received $m$ or re-transmitted it
