@@ -571,4 +571,5 @@ The reliable broadcast solve the sender-crash problem, adding a property:
 >[!warning]
 >**BEB** ensures the reliability of communication when the sender is correct. **RB** also ensures agreement between the correct processes on message delivery.
 
-We have two type of implementations: lazy reliable broadcast and eager reliable broadc
+We have two type of implementations: lazy reliable broadcast and eager reliable broadcast.
+The lazy 
