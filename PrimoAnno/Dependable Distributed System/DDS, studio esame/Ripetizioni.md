@@ -445,4 +445,9 @@ $$
 &\quad \textbf{trigger } \langle le, \text{Leader} \mid \text{leader} \rangle;
 \end{aligned}
 $$
-So with the perfect failure detector we do not have false suspect. 
+So with the perfect failure detector we do not have false suspect. This algorithm is based on the max rank of a process. If the leader does not has the max rank it can not be the leader. 
+
+![[Ripetizioni-1797154324913.webp]]
+
+Eventual leader election
+
