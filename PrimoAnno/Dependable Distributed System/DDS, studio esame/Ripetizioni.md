@@ -423,4 +423,6 @@ $$To prove that $\diamond\mathcal{P}$ is **correct**, we have to prove that it s
 Leader election
 
 In distributed system, instead of monitoring the state of all nodes we can elect one coordinator, the leader. So we known \hat{t} at least one process is alive. 
-This algorithm has two pro perty
+This algorithm has two property:
+- **$LE_{1}$, Eventual detection**: there are no valid proce
+- $LE_{2}$**, accuracy**:
