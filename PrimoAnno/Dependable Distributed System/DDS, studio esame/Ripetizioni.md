@@ -669,12 +669,12 @@ The majority of processes is correct when: $\boxed{ \#Correct>\frac{n}{2} }$
 
 
 Ack implosion
-Quando un mittente invia un messaggio in broadcast a $N$ processi e richiede una conferma di ricezione (**ACK**) da tutti (per sapere quando può liberare il buffer o garantire la consegna), tutti gli $N$ destinatari rispondono **contemporaneamente** allo stesso mittente. Il mittente viene sommerso da un'ondata di $O(N)$ pacchetti in ingresso nello stesso istante. - Saturazione della banda e della CPU del mittente, overflow dei buffer di rete e conseguente perdita degli ACK stessi. Questo innesca ritrasmissioni inutili che peggiorano ulteriormente la congestione, facendo crollare le prestazioni del sistema al crescere di $N$.
- Per evitare che tutti parlino direttamente con il mittente, i processi vengono organizzati in una **topologia ad albero** con fattore di ramificazione (_branching factor_) $k$, in cui il mittente è la radice.
- **Come funziona (aggregazione dal basso verso l'alto):**
-1. **Foglie:** Quando ricevono il messaggio, inviano il proprio ACK solo al proprio nodo **padre**.
-2. **Nodi interni:** Attendono di ricevere gli ACK da tutti i propri $k$ figli, li **aggregano in un unico ACK cumulativo** e lo inoltrano al proprio padre.
-3. **Radice (mittente):** Riceve solo $k$ ACK (uno per ciascun figlio diretto) invece di $N - 1$. Quando arrivano tutti, ha la certezza che l'intero albero ha ricevuto il messaggio.
+When a sender broadcasts a message to $N$ processes and requests an acknowledgement (ACK) from all of them (to know when to clear the buffer or guarantee delivery), all $N$ recipients respond simultaneously to the same sender. The sender is inundated with a flood of $O(N)$ incoming packets at the same time. - The sender's bandwidth and CPU saturation, network buffers overflow, and the resulting ACKs are lost. This triggers unnecessary retransmissions that further worsen congestion, degrading system performance as $N$ grows.
+To prevent everyone from communicating directly with the sender, processes are organized into a tree topology with a branching factor of $k$, with the sender as the root.
+How it works (bottom-up aggregation):
+1. Leaves: When they receive the message, they send their ACK only to their parent node.
+2. **Internal nodes:** Wait to receive ACKs from all their $k$ children, aggregate them into a single cumulative ACK, and forward it to their parent.
+3. **Root (sender):** Receives only $k$ ACKs (one from each immediate child) instead of $N - 1$. When they all arrive, it is confident the entire tree has received the message.
 
 Probabilistic broadcast 
 We need an algorithm that is less scalable, so we sacrifice the deterministic guarantee. 
@@ -682,3 +682,4 @@ Probabilistic Broadcast follows a different philosophy: It does not guarantee de
 - **PB1, probabilistic validity**: there is a positive value $\epsilon$ such that when a correct process broadcasts a message $m$ the probability that every correct process eventually delivers $m$ is at leas $1 - \epsilon$ 
 - **PB2, no duplication**: no message is delivered more than once
 - **PB3, no creation**: if a process delivers a message $m$ with a sender $s$ then $m$ was previously broadcast by $s$.
+Probabilistic broadcast relies on a technique called **gossip dissemination**. The main idea is that each process forwars a received message to a limited
