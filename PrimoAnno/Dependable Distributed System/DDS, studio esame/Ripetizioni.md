@@ -564,3 +564,6 @@ $$
 
 ![[Ripetizioni-1797161672403.webp]]
 
+Reliable broadcast
+The reliable broadcast solve the sender-crash problem, adding a property:
+- **RB4, agreement** : if a correct process d
