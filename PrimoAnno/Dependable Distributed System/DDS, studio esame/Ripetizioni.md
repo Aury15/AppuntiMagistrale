@@ -520,3 +520,13 @@ $$
 &\quad \text{candidates} := \text{candidates} \cup (q, ep);
 \end{aligned}
 $$
+| Feature | Algorithm 2.8: Monarchical $\Omega$ | Algorithm 2.9: Elect Lower Epoch |
+| :--- | :--- | :--- |
+| **Failure Model** | **Crash-stop** (crashed nodes never restart) | **Crash-recovery** (nodes can crash and restart) |
+| **Underlying Abstraction** | Eventually Perfect Failure Detector ($\diamond\mathcal{P}$) | Fair-Loss Point-to-Point Links (`fll`) + local timers |
+| **Stable Storage** | Not required (volatile memory only) | **Required** (`store`/`retrieve` for `epoch`) |
+| **Selection Criterion** | Highest rank among non-suspected nodes (`maxrank`) | **Lowest `epoch`** (with `maxrank` as tie-breaker) |
+| **Liveness Tracking** | Delegated to $\diamond\mathcal{P}$ (`Suspect` / `Restore`) | Built-in via periodic `HEARTBEAT` messages and adaptive `Timeout` (`delay := delay + Δ`) |
+| **Node Tracking Logic** | **By exclusion** (tracks `suspected`, assumes everyone else is alive) | **By inclusion** (resets `candidates` every round, tracks only received heartbeats) |
+| **Execution Style** | Reactive (updates leader immediately upon `Suspect`/`Restore`) | Round-based (re-evaluates leader only on `Timeout`) |
+| **Handling Flapping Nodes** | Not applicable (no recovery) | Penalizes frequent restarts by incrementing `epoch` on each `Recovery` |
