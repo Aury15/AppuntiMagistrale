@@ -456,4 +456,30 @@ In real-world systems, **which are asynchronous or partially synchronous**, impl
 - Processes can changes idea and elect another trusted one
 This algorithm has two property:
 - **ELD1, Eventual accuracy:** there is a time after which all correct processes place their trust in the same correct process
-- **ELD2, eventual agreement:** there is a time after 
+- **ELD2, eventual agreement:** there is a time after which no two correct processes choose different correct leaders. 
+>[!Important]
+>$\Omega$ does not guarantee immediate stability; leaders can temporarily change before converging on the final election (_stabilization_). 
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 2.8: } \text{Monarchical Eventual Leader Detection} \\
+&\textbf{Implements:} \text{ EventualLeaderDetector, instance } \Omega. \\
+&\textbf{Uses:} \text{ EventuallyPerfectFailureDetector, instance } \diamond\mathcal{P}. \\
+& \\
+&\textbf{upon event } \langle \Omega, \text{Init} \rangle \textbf{ do} \\
+&\quad \text{suspected} := \emptyset; \\
+&\quad \text{leader} := \bot; \\
+& \\
+&\textbf{upon event } \langle \diamond\mathcal{P}, \text{Suspect} \mid p \rangle \textbf{ do} \\
+&\quad \text{suspected} := \text{suspected} \cup \{p\}; \\
+& \\
+&\textbf{upon event } \langle \diamond\mathcal{P}, \text{Restore} \mid p \rangle \textbf{ do} \\
+&\quad \text{suspected} := \text{suspected} \setminus \{p\}; \\
+& \\
+&\textbf{upon } \text{leader} \neq \text{maxrank}(\Pi \setminus \text{suspected}) \textbf{ do} \\
+&\quad \text{leader} := \text{maxrank}(\Pi \setminus \text{suspected}); \\
+&\quad \textbf{trigger } \langle \Omega, \text{Trust} \mid \text{leader} \rangle;
+\end{aligned}
+$$
+
+
