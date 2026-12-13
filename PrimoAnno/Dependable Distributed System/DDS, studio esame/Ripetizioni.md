@@ -572,4 +572,30 @@ The reliable broadcast solve the sender-crash problem, adding a property:
 >**BEB** ensures the reliability of communication when the sender is correct. **RB** also ensures agreement between the correct processes on message delivery.
 
 We have two type of implementations: lazy reliable broadcast and eager reliable broadcast.
-The lazy reliable broadcast uses BEB and the perfect failure detector. Every 
+The lazy reliable broadcast uses BEB and the perfect failure detector. Each process keeps track of messages received from each sender $s$. It does not rebroadcast anything as long as $s$ is alive. Only when the Perfect Failure Detector ($\mathcal{P}$) signals Crash | s, all nodes retransmit via b and b the messages they received from $s$.
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 3.2: } \text{Lazy Reliable Broadcast} \\
+&\textbf{Implements:} \text{ ReliableBroadcast, instance } rb. \\
+&\textbf{Uses:} \\
+&\quad \text{BestEffortBroadcast, instance } beb; \\
+&\quad \text{PerfectFailureDetector, instance } \mathcal{P}. \\[0.8em]
+&\textbf{upon event } \langle rb, \text{Init} \rangle \textbf{ do} \\
+&\quad \text{correct} := \Pi; \\
+&\quad \text{from}[p] := [\emptyset]^N; \\[0.8em]
+&\textbf{upon event } \langle rb, \text{Broadcast} \mid m \rangle \textbf{ do} \\
+&\quad \textbf{trigger } \langle beb, \text{Broadcast} \mid [\text{Data}, \textit{self}, m] \rangle; \\[0.8em]
+&\textbf{upon event } \langle beb, \text{Deliver} \mid p, [\text{Data}, s, m] \rangle \textbf{ do} \\
+&\quad \textbf{if } m \notin \text{from}[s] \textbf{ then} \\
+&\quad \quad \textbf{trigger } \langle rb, \text{Deliver} \mid s, m \rangle; \\
+&\quad \quad \text{from}[s] := \text{from}[s] \cup \{m\}; \\
+&\quad \quad \textbf{if } s \notin \text{correct} \textbf{ then} \\
+&\quad \quad \quad \textbf{trigger } \langle beb, \text{Broadcast} \mid [\text{Data}, s, m] \rangle; \\[0.8em]
+&\textbf{upon event } \langle \mathcal{P}, \text{Crash} \mid p \rangle \textbf{ do} \\
+&\quad \text{correct} := \text{correct} \setminus \{p\}; \\
+&\quad \textbf{forall } m \in \text{from}[p] \textbf{ do} \\
+&\quad \quad \textbf{trigger } \langle beb, \text{Broadcast} \mid [\text{Data}, p, m] \rangle;
+\end{aligned}
+$$
+
