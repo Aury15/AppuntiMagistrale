@@ -599,5 +599,5 @@ $$
 \end{aligned}
 $$
 
-The eager reliable broadcast uses only beb. ERB can be used also in asynchronous system, we do not need failure detector. 
+The eager reliable broadcast uses only beb. ERB can be used also in asynchronous system, we do not need failure detector. The logic of this algorithm is very easy: every process that receive a message for the first time re-send this message (immediately) to all the processes. So we don't have to wait that a process fail and we don't have to know if a process is failed or either.
 Ever process manteni
