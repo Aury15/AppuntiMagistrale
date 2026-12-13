@@ -452,4 +452,6 @@ So with the perfect failure detector we do not have false suspect. This algorith
 Eventual leader election
 
 In real-world systems, **which are asynchronous or partially synchronous**, implementing a **perfect failure detector** is impossible because a network delay is **indistinguishable from a crash**. So we implement the oracle $\Omega$ :
-- We do n
+- We do not elect a leader but we elect a trusted one for the moment
+- Processes can changes idea and elect another trusted one
+This algorithm has two property:
