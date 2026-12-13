@@ -660,5 +660,9 @@ $$
 \end{aligned}
 $$
 
+Asynchronous system
+>[!Warning]
+>We need to assume a majority of correct processes.
+Supponiamo che il sistema contenga \(n\) processi.
 
 
