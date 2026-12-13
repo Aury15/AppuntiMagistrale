@@ -451,3 +451,4 @@ So with the perfect failure detector we do not have false suspect. This algorith
 
 Eventual leader election
 
+In real system, that are asynchronous or 
