@@ -426,4 +426,23 @@ In distributed system, instead of monitoring the state of all nodes we can elect
 This algorithm has two property:
 - **$LE_{1}$, Eventual detection**: there are no valid processes or a valid process is eventually elected as a leader.
 - $LE_{2}$**, accuracy**: if a process is the leader, all prev. leaders have certainly failed. 
-This implementation uses a prefect failure \dete ctor.
+This implementation uses a prefect failure detector.
+$$
+\begin{aligned}
+&\textbf{Algorithm 2.6: } \text{Monarchical Leader Election} \\
+&\textbf{Implements:} \text{ LeaderElection, instance } le. \\
+&\textbf{Uses:} \text{ PerfectFailureDetector, instance } \mathcal{P}. \\
+& \\
+&\textbf{upon event } \langle le, \text{Init} \rangle \textbf{ do} \\
+&\quad \text{suspected} := \emptyset; \\
+&\quad \text{leader} := \bot; \\
+& \\
+&\textbf{upon event } \langle \mathcal{P}, \text{Crash} \mid p \rangle \textbf{ do} \\
+&\quad \text{suspected} := \text{suspected} \cup \{p\}; \\
+& \\
+&\textbf{upon } \text{leader} \neq \text{maxrank}(\Pi \setminus \text{suspected}) \textbf{ do} \\
+&\quad \text{leader} := \text{maxrank}(\Pi \setminus \text{suspected}); \\
+&\quad \textbf{trigger } \langle le, \text{Leader} \mid \text{leader} \rangle;
+\end{aligned}
+$$
+So with the perfect failure detector we do not have false suspect. 
