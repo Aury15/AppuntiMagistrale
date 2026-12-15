@@ -364,6 +364,56 @@ $$
 &\quad \text{alive} := \text{alive} \cup \{p\};
 \end{aligned}
 $$
+
+$$
+\begin{aligned}
+&\textbf{Algorithm: } \text{Perfect Failure Detector for System 2} \\
+&\textbf{Implements: } \text{PerfectFailureDetector, instance } \mathcal{P}.\\
+&\textbf{Uses: } \text{Channel A between } p_3 \text{ and other processes}.\\
+&\\
+&\textbf{At process } p_3 \textbf{ (MONITOR):}\\
+&\\
+&\textbf{upon event } \langle \mathcal{P}, \text{Init} \rangle \textbf{ do}\\
+&\quad alive := \{p_1,p_2,p_4\};\\
+&\quad detected := \emptyset;\\
+&\quad \textbf{forall } p \in \{p_1,p_2,p_4\} \textbf{ do}\\
+&\qquad \text{trigger } \langle pl_A, \text{Send} \mid p,
+[\text{HEARTBEATREQUEST}] \rangle;\\
+&\quad starttimer(2\delta);\\
+&\\
+&\textbf{upon event } \langle \text{Timeout} \rangle \textbf{ do}\\
+&\quad \textbf{forall } p \in \{p_1,p_2,p_4\} \textbf{ do}\\
+&\qquad \textbf{if } (p \notin alive) \land (p \notin detected)
+\textbf{ then}\\
+&\qquad\quad detected := detected \cup \{p\};\\
+&\qquad\quad \textbf{trigger } \langle \mathcal{P}, \text{Crash} \mid p \rangle;\\
+&\qquad\quad \textbf{forall } q \in \Pi \setminus \{p_3\}
+\textbf{ do}\\
+&\qquad\qquad \text{trigger } \langle pl_A, \text{Send} \mid q,
+[\text{CRASH},p] \rangle;\\
+&\quad alive := \emptyset;\\
+&\quad \textbf{forall } p \in \{p_1,p_2,p_4\}\setminus detected
+\textbf{ do}\\
+&\qquad \text{trigger } \langle pl_A, \text{Send} \mid p,
+[\text{HEARTBEATREQUEST}] \rangle;\\
+&\quad starttimer(2\delta);\\
+&\\
+&\textbf{upon event } \langle pl_A, \text{Deliver} \mid q,
+[\text{HEARTBEATREQUEST}] \rangle \textbf{ do}\\
+&\quad \text{trigger } \langle pl_A, \text{Send} \mid p_3,
+[\text{HEARTBEATREPLY}] \rangle;\\
+&\\
+&\textbf{upon event } \langle pl_A, \text{Deliver} \mid p,
+[\text{HEARTBEATREPLY}] \rangle \textbf{ do}\\
+&\quad alive := alive \cup \{p\};\\
+&\\
+&\textbf{At every other process } q:\\
+&\\
+&\textbf{upon event } \langle pl_A, \text{Deliver} \mid p_3,
+[\text{CRASH},p] \rangle \textbf{ do}\\
+&\quad \textbf{trigger } \langle \mathcal{P}, \text{Crash} \mid p \rangle;
+\end{aligned}
+$$
 >[!Warning]
 >In an asynchronous system this algorithm is impossible to implement.
 
