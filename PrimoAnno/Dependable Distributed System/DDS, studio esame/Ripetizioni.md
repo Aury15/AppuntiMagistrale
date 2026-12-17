@@ -762,3 +762,5 @@ The consensus is the fundamental problema in a dependable distributed system. A 
 >[!Important] FLP impossibility result
 >No (deterministic) algorithm can guarantee to reach consensus in an asynchronous system, even if only one process may fail by crashing. 
 
+Flooding consensus
+Every process maintains a set with all the proposed value that 
