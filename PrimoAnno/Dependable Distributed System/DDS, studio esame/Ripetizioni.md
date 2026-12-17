@@ -753,4 +753,4 @@ The classic implementation uses Fair-Loss Links (`fll`) and is based on two fund
 The spread grows exponentially like an epidemic. With a fanout $k$ proportional to $\log N$ (and $R \approx \log_k N$), the probability of the message reaching the entire network approaches $1$, using only $O(N \log N)$ messages instead of $O(N^2)$.
 
 ## Ripetizione giorno 8
-The consensus
+The consensus probla
