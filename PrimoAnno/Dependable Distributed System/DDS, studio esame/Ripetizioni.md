@@ -753,4 +753,8 @@ The classic implementation uses Fair-Loss Links (`fll`) and is based on two fund
 The spread grows exponentially like an epidemic. With a fanout $k$ proportional to $\log N$ (and $R \approx \log_k N$), the probability of the message reaching the entire network approaches $1$, using only $O(N \log N)$ messages instead of $O(N^2)$.
 
 ## Ripetizione giorno 8
-The consensus is the fundamental problema in a dependable distributed system. A group of $N$ processes, that communicate through messages and can crash, each proposes an initial value and must reach an agreement on a single final value. In the crash-stop model the algorithm solves the consensus if guratantee these 
+The consensus is the fundamental problema in a dependable distributed system. A group of $N$ processes, that communicate through messages and can crash, each proposes an initial value and must reach an agreement on a single final value. In the crash-stop model the algorithm solves the consensus if guarantees these property:
+- **C1, termination**: every correct process 
+- **C2, validity**
+- **C3, integrity**
+- **C4, agreement**
