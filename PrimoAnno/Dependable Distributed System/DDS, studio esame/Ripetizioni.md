@@ -757,4 +757,8 @@ The consensus is the fundamental problema in a dependable distributed system. A 
 - **C1, termination**: every correct process later or sooner decides a value;
 - **C2, validity**: if a process decides a value v, then v is proposed by a process;
 - **C3, integrity**: no process makes a decision more than once;
-- **C4, agreement**: 
+- **C4, agreement**: no pair of correct processes decides on different values.
+
+>[!Important] FLP impossibility result
+>No (deterministic) algorithm can guarantee to reach consensus in an asynchronous system, even if only one process may fail by crashing. 
+
