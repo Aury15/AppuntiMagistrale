@@ -763,4 +763,4 @@ The consensus is the fundamental problema in a dependable distributed system. A 
 >No (deterministic) algorithm can guarantee to reach consensus in an asynchronous system, even if only one process may fail by crashing. 
 
 Flooding consensus
-Every process maintains a set with all the proposed value that 
+Each process maintains a `proposal_set` containing all the proposed values ​​it has become aware of (initially, only its own). The algorithm proceeds to round: at every round every process floods the network sending its own proposal_Set 
