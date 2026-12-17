@@ -755,6 +755,6 @@ The spread grows exponentially like an epidemic. With a fanout $k$ proportional 
 ## Ripetizione giorno 8
 The consensus is the fundamental problema in a dependable distributed system. A group of $N$ processes, that communicate through messages and can crash, each proposes an initial value and must reach an agreement on a single final value. In the crash-stop model the algorithm solves the consensus if guarantees these property:
 - **C1, termination**: every correct process later or sooner decides a value;
-- **C2, validity**: if a process decides a value v, then v is proposed by a few processes
-- **C3, integrity**
-- **C4, agreement**
+- **C2, validity**: if a process decides a value v, then v is proposed by a process;
+- **C3, integrity**: no process makes a decision more than once;
+- **C4, agreement**: 
