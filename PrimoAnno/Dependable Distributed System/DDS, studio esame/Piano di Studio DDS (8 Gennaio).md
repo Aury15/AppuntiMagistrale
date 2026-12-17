@@ -55,7 +55,8 @@ ritmo: 3-4 ore/giorno
 - [x] Leader Election + inizia `Exercises 2.pdf`
 - [x] **Mer 9 dic:** Broadcast Communications (Best-effort, Reliable, Uniform)
 - [x] & Probabilistic Broadcast + completa `Exercises 2.pdf`
-- [ ] **Gio 10 dic:** Consensus (Crash-stop) & Paxos — prima passata sui meccanismi e proprietà (Agreement, Validity, Termination) 
+- [x] **Gio 10 dic:** Consensus (Crash-stop)
+- [ ] & Paxos — prima passata sui meccanismi e proprietà (Agreement, Validity, Termination) 
 - [ ] **Ven 11 dic:** Ordered Communication & Total Order Broadcast + `Exercises 3.pdf` (prima parte)
 - [ ] **Sab 12 dic:** Software Replication (Passive/Active) & Distributed Registers (`(1,N)`, `(N,N)`, regular/atomic) + completa `Exercises 3.pdf`
 - [ ] **Dom 13 dic:** Byzantine Processes & Registers in presence of Byzantine Processes
