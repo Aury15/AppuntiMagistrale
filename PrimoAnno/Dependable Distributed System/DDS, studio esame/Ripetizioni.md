@@ -770,4 +770,4 @@ $$\begin{aligned} &\textbf{Algorithm 5.1: } \text{Flooding Consensus} \\ &\textb
 
 Flooding uniform consensus
 
-The flooding uniform consensus is the version of flooding consensus that guarantees the uniform agreement: 
+The flooding uniform consensus is the version of flooding consensus that guarantees the uniform agreement that say: no process, correct o
