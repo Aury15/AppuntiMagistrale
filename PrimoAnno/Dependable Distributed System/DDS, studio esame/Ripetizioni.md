@@ -769,3 +769,5 @@ $$\begin{aligned} &\textbf{Algorithm 5.1: } \text{Flooding Consensus} \\ &\textb
 <u>Validity</u> and <u>integrity</u> follow from the properties of the communication channels. <u>Termination</u>: at most after N rounds the processes decide (there are at most N −1 crashes, so some round has no new crash). <u>Agreement</u>: correct processes apply the same deterministic function to the same set of values.
 
 Flooding uniform consensus
+
+The flooding uniform consensus is the version of flooding consensus that guarantees the uniform agreement
