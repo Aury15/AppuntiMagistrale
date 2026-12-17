@@ -616,7 +616,7 @@ $$
 
 Reliable broadcast
 The reliable broadcast solve the sender-crash problem, adding a property:
-- **RB4, agreement** : if a correct process delivers a message $m$, then all correct processes eventually deliver $m$. 
+- **RB4, agreement** : if a correct process delivers a message $m$, then all correct processes eventually deliver $m$. It doesn't matter if the original sender subsequently fails. 
 ![[Ripetizioni-1797161978010.webp]]
 >[!warning]
 >**BEB** ensures the reliability of communication when the sender is correct. **RB** also ensures agreement between the correct processes on message delivery.
