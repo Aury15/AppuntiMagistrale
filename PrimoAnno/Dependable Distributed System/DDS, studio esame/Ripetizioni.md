@@ -969,4 +969,13 @@ Causal order extends the concept of ordering by capturing the cause-effect depen
 
 This algorithm has some properties:
 - **CRB1 - CRB4:** same properties as RB1 - RB3 in reliable broadcast;
-- **CRB5:** causal delivery, for any message $m_1$ that potentially caused a message $m_2$, $m_1 \rightarr$ 
+- **CRB5:** causal delivery, for any message $m_1$ that potentially caused a message $m_2$, $m_1 \rightarrow m_2$, no process delivers $m_2$ unless it has already delivered $m_1$.
+
+>[!Observations] 
+>Casual broadcast = reliable broadcast + casual order;
+>Casual order $\implies$ FIFO order
+>Fifo order $\not\implies$ Casual order
+>Casual order = FIFO order + local order.
+**Local order**: if a process delivers a message $m_a$ before sending a message $m_b$, then no correct process deliver $m_b$ if it has not already delivered $m_a$.
+
+![[Ripetizioni-1797608190937.webp]]
