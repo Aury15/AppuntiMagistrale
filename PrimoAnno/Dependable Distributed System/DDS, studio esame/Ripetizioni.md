@@ -1011,3 +1011,36 @@ $$
 When a process wishes to perform a causal broadcast of a message m, it copies its current vector clock V into a vector W, sets the entry corresponding to itself (W[rank(self)]) to the current value of lsn, increments lsn by 1, and initiates a Reliable Broadcast of the message, accompanied by the vector W.
 Conversely, when the Reliable Broadcast mechanism delivers a message—consisting of a sender p, a vector clock W, and the content m—the process adds it to the pending list. Then, as long as there exists a message in the pending list whose vector clock W' is less than or equal to the process's current vector clock V (W' ≤ V), the process removes it from the pending list, increments the entry for the sender p' in its own vector clock V (to record that it has delivered a message from that sender), and finally delivers the message to the application.
 
+| Property                               |     Type     | Definition                                                                                                                                               | How Waiting Causal Broadcast Ensures It                                                                                                                           |
+| :------------------------------------- | :----------: | :------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Causal Delivery**                    |  **Safety**  | If $\text{broadcast}(m) \to \text{broadcast}(m')$, no process delivers $m'$ before $m$. *(Implies FIFO delivery.)*                                       | Each message $m$ carries its causal dependencies $W$ (with $W[i] = k - 1$ for $p_i$'s $k$-th message); a recipient holds $m$ in `pending` until $W \le V$.        |
+| **No Duplication**                     |  **Safety**  | No message is delivered more than once by any process.                                                                                                   | Inherited from the underlying **Reliable Broadcast (`rb`)** and removing delivered messages from `pending`.                                                       |
+| **No Creation**                        |  **Safety**  | If a process delivers $m$ with sender $s$, then $m$ was previously broadcast by $s$.                                                                     | Inherited from the underlying **Reliable Broadcast (`rb`)**.                                                                                                      |
+| **Validity**                           | **Liveness** | If a **correct** process broadcasts $m$, it eventually delivers $m$ (never stuck forever in `pending`).                                                  | Every causal dependency in $W$ was already broadcast via `rb`; by `rb`'s Validity & Agreement, all dependencies eventually arrive, advancing $V$ until $W \le V$. |
+| **Agreement** *(or Uniform Agreement)* | **Liveness** | If a message $m$ is delivered by any **correct** process *(or any process, in the Uniform variant)*, then every correct process eventually delivers $m$. | Inherited from `rb` *(or `urb`)*: all correct processes eventually receive $m$ and all of its causal dependencies, so $W \le V$ eventually holds for all of them. |
+$$
+\begin{aligned}
+&\textbf{Algorithm 3.13:} \text{ No-Waiting Causal Broadcast} \\[0.5em]
+&\textbf{Implements:} \quad \text{CausalOrderReliableBroadcast, instance } crb. \\
+&\textbf{Uses:} \quad \text{ReliableBroadcast, instance } rb. \\[0.8em]
+&\mathbf{upon \ event} \ \langle crb, Init \rangle \ \mathbf{do} \\
+&\quad delivered := \emptyset; \\
+&\quad past := []; \\[0.8em]
+&\mathbf{upon \ event} \ \langle crb, Broadcast \mid m \rangle \ \mathbf{do} \\
+&\quad \mathbf{trigger} \ \langle rb, Broadcast \mid [DATA, past, m] \rangle; \\
+&\quad append(past, (self, m)); \\[0.8em]
+&\mathbf{upon \ event} \ \langle rb, Deliver \mid p, [DATA, mpast, m] \rangle \ \mathbf{do} \\
+&\quad \mathbf{if} \ m \notin delivered \ \mathbf{do} \\
+&\quad\quad \mathbf{forall} \ (s, n) \in mpast \ \mathbf{do} \\
+&\quad\quad\quad \mathbf{if} \ n \notin delivered \ \mathbf{do} \\
+&\quad\quad\quad\quad \mathbf{trigger} \ \langle crb, Deliver \mid s, n \rangle; \\
+&\quad\quad\quad\quad delivered := delivered \cup \{n\}; \\
+&\quad\quad\quad\quad \mathbf{if} \ (s, n) \notin past \ \mathbf{do} \\
+&\quad\quad\quad\quad\quad append(past, (s, n)); \\
+&\quad\quad \mathbf{trigger} \ \langle crb, Deliver \mid p, m \rangle; \\
+&\quad\quad delivered := delivered \cup \{m\}; \\
+&\quad\quad \mathbf{if} \ (p, m) \notin past \ \mathbf{do} \\
+&\quad\quad\quad append(past, (p, m));
+\end{aligned}
+$$
+
