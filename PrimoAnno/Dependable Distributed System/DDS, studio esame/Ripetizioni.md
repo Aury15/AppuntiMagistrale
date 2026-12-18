@@ -858,5 +858,7 @@ Paxos divide process in three roles:
 A single acceptor is not enough (if it crashes, everything comes to a halt) — so we use multiple acceptors and make decisions based on a majority (quorum), because any two majorities will always intersect at at least one node. Acceptors must be able to accept multiple proposals (otherwise, if proposals arrive in a different order, the system will reach a deadlock) — therefore, each proposal is assigned a unique, ever-increasing number $n$ (a "ballot").
 
 To prevent acceptors from choosing different values, strict rules are introduced. The initial rule is: an acceptor can accept at most one value, and a value is chosen when a majority of acceptors accept it. The majority is required to ensure that only one value is accepter. 
+
 Trial p1: an acceptor must accept the first proposal it receives. But there is a problem (deadlock) if multiple values are proposed concurrently by different proposers.So an acceptor must be able to accept multiple proposals. The solution is to keep track of the different proposals by assigning each one a unique proposal number. <mark style="background:rgba(173, 239, 239, 0.55)">We may allow multiple proposals to be accepted, but all accepted proposals must be of equal value.</mark> 
-Trial p2: 
+
+Trial p2: if a proposal with value v is chosen, every higher-numbered proposal that is chosen has value v. To ensure P2
