@@ -940,20 +940,24 @@ $$
 \begin{aligned}
 &\textbf{Algorithm 3.12: Broadcast with Sequence Number}\\[4pt]
 &\textbf{Implements: } \text{FIFOReliableBroadcast, instance } frb.\\
-&\textbf{Uses: } \text{ReliableBroadcast, instance } rb.\\[6pt]
-&\textbf{upon event } \langle frb, Init \rangle \textbf{ do}\\
-&\qquad lsn := 0;\\
-&\qquad pending := \emptyset;\\
-&\qquad next := [1]^N;\\[6pt]
-&\textbf{upon event } \langle frb, Broadcast \mid m \rangle \textbf{ do}\\
-&\qquad lsn := lsn + 1;\\
-&\qquad \textbf{trigger } \langle rb, Broadcast \mid [DATA, self, m, lsn] \rangle;\\[6pt]
-&\textbf{upon event } \langle rb, Deliver \mid p, [DATA, s, m, sn] \rangle \textbf{ do}\\
-&\qquad pending := pending \cup \{(s,m,sn)\};\\
-&\qquad \textbf{while there exists } (s,m,sn) \in pending
-\textbf{ such that } sn = next[s] \textbf{ do}\\
-&\qquad\qquad next[s] := next[s] + 1;\\
-&\qquad\qquad pending := pending \setminus \{(s,m,sn)\};\\
-&\qquad\qquad \textbf{trigger } \langle frb, Deliver \mid s,m \rangle.
+&\textbf{Uses: } \text{ReliableBroadcast, instance } rb.\\[10pt]
+
+&\textbf{upon event } \langle frb, Init \rangle \textbf{ do} \quad {\color{gray}\text{// Initialization handler}}\\
+&\qquad lsn := 0; \quad {\color{gray}\text{// Local sequence number for outgoing messages}}\\
+&\qquad pending := \emptyset; \quad {\color{gray}\text{// Buffer for messages received out of order}}\\
+&\qquad next := [1]^N; \quad {\color{gray}\text{// Next expected sequence number for each sender (starts at 1)}}\\[10pt]
+
+&\textbf{upon event } \langle frb, Broadcast \mid m \rangle \textbf{ do} \quad {\color{gray}\text{// Application requests FIFO broadcast of } m}\\
+&\qquad lsn := lsn + 1; \quad {\color{gray}\text{// Increment own sequence number}}\\
+&\qquad \textbf{trigger } \langle rb, Broadcast \mid [DATA, self, m, lsn] \rangle; \quad {\color{gray}\text{// Reliably broadcast } m \text{ tagged with sender ID and } lsn}\\[10pt]
+
+&\textbf{upon event } \langle rb, Deliver \mid p, [DATA, s, m, sn] \rangle \textbf{ do} \quad {\color{gray}\text{// Reliable broadcast delivers message } m \text{ from sender } s}\\
+&\qquad pending := pending \cup \{(s,m,sn)\}; \quad {\color{gray}\text{// Store message in the pending buffer}}\\
+&\qquad \textbf{while there exists } (s,m,sn) \in pending \\
+&\qquad\quad \textbf{such that } sn = next[s] \textbf{ do} \quad {\color{gray}\text{// Check if the next in-order message from } s \text{ is ready}}\\
+&\qquad\qquad next[s] := next[s] + 1; \quad {\color{gray}\text{// Advance expected sequence number for sender } s}\\
+&\qquad\qquad pending := pending \setminus \{(s,m,sn)\}; \quad {\color{gray}\text{// Remove message from pending buffer}}\\
+&\qquad\qquad \textbf{trigger } \langle frb, Deliver \mid s,m \rangle. \quad {\color{gray}\text{// Deliver } m \text{ to the application in FIFO order}}
 \end{aligned}
 $$
+
