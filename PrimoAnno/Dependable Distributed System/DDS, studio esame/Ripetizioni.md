@@ -933,4 +933,5 @@ A reliable broadcast ensures that every correct processes delivers the same set 
 
 Fifo broadcast
 
-FIFO broadcast ensures that messages sent from the same sender are delivered to all processes in the same order in which they were issued. 
+FIFO broadcast ensures that messages sent from the same sender are delivered to all processes in the same order in which they were issued. The properties of the FIFO reliable broadcast are:
+- **FRB1 - FRB4**: satisfy all the basic properties of reliable broadcast (validity, i)
