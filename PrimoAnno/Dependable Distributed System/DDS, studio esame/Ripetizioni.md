@@ -856,3 +856,5 @@ Paxos divide process in three roles:
 3. Learner: obtain the final decided value.
 
 A single acceptor is not enough (if it crashes, everything comes to a halt) — so we use multiple acceptors and make decisions based on a majority (quorum), because any two majorities will always intersect at at least one node. Acceptors must be able to accept multiple proposals (otherwise, if proposals arrive in a different order, the system will reach a deadlock) — therefore, each proposal is assigned a unique, ever-increasing number $n$ (a "ballot").
+
+To prevent acceptors from choosing different values, strict rules are introduced. 
