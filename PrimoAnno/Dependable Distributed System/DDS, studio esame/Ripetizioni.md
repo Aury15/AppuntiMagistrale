@@ -961,3 +961,6 @@ $$
 \end{aligned}
 $$
 
+![[Ripetizioni-1797607456887.webp]]
+
+Causal order broadcast
