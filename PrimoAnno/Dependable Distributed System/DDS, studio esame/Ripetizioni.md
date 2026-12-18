@@ -964,3 +964,4 @@ $$
 ![[Ripetizioni-1797607456887.webp]]
 
 Causal order broadcast
+Causal order extends the concept of ordering by capturing the cause-effect dependency, so the happened-before relationships, between messages.
