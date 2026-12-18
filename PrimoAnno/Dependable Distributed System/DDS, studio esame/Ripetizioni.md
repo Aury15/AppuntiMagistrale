@@ -933,3 +933,4 @@ A reliable broadcast ensures that every correct processes delivers the same set 
 
 Fifo broadcast
 
+FIFO broadcast ensures that messages sent from the same sender are delivered to all processes in the same order in which they were issued. 
