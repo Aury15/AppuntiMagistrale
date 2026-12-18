@@ -798,5 +798,27 @@ Flooding uniform consensus
 
 The flooding uniform consensus is the version of flooding consensus that guarantees the **uniform agreement** that say: no process, correct or crashed, can decide a different value than another. 
 
-$$\begin{aligned} &\textbf{Algorithm 5.3: } \text{Flooding Uniform Consensus} \\ &\textbf{Implements: } \text{UniformConsensus, instance } uc; \quad \textbf{Uses: } \text{BestEffort Broadcast, instance } beb; \text{ PerfectFD, instance } P \\ &\textbf{upon event } (uc, \text{Init}) \text{ do} \\ &\quad \text{correct} := \Pi; \quad \text{round} := 1; \quad \text{decision} := \bot; \quad \text{proposalset} := \emptyset; \quad \text{receivedfrom} := \emptyset; \\ &\textbf{upon event } (P, \text{Crash} \mid p) \text{ do} \\ &\quad \text{correct} := \text{correct} \setminus \{p\}; \\ &\textbf{upon event } (uc, \text{Propose} \mid v) \text{ do} \\ &\quad \text{proposalset} := \text{proposalset} \cup \{v\}; \\ &\quad \text{trigger } (beb, \text{Broadcast} \mid [\text{PROPOSAL}, 1, \text{proposalset}]); \\ &\textbf{upon event } (beb, \text{Deliver} \mid p, [\text{PROPOSAL}, r, ps]) \text{ such that } r = \text{round} \text{ do} \\ &\quad \text{receivedfrom} := \text{receivedfrom} \cup \{p\}; \\ &\quad \text{proposalset} := \text{proposalset} \cup ps; \\ &\textbf{upon } \text{correct} \subseteq \text{receivedfrom} \land \text{decision} = \bot \text{ do} \\ &\quad \text{if } \text{round} = N \text{ then} \\ &\qquad \text{decision} := \min(\text{proposalset}); \\ &\qquad \text{trigger } (uc, \text{Decide} \mid \text{decision}); \\ &\quad \text{else} \\ &\qquad \text{round} := \text{round} + 1; \quad \text{receivedfrom} := \emptyset; \\ &\qquad \text{trigger } (beb, \text{Broadcast} \mid [\text{PROPOSAL}, \text{round}, \text{proposalset}]). \end{aligned}$$
+$$\begin{aligned}
+&\textbf{Algorithm 5.3: } \text{Flooding Uniform Consensus} \\
+&\textbf{Implements: } \text{UniformConsensus, instance } uc; \quad \textbf{Uses: } \text{BestEffort Broadcast, instance } beb; \text{ PerfectFD, instance } P \\
+&\textbf{upon event } (uc, \text{Init}) \text{ do} \quad {\color{gray}\text{// Initialization handler}} \\
+&\quad \text{correct} := \Pi; \quad \text{round} := 1; \quad \text{decision} := \bot; \quad \text{proposalset} := \emptyset; \quad \text{receivedfrom} := \emptyset; \quad {\color{gray}\text{// Assume all alive, start at round 1, undecided, empty sets}} \\
+&\textbf{upon event } (P, \text{Crash} \mid p) \text{ do} \quad {\color{gray}\text{// Perfect Failure Detector reports crash of process } p} \\
+&\quad \text{correct} := \text{correct} \setminus \{p\}; \quad {\color{gray}\text{// Remove } p \text{ from the set of correct processes}} \\
+&\textbf{upon event } (uc, \text{Propose} \mid v) \text{ do} \quad {\color{gray}\text{// Application proposes value } v} \\
+&\quad \text{proposalset} := \text{proposalset} \cup \{v\}; \quad {\color{gray}\text{// Add own proposal to the known proposal set}} \\
+&\quad \text{trigger } (beb, \text{Broadcast} \mid [\text{PROPOSAL}, 1, \text{proposalset}]); \quad {\color{gray}\text{// Broadcast round 1 proposals to all processes}} \\
+&\textbf{upon event } (beb, \text{Deliver} \mid p, [\text{PROPOSAL}, r, ps]) \text{ such that } r = \text{round} \text{ do} \quad {\color{gray}\text{// Process messages belonging to the current round}} \\
+&\quad \text{receivedfrom} := \text{receivedfrom} \cup \{p\}; \quad {\color{gray}\text{// Record that } p \text{ sent its message for the current round}} \\
+&\quad \text{proposalset} := \text{proposalset} \cup ps; \quad {\color{gray}\text{// Merge received proposals into the local set}} \\
+&\textbf{upon } \text{correct} \subseteq \text{receivedfrom} \land \text{decision} = \bot \text{ do} \quad {\color{gray}\text{// Received from all alive processes in this round and still undecided}} \\
+&\quad \text{if } \text{round} = N \text{ then} \quad {\color{gray}\text{// All } N \text{ rounds completed (guarantees at least one crash-free round)}} \\
+&\qquad \text{decision} := \min(\text{proposalset}); \quad {\color{gray}\text{// Deterministically choose the minimum proposed value}} \\
+&\qquad \text{trigger } (uc, \text{Decide} \mid \text{decision}); \quad {\color{gray}\text{// Deliver the final decision locally}} \\
+&\quad \text{else} \quad {\color{gray}\text{// More rounds remaining; no early decision (ensures Uniform Agreement)}} \\
+&\qquad \text{round} := \text{round} + 1; \quad \text{receivedfrom} := \emptyset; \quad {\color{gray}\text{// Advance to the next round and reset sender tracking}} \\
+&\qquad \text{trigger } (beb, \text{Broadcast} \mid [\text{PROPOSAL}, \text{round}, \text{proposalset}]). \quad {\color{gray}\text{// Disseminate all known proposals for the new round}}
+\end{aligned}$$
+
+
 
