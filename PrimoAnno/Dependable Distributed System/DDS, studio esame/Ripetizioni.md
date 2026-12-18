@@ -966,3 +966,6 @@ $$
 Causal order broadcast
 Causal order extends the concept of ordering by capturing the cause-effect dependency, so the happened-before relationships, between messages. A message $m_1$ has potentially caused a message $m_2$ if at least one of the following conditions is true:
 ![[Ripetizioni-1797607931513.webp]]
+
+This algorithm has some properties:
+- **CRB1- C**
