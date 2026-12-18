@@ -862,3 +862,75 @@ To prevent acceptors from choosing different values, strict rules are introduced
 Trial p1: an acceptor must accept the first proposal it receives. But there is a problem (deadlock) if multiple values are proposed concurrently by different proposers.So an acceptor must be able to accept multiple proposals. The solution is to keep track of the different proposals by assigning each one a unique proposal number. <mark style="background:rgba(173, 239, 239, 0.55)">We may allow multiple proposals to be accepted, but all accepted proposals must be of equal value.</mark> 
 
 Trial p2: if a proposal with value v is chosen, every higher-numbered proposal that is chosen has value v. To ensure P2
+
+### Paxos
+
+#### From a Single Acceptor to Multiple Acceptors
+The simplest way to solve consensus is to use a **single acceptor**:
+- A proposer sends its proposal to the acceptor.
+- The acceptor chooses the first value it receives and informs everyone of its choice.
+
+> [!warning] Single Point of Failure
+> If the only acceptor crashes before communicating its decision, the system can no longer make progress. Therefore, we need **multiple acceptors** to tolerate failures.
+
+However, with multiple acceptors, messages may arrive in different orders (or not at all) at different acceptors. For example, with proposers $P_1 \to v_1$, $P_2 \to v_2$, $P_3 \to v_3$ and acceptors $A_1, A_2, A_3$:
+- $A_1$ receives $v_1, v_2, v_3$;
+- $A_2$ receives $v_2, v_1$;
+- $A_3$ receives only $v_3$.
+
+**Core question:** *How can we ensure that acceptors never choose different values?*
+
+---
+
+#### Evolution of Rules (Safety Invariants)
+
+> [!info] Initial Rule
+> An acceptor can accept at most one value, and a value is **chosen** when a **majority** of acceptors accept it. A majority is required because any two majorities intersect in at least one acceptor, guaranteeing that at most one value can be **chosen**.
+
+- **P1:** An acceptor must accept the first proposal it receives.
+  - **Problem (Deadlock):** If multiple proposers concurrently propose different values, none might reach a majority (e.g., $A_1$ accepts $v_1$, $A_2$ accepts $v_2$, $A_3$ accepts $v_3$). To avoid deadlock, an acceptor must be allowed to accept **multiple proposals**.
+  - **Solution:** Assign each proposal a unique, totally ordered **proposal number** $n$, forming a pair $(n, v)$. A value is **chosen** when a single proposal with that value is accepted by a majority of acceptors. Multiple proposals may be chosen, **but all chosen proposals must have the same value**.
+
+- **P2 (Safety Goal):** If a proposal with value $v$ is **chosen**, then every higher-numbered proposal that is **chosen** must also have value $v$.
+
+To guarantee **P2**, we refine it step by step:
+
+- **P2a:** If a proposal with value $v$ is **chosen**, then every higher-numbered proposal **accepted by any acceptor** must have value $v$.
+  - *Problem (conflict with P1):* Suppose $(n, v)$ is chosen by a majority, while an isolated acceptor $c$ never saw it. If a new proposer wakes up and sends $(n', v')$ with $n' > n$ and $v' \neq v$ to $c$, then $c$ is forced by **P1** to accept it—violating **P2a**.
+- **P2b:** If a proposal with value $v$ is **chosen**, then every higher-numbered proposal **issued by any proposer** must have value $v$.
+  - *(Moving the constraint to proposers ensures P2a and P1 never conflict.)*
+- **P2c (How to enforce P2b):** For any $v$ and $n$, if a proposal $(n, v)$ is issued, then there exists a **majority set $S$** of acceptors such that either:
+  1. No acceptor in $S$ has accepted any proposal numbered less than $n$, **or**
+  2. $v$ is the value of the **highest-numbered** proposal among all proposals numbered less than $n$ accepted by acceptors in $S$.
+
+---
+
+#### The Paxos Protocol
+
+To maintain **P2c**, a proposer wanting to issue proposal $n$ must first query a majority of acceptors about previously accepted proposals and prevent them from accepting older ones in the meantime.
+
+##### 1. Phase 1: Prepare / Promise
+- **Phase 1a — Prepare Request:** A proposer chooses a new, unique proposal number $n$ and sends $(\text{PREPARE}, n)$ to a majority of acceptors, asking:
+  - *(a)* Can you promise not to accept any proposal numbered less than $n$?
+  - *(b)* What is the highest-numbered proposal (if any) you have already accepted?
+- **Phase 1b — Promise (Acceptor Response):** Upon receiving $(\text{PREPARE}, n)$:
+  - If $n$ is **greater** than any prepare number it has already responded to, the acceptor **promises** never to accept any proposal numbered $< n$ and replies with:
+    - $(\text{ACK}, n, n', v')$ if it previously accepted a proposal, where $(n', v')$ is the highest-numbered one;
+    - $(\text{ACK}, n, \perp, \perp)$ if it has not accepted any proposal yet.
+  - Otherwise (if it already responded to a prepare with $n' \ge n$), it rejects the request with $(\text{NACK}, n')$ (or ignores it).
+
+##### 2. Phase 2: Accept / Accepted
+- **Phase 2a — Accept Request:** If the proposer receives $\text{ACK}$ responses from a **majority** of acceptors, it sends $(\text{ACCEPT}, n, v)$ to those acceptors, where:
+  - $n$ is the proposal number from Phase 1;
+  - $v$ is the value of the **highest-numbered** proposal returned in the $\text{ACK}$s, or the proposer's own value if all acceptors returned $\perp$.
+- **Phase 2b — Acceptance:** Upon receiving $(\text{ACCEPT}, n, v)$, an acceptor accepts the proposal **unless** it has already responded to a $\text{PREPARE}$ request with a number **greater** than $n$.
+
+##### 3. Learning Phase
+- Whenever an acceptor accepts a proposal $(n, v)$, it sends $(\text{ACCEPTED}, n, v)$ to all **learners**.
+- Once a learner receives $(\text{ACCEPTED}, n, v)$ from a **majority** of acceptors, it knows $v$ is chosen, executes $\text{Decide}(v)$, and can broadcast $(\text{DECIDE}, v)$ to inform the other learners.
+
+---
+
+#### Liveness Issues and Practical Solution
+- **Competing Proposers (Livelock):** If two proposers continuously send $\text{PREPARE}$ requests with increasing numbers ($n_1 < n_2 < n_3 < \dots$), each invalidates the other's Phase 1 promise before Phase 2 can complete. **Safety** is always preserved, but the protocol fails to terminate (**Liveness** is lost, consistent with FLP).
+- **Practical Solution:** Use an external **Leader Election** mechanism (e.g., an Eventual Leader Detector $\Omega$) so that, during stable periods, only a single distinguished proposer (the **leader**) issues proposals. Without contention, Paxos completes cleanly in 2 phases (and elects a new leader if the current one crashes).
