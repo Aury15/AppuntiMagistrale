@@ -854,4 +854,4 @@ Paxos divide process in three roles:
 1. Proposer: processes that can propose a value;
 2. Acceptor: processes that participate in value selection. They can accept proposals.
 3. Learner: obtain the final decided value.
-The easiest way to solve the problem is to have a single acceptor. 
+The easiest way to solve the problem is to have a single acceptor. But what happens if the only acceptor crashes? We need multiple acceptors so that the protocol can continue even if some of them fail. 
