@@ -968,4 +968,5 @@ Causal order extends the concept of ordering by capturing the cause-effect depen
 ![[Ripetizioni-1797607931513.webp]]
 
 This algorithm has some properties:
-- **CRB1- C**
+- **CRB1 - CRB4:** same properties as RB1 - RB3 in reliable broadcast;
+- **CRB5:** causal delivery, for any message $m_1$ that potentially caused a message $m_2$, $m_1 \rightarr$ 
