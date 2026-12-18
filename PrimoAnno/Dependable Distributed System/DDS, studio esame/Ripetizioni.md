@@ -847,5 +847,4 @@ $$\begin{aligned}
 
 ## Ripetizione giorno 9
 
-
-
+In the flooding consensus we as
