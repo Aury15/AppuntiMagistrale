@@ -978,4 +978,27 @@ This algorithm has some properties:
 >Casual order = FIFO order + local order.
 **Local order**: if a process delivers a message $m_a$ before sending a message $m_b$, then no correct process deliver $m_b$ if it has not already delivered $m_a$.
 
-![[Ripetizioni-1797608190937.webp]]
+![[Ripetizioni-1797608190937.webp]]![[Ripetizioni-1797608196932.webp]]![[Ripetizioni-1797608205768.webp]]
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 3.15:} \text{ Waiting Causal Broadcast} \\[0.5em]
+&\textbf{Implements:} \quad \text{CausalOrderReliableBroadcast, instance } crb. \\
+&\textbf{Uses:} \quad \text{ReliableBroadcast, instance } rb. \\[0.8em]
+&\mathbf{upon \ event} \ \langle crb, Init \rangle \ \mathbf{do} \\
+&\quad V := [0]^N; \\
+&\quad lsn := 0; \\
+&\quad pending := \emptyset; \\[0.8em]
+&\mathbf{upon \ event} \ \langle crb, Broadcast \mid m \rangle \ \mathbf{do} \\
+&\quad W := V; \\
+&\quad W[rank(self)] := lsn; \\
+&\quad lsn := lsn + 1; \\
+&\quad \mathbf{trigger} \ \langle rb, Broadcast \mid [DATA, W, m] \rangle; \\[0.8em]
+&\mathbf{upon \ event} \ \langle rb, Deliver \mid p, [DATA, W, m] \rangle \ \mathbf{do} \\
+&\quad pending := pending \cup \{(p, W, m)\}; \\
+&\quad \mathbf{while} \ \text{exists } (p', W', m') \in pending \ \text{such that } W' \le V \ \mathbf{do} \\
+&\quad\quad pending := pending \setminus \{(p', W', m')\}; \\
+&\quad\quad V[rank(p')] := V[rank(p')] + 1; \\
+&\quad\quad \mathbf{trigger} \ \langle crb, Deliver \mid p', m' \rangle;
+\end{aligned}
+$$
