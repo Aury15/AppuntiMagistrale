@@ -852,4 +852,6 @@ In the flooding consensus we use a prefect failure detector so, a synchronous sy
 we had a partial synchronous model, we can have crash-stop or crash-recovery. So the message can take an arbitrarily long time to be delivered, the can be duplicated and lost. The pcoresses can have arbitrary execution speeds, can crash, can restart after a crash. 
 Paxos divide process in three roles:
 1. Proposer: processes that can propose a value;
-2. Acceptor:
+2. Acceptor: processes that participate in value selection. They can accept proposals.
+3. Learner: obtain the final decided value.
+The easiest way to solve the problem is to have a single acceptor. 
