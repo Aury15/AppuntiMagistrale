@@ -982,23 +982,27 @@ This algorithm has some properties:
 
 $$
 \begin{aligned}
-&\textbf{Algorithm 3.15:} \text{ Waiting Causal Broadcast} \\[0.5em]
-&\textbf{Implements:} \quad \text{CausalOrderReliableBroadcast, instance } crb. \\
-&\textbf{Uses:} \quad \text{ReliableBroadcast, instance } rb. \\[0.8em]
-&\mathbf{upon \ event} \ \langle crb, Init \rangle \ \mathbf{do} \\
-&\quad V := [0]^N; \\
-&\quad lsn := 0; \\
-&\quad pending := \emptyset; \\[0.8em]
-&\mathbf{upon \ event} \ \langle crb, Broadcast \mid m \rangle \ \mathbf{do} \\
-&\quad W := V; \\
-&\quad W[rank(self)] := lsn; \\
-&\quad lsn := lsn + 1; \\
-&\quad \mathbf{trigger} \ \langle rb, Broadcast \mid [DATA, W, m] \rangle; \\[0.8em]
-&\mathbf{upon \ event} \ \langle rb, Deliver \mid p, [DATA, W, m] \rangle \ \mathbf{do} \\
-&\quad pending := pending \cup \{(p, W, m)\}; \\
-&\quad \mathbf{while} \ \text{exists } (p', W', m') \in pending \ \text{such that } W' \le V \ \mathbf{do} \\
-&\quad\quad pending := pending \setminus \{(p', W', m')\}; \\
-&\quad\quad V[rank(p')] := V[rank(p')] + 1; \\
-&\quad\quad \mathbf{trigger} \ \langle crb, Deliver \mid p', m' \rangle;
+&\textbf{Algorithm 3.15:} \text{ Waiting Causal Broadcast} \\[4pt]
+&\textbf{Implements:} \ \text{CausalOrderReliableBroadcast, instance } crb. \\
+&\textbf{Uses:} \ \text{ReliableBroadcast, instance } rb. \\[10pt]
+
+&\mathbf{upon \ event} \ \langle crb, Init \rangle \ \mathbf{do} \quad {\color{gray}\text{// Initialization handler}} \\
+&\quad V := [0]^N; \quad {\color{gray}\text{// Vector clock: count of messages delivered from each process}} \\
+&\quad lsn := 0; \quad {\color{gray}\text{// Local sequence number: count of own messages broadcast so far}} \\
+&\quad pending := \emptyset; \quad {\color{gray}\text{// Buffer for messages waiting on causal dependencies}} \\[10pt]
+
+&\mathbf{upon \ event} \ \langle crb, Broadcast \mid m \rangle \ \mathbf{do} \quad {\color{gray}\text{// Application requests causal broadcast of } m} \\
+&\quad W := V; \quad {\color{gray}\text{// Copy current vector clock (messages delivered before sending } m\text{)}} \\
+&\quad W[rank(self)] := lsn; \quad {\color{gray}\text{// Set own entry to number of prior messages sent by self}} \\
+&\quad lsn := lsn + 1; \quad {\color{gray}\text{// Increment own broadcast counter for the next message}} \\
+&\quad \mathbf{trigger} \ \langle rb, Broadcast \mid [DATA, W, m] \rangle; \quad {\color{gray}\text{// Reliably broadcast } m \text{ tagged with causal vector } W} \\[10pt]
+
+&\mathbf{upon \ event} \ \langle rb, Deliver \mid p, [DATA, W, m] \rangle \ \mathbf{do} \quad {\color{gray}\text{// Reliable broadcast delivers } m \text{ from } p \text{ with vector } W} \\
+&\quad pending := pending \cup \{(p, W, m)\}; \quad {\color{gray}\text{// Store message in the pending buffer}} \\
+&\quad \mathbf{while} \ \text{exists } (p', W', m') \in pending \\
+&\qquad \text{such that } W' \le V \ \mathbf{do} \quad {\color{gray}\text{// Ready if all causal dependencies in } W' \text{ are already delivered in } V} \\
+&\quad\quad pending := pending \setminus \{(p', W', m')\}; \quad {\color{gray}\text{// Remove ready message from pending buffer}} \\
+&\quad\quad V[rank(p')] := V[rank(p')] + 1; \quad {\color{gray}\text{// Record delivery of a message from } p' \text{ in vector } V} \\
+&\quad\quad \mathbf{trigger} \ \langle crb, Deliver \mid p', m' \rangle; \quad {\color{gray}\text{// Deliver } m' \text{ to the application in causal order}}
 \end{aligned}
-$$
+$$ 
