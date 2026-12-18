@@ -924,3 +924,5 @@ The protocol is divided into two main phases (each consisting of a request and a
 |**Integrity**|**Safety**|Si decide solo ciò che è scelto da una maggioranza, max 1 volta|**Sempre**|
 |**Termination**|**Liveness**|Alla fine un valore viene scelto e tutti i learner corretti decidono|**Solo** con maggioranza viva + sincronia parziale + **leader unico**|
 
+Ordered communication
+
