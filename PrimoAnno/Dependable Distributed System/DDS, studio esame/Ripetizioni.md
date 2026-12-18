@@ -863,25 +863,6 @@ Trial p1: an acceptor must accept the first proposal it receives. But there is a
 
 Trial p2: if a proposal with value v is chosen, every higher-numbered proposal that is chosen has value v. To ensure P2
 
-### Paxos
-
-#### From a Single Acceptor to Multiple Acceptors
-The simplest way to solve consensus is to use a **single acceptor**:
-- A proposer sends its proposal to the acceptor.
-- The acceptor chooses the first value it receives and informs everyone of its choice.
-
-> [!warning] Single Point of Failure
-> If the only acceptor crashes before communicating its decision, the system can no longer make progress. Therefore, we need **multiple acceptors** to tolerate failures.
-
-However, with multiple acceptors, messages may arrive in different orders (or not at all) at different acceptors. For example, with proposers $P_1 \to v_1$, $P_2 \to v_2$, $P_3 \to v_3$ and acceptors $A_1, A_2, A_3$:
-- $A_1$ receives $v_1, v_2, v_3$;
-- $A_2$ receives $v_2, v_1$;
-- $A_3$ receives only $v_3$.
-
-**Core question:** *How can we ensure that acceptors never choose different values?*
-
----
-
 #### Evolution of Rules (Safety Invariants)
 
 > [!info] Initial Rule
