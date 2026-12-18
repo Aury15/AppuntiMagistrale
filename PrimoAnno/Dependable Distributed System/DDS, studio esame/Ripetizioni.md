@@ -1044,3 +1044,4 @@ $$
 \end{aligned}
 $$
 
+![[Ripetizioni-1797611117005.webp]]
