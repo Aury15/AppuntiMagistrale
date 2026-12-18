@@ -849,4 +849,5 @@ $$\begin{aligned}
 Paxos 
 
 In the flooding consensus we use a prefect failure detector so, a synchronous system. In the real world we have a asynchronous system. **Paxos** solves consensus in a much more realistic model: 
-we had a partial synchronous model, we can have crash-stop or crash-recovery. So the message can take an arbitrarily long time to be delivere
+we had a partial synchronous model, we can have crash-stop or crash-recovery. So the message can take an arbitrarily long time to be delivered, the can be duplicated and lost. The pcoresses can have arbitrary execution speeds, can crash, can restart after a crash. 
+Paxos divide
