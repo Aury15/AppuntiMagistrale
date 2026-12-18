@@ -883,11 +883,7 @@ To guarantee **P2**, we refine it step by step:
 - **P2c (How to enforce P2b):** For any $v$ and $n$, if a proposal $(n, v)$ is issued, then there exists a **majority set $S$** of acceptors such that either:
   1. No acceptor in $S$ has accepted any proposal numbered less than $n$, **or**
   2. $v$ is the value of the **highest-numbered** proposal among all proposals numbered less than $n$ accepted by acceptors in $S$.
-
----
-
-#### The Paxos Protocol
-
+  
 To maintain **P2c**, a proposer wanting to issue proposal $n$ must first query a majority of acceptors about previously accepted proposals and prevent them from accepting older ones in the meantime.
 
 ##### 1. Phase 1: Prepare / Promise
@@ -910,7 +906,6 @@ To maintain **P2c**, a proposer wanting to issue proposal $n$ must first query a
 - Whenever an acceptor accepts a proposal $(n, v)$, it sends $(\text{ACCEPTED}, n, v)$ to all **learners**.
 - Once a learner receives $(\text{ACCEPTED}, n, v)$ from a **majority** of acceptors, it knows $v$ is chosen, executes $\text{Decide}(v)$, and can broadcast $(\text{DECIDE}, v)$ to inform the other learners.
 
----
 
 #### Liveness Issues and Practical Solution
 - **Competing Proposers (Livelock):** If two proposers continuously send $\text{PREPARE}$ requests with increasing numbers ($n_1 < n_2 < n_3 < \dots$), each invalidates the other's Phase 1 promise before Phase 2 can complete. **Safety** is always preserved, but the protocol fails to terminate (**Liveness** is lost, consistent with FLP).
