@@ -766,31 +766,44 @@ Flooding consensus
 Each process maintains a `proposal_set` containing all the proposed values ​​it has become aware of (initially, only its own). The algorithm proceeds to round: at every round every process floods the network sending its own proposal_set to everyone and add the proposal_set received to its own set. When all processes arrive at having exactly the same proposal_set, they apply the same deterministic function (usually min(proposal_set)) and decide on the same value. This algorithm uses beb and a perfect failure detector. 
 $$\begin{aligned}
 &\textbf{Algorithm 5.1: } \text{Flooding Consensus} \\
-&\textbf{Implements: } \text{Consensus, instance } c; \quad \textbf{Uses: } \text{BestEffort Broadcast, instance } beb; \text{ PerfectFD, instance } P \\
+&\textbf{Implements: } \text{Consensus, instance } c \\
+&\textbf{Uses: } \text{BestEffort Broadcast, instance } beb; \ \text{PerfectFD, instance } P \\[10pt]
+
 &\textbf{upon event } (c, \text{Init}) \text{ do} \quad {\color{gray}\text{// Initialization handler}} \\
-&\quad \text{correct} := \Pi; \quad \text{round} := 1; \quad \text{decision} := \bot; \quad {\color{gray}\text{// Assume all processes alive, start at round 1, undecided}} \\
-&\quad \text{receivedfrom} := [\emptyset]^N; \quad \text{proposals} := [\emptyset]^N; \quad \text{receivedfrom}[0] := \Pi; \quad {\color{gray}\text{// Per-round tracking; round 0 assumes all alive}} \\
-&\textbf{upon event } (P, \text{Crash} \mid p) \text{ do} \quad {\color{gray}\text{// Perfect Failure Detector reports crash of process } p} \\
-&\quad \text{correct} := \text{correct} \setminus \{p\}; \quad {\color{gray}\text{// Remove } p \text{ from the set of correct processes}} \\
+&\quad \text{correct} := \Pi; \quad {\color{gray}\text{// Assume all processes are alive}} \\
+&\quad \text{round} := 1; \quad {\color{gray}\text{// Start at round 1}} \\
+&\quad \text{decision} := \bot; \quad {\color{gray}\text{// No decision made yet}} \\
+&\quad \text{receivedfrom} := [\emptyset]^N; \quad {\color{gray}\text{// Senders received from in each round}} \\
+&\quad \text{proposals} := [\emptyset]^N; \quad {\color{gray}\text{// Known proposals in each round}} \\
+&\quad \text{receivedfrom}[0] := \Pi; \quad {\color{gray}\text{// Round 0 baseline: all processes alive}} \\[10pt]
+
+&\textbf{upon event } (P, \text{Crash} \mid p) \text{ do} \quad {\color{gray}\text{// PerfectFD reports crash of } p} \\
+&\quad \text{correct} := \text{correct} \setminus \{p\}; \quad {\color{gray}\text{// Remove } p \text{ from alive processes}} \\[10pt]
+
 &\textbf{upon event } (c, \text{Propose} \mid v) \text{ do} \quad {\color{gray}\text{// Application proposes value } v} \\
-&\quad \text{proposals}[1] := \text{proposals}[1] \cup \{v\}; \quad {\color{gray}\text{// Add own proposal to round 1's set}} \\
-&\quad \text{trigger } (beb, \text{Broadcast} \mid [\text{PROPOSAL}, 1, \text{proposals}[1]]); \quad {\color{gray}\text{// Broadcast round 1 proposals to all processes}} \\
+&\quad \text{proposals}[1] := \text{proposals}[1] \cup \{v\}; \quad {\color{gray}\text{// Add own proposal to round 1}} \\
+&\quad \text{trigger } (beb, \text{Broadcast} \mid [\text{PROPOSAL}, 1, \text{proposals}[1]]); \quad {\color{gray}\text{// Broadcast round 1 proposals}} \\[10pt]
+
 &\textbf{upon event } (beb, \text{Deliver} \mid p, [\text{PROPOSAL}, r, ps]) \text{ do} \quad {\color{gray}\text{// Receive round } r \text{ proposals from } p} \\
-&\quad \text{receivedfrom}[r] := \text{receivedfrom}[r] \cup \{p\}; \quad {\color{gray}\text{// Record that } p \text{ sent its message for round } r} \\
-&\quad \text{proposals}[r] := \text{proposals}[r] \cup ps; \quad {\color{gray}\text{// Merge received proposals into round } r\text{'s set}} \\
-&\textbf{upon } \text{correct} \subseteq \text{receivedfrom}[\text{round}] \land \text{decision} = \bot \text{ do} \quad {\color{gray}\text{// Received from all alive processes in this round and still undecided}} \\
-&\quad \text{if } \text{receivedfrom}[\text{round}] = \text{receivedfrom}[\text{round} - 1] \text{ then} \quad {\color{gray}\text{// No new crashes detected in this round}} \\
-&\qquad \text{decision} := \min(\text{proposals}[\text{round}]); \quad {\color{gray}\text{// Deterministically choose the minimum proposed value}} \\
-&\qquad \text{trigger } (beb, \text{Broadcast} \mid [\text{DECIDED}, \text{decision}]); \quad {\color{gray}\text{// Broadcast decision so others can decide immediately}} \\
-&\qquad \text{trigger } (c, \text{Decide} \mid \text{decision}); \quad {\color{gray}\text{// Deliver the final decision locally}} \\
-&\quad \text{else} \quad {\color{gray}\text{// At least one crash occurred during this round}} \\
-&\qquad \text{trigger } (beb, \text{Broadcast} \mid [\text{PROPOSAL}, \text{round} + 1, \text{proposals}[\text{round}]]); \quad {\color{gray}\text{// Forward all known proposals to the next round}} \\
-&\qquad \text{round} := \text{round} + 1; \quad {\color{gray}\text{// Advance to the next round}} \\
-&\textbf{upon event } (beb, \text{Deliver} \mid p, [\text{DECIDED}, v]) \text{ such that } p \in \text{correct} \land \text{decision} = \bot \text{ do} \quad {\color{gray}\text{// Early decision from a live process}} \\
-&\quad \text{decision} := v; \quad {\color{gray}\text{// Adopt the received decision value}} \\
-&\quad \text{trigger } (beb, \text{Broadcast} \mid [\text{DECIDED}, \text{decision}]); \quad {\color{gray}\text{// Relay the decision to ensure other processes terminate}} \\
-&\quad \text{trigger } (c, \text{Decide} \mid \text{decision}). \quad {\color{gray}\text{// Deliver the final decision locally}}
+&\quad \text{receivedfrom}[r] := \text{receivedfrom}[r] \cup \{p\}; \quad {\color{gray}\text{// Record sender } p \text{ for round } r} \\
+&\quad \text{proposals}[r] := \text{proposals}[r] \cup ps; \quad {\color{gray}\text{// Merge received proposals}} \\[10pt]
+
+&\textbf{upon } \text{correct} \subseteq \text{receivedfrom}[\text{round}] \land \text{decision} = \bot \text{ do} \quad {\color{gray}\text{// Received from all alive processes in this round}} \\
+&\quad \text{if } \text{receivedfrom}[\text{round}] = \text{receivedfrom}[\text{round} - 1] \text{ then} \quad {\color{gray}\text{// No new crashes in this round}} \\
+&\qquad \text{decision} := \min(\text{proposals}[\text{round}]); \quad {\color{gray}\text{// Pick minimum value deterministically}} \\
+&\qquad \text{trigger } (beb, \text{Broadcast} \mid [\text{DECIDED}, \text{decision}]); \quad {\color{gray}\text{// Broadcast decision for early termination}} \\
+&\qquad \text{trigger } (c, \text{Decide} \mid \text{decision}); \quad {\color{gray}\text{// Output final decision locally}} \\
+&\quad \text{else} \quad {\color{gray}\text{// At least one crash occurred in this round}} \\
+&\qquad \text{trigger } (beb, \text{Broadcast} \mid [\text{PROPOSAL}, \text{round} + 1, \text{proposals}[\text{round}]]); \quad {\color{gray}\text{// Forward proposals to next round}} \\
+&\qquad \text{round} := \text{round} + 1; \quad {\color{gray}\text{// Advance to next round}} \\[10pt]
+
+&\textbf{upon event } (beb, \text{Deliver} \mid p, [\text{DECIDED}, v]) \\
+&\quad \text{such that } p \in \text{correct} \land \text{decision} = \bot \text{ do} \quad {\color{gray}\text{// Early decision from a live process}} \\
+&\quad \text{decision} := v; \quad {\color{gray}\text{// Adopt received decision}} \\
+&\quad \text{trigger } (beb, \text{Broadcast} \mid [\text{DECIDED}, \text{decision}]); \quad {\color{gray}\text{// Relay decision to all processes}} \\
+&\quad \text{trigger } (c, \text{Decide} \mid \text{decision}). \quad {\color{gray}\text{// Output final decision locally}}
 \end{aligned}$$
+
 
 <u>Validity</u> and <u>integrity</u> follow from the properties of the communication channels. <u>Termination</u>: at most after N rounds the processes decide (there are at most N −1 crashes, so some round has no new crash). <u>Agreement</u>: correct processes apply the same deterministic function to the same set of values.
 
