@@ -845,6 +845,7 @@ $$\begin{aligned}
 &\qquad \text{trigger } (beb, \text{Broadcast} \mid [\text{PROPOSAL}, \text{round}, \text{proposalset}]). \quad {\color{gray}\text{// Forward proposals to next round}}
 \end{aligned}$$
 
+## Ripetizione giorno 9
 
 
 
