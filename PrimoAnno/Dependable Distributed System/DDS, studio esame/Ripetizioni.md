@@ -915,3 +915,12 @@ The protocol is divided into two main phases (each consisting of a request and a
 #### Liveness Issues and Practical Solution
 - **Competing Proposers (Livelock):** If two proposers continuously send $\text{PREPARE}$ requests with increasing numbers ($n_1 < n_2 < n_3 < \dots$), each invalidates the other's Phase 1 promise before Phase 2 can complete. **Safety** is always preserved, but the protocol fails to terminate (**Liveness** is lost, consistent with FLP).
 - **Practical Solution:** Use an external **Leader Election** mechanism (e.g., an Eventual Leader Detector $\Omega$) so that, during stable periods, only a single distinguished proposer (the **leader**) issues proposals. Without contention, Paxos completes cleanly in 2 phases (and elects a new leader if the current one crashes).
+
+
+|Proprietà|Categoria|Significato in Paxos|Quando è garantita?|
+|---|---|---|---|
+|**Validity**|**Safety**|Si può scegliere solo un valore proposto|**Sempre**|
+|**Agreement** _(Uniform)_|**Safety**|Al massimo un unico valore viene scelto/appreso|**Sempre**|
+|**Integrity**|**Safety**|Si decide solo ciò che è scelto da una maggioranza, max 1 volta|**Sempre**|
+|**Termination**|**Liveness**|Alla fine un valore viene scelto e tutti i learner corretti decidono|**Solo** con maggioranza viva + sincronia parziale + **leader unico**|
+
