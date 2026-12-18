@@ -885,6 +885,11 @@ To guarantee **P2**, we refine it step by step:
   2. $v$ is the value of the **highest-numbered** proposal among all proposals numbered less than $n$ accepted by acceptors in $S$.
   
 To maintain **P2c**, a proposer wanting to issue proposal $n$ must first query a majority of acceptors about previously accepted proposals and prevent them from accepting older ones in the meantime.
+>[!Resume]
+>Under P1, an acceptor must accept the first proposal it receives; however, competing proposals can lead to a deadlock, so an acceptor must be able to accept multiple proposals. To manage this, we assign a unique number $n$ to each proposal, forming pairs $(n, v)$.
+Under P2, we require that if a proposal with value $v$ has been chosen, then any subsequently chosen proposal with a higher number $n$ must also have the value $v$. To ensure P2, we first refine it into P2a (any proposal with a higher number $n$ that is accepted by any acceptor must have the value $v$); however, since P2a can conflict with P1, we shift the constraint to the proposers via P2b (any proposal with a higher number $n$ issued by any proposer must have the value $v$).
+Finally, P2c specifies how to guarantee P2b: if a proposal $(n, v)$ is issued, there must exist a majority $S$ of acceptors such that either no acceptor in $S$ has accepted any proposal with a number less than $n$, or $v$ is the value of the proposal with the highest number among those less than $n$ that have been accepted by the acceptors in $S$.
+
 
 ##### 1. Phase 1: Prepare / Promise
 - **Phase 1a — Prepare Request:** A proposer chooses a new, unique proposal number $n$ and sends $(\text{PREPARE}, n)$ to a majority of acceptors, asking:
