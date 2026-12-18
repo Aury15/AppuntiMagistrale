@@ -935,4 +935,25 @@ Fifo broadcast
 
 FIFO broadcast ensures that messages sent from the same sender are delivered to all processes in the same order in which they were issued. The properties of the FIFO reliable broadcast are:
 - **FRB1 - FRB4**: satisfy all the basic properties of reliable broadcast (validity, agreement...)
-- **FRB5, fifo delivery**: if a process p emits message $m_1$ before $m_2$ 
+- **FRB5, fifo delivery**: if a process p emits message $m_1$ before $m_2$, then no correct process will deliver $m_2$ if it has not previously delivered $m_1$. 
+$$
+\begin{aligned}
+&\textbf{Algorithm 3.12: Broadcast with Sequence Number}\\[4pt]
+&\textbf{Implements: } \text{FIFOReliableBroadcast, instance } frb.\\
+&\textbf{Uses: } \text{ReliableBroadcast, instance } rb.\\[6pt]
+&\textbf{upon event } \langle frb, Init \rangle \textbf{ do}\\
+&\qquad lsn := 0;\\
+&\qquad pending := \emptyset;\\
+&\qquad next := [1]^N;\\[6pt]
+&\textbf{upon event } \langle frb, Broadcast \mid m \rangle \textbf{ do}\\
+&\qquad lsn := lsn + 1;\\
+&\qquad \textbf{trigger } \langle rb, Broadcast \mid [DATA, self, m, lsn] \rangle;\\[6pt]
+&\textbf{upon event } \langle rb, Deliver \mid p, [DATA, s, m, sn] \rangle \textbf{ do}\\
+&\qquad pending := pending \cup \{(s,m,sn)\};\\
+&\qquad \textbf{while there exists } (s,m,sn) \in pending
+\textbf{ such that } sn = next[s] \textbf{ do}\\
+&\qquad\qquad next[s] := next[s] + 1;\\
+&\qquad\qquad pending := pending \setminus \{(s,m,sn)\};\\
+&\qquad\qquad \textbf{trigger } \langle frb, Deliver \mid s,m \rangle.
+\end{aligned}
+$$
