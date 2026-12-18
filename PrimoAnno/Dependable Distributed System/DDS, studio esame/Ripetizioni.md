@@ -926,4 +926,4 @@ The protocol is divided into two main phases (each consisting of a request and a
 
 Ordered communication
 
-A reliable broadcast ensures that every correct processes delivers the same set of messages but does not impose any property on the order of delivery. 
+A reliable broadcast ensures that every correct processes delivers the same set of messages but does not impose any property on the order of delivery. Without order
