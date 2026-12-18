@@ -847,4 +847,6 @@ $$\begin{aligned}
 
 ## Ripetizione giorno 9
 Paxos 
-In the flooding consensus we use a prefect failure detector so, a synchronous system. In the real world we have a asynchronous system. Paxos solves the consensus using a model 
+
+In the flooding consensus we use a prefect failure detector so, a synchronous system. In the real world we have a asynchronous system. **Paxos** solves consensus in a much more realistic model: 
+we had a partial synchronous model, 
