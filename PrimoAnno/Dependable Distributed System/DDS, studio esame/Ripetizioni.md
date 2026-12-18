@@ -1006,3 +1006,8 @@ $$
 &\quad\quad \mathbf{trigger} \ \langle crb, Deliver \mid p', m' \rangle; \quad {\color{gray}\text{// Deliver } m' \text{ to the application in causal order}}
 \end{aligned}
 $$ 
+>[!resume]
+>Initially, we initialize a vector clock V (with all entries set to 0 for every process), a counter lsn set to 0, and an empty pending list.
+When a process wishes to perform a causal broadcast of a message m, it copies its current vector clock V into a vector W, sets the entry corresponding to itself (W[rank(self)]) to the current value of lsn, increments lsn by 1, and initiates a Reliable Broadcast of the message, accompanied by the vector W.
+Conversely, when the Reliable Broadcast mechanism delivers a message—consisting of a sender p, a vector clock W, and the content m—the process adds it to the pending list. Then, as long as there exists a message in the pending list whose vector clock W' is less than or equal to the process's current vector clock V (W' ≤ V), the process removes it from the pending list, increments the entry for the sender p' in its own vector clock V (to record that it has delivered a message from that sender), and finally delivers the message to the application.
+
