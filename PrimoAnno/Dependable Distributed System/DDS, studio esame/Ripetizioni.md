@@ -926,4 +926,10 @@ The protocol is divided into two main phases (each consisting of a request and a
 
 Ordered communication
 
-A reliable broadcast ensures that every correct processes delivers the same set of messages but does not impose any property on the order of delivery. Without order guarantees, serious application inconsistencies can arise. 
+A reliable broadcast ensures that every correct processes delivers the same set of messages but does not impose any property on the order of delivery. Without order guarantees, serious application inconsistencies can arise. Orderd communications add one or more ordering properties to reliable broadcast, we have three categories:
+1. FIFO order;
+2. Causal order;
+3. Total Order / Atomic broadcast.
+
+Fifo broadcast
+
