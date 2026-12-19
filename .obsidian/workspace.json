@@ -61,7 +61,8 @@
               "title": "Ripetizioni"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -140,7 +141,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "PrimoAnno/DependableDistributedSystem/Dependable distributed system.md",
+                "file": "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Ripetizioni.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -211,12 +212,12 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "ff5e476fa4d650b5",
+  "active": "b4ff42de6550228b",
   "lastOpenFiles": [
-    "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Ripetizioni.md",
     "PrimoAnno/DependableDistributedSystem/EserciziBonomi/Exercises 3.pdf",
-    "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Piano di Studio DDS (8 Gennaio).md",
     "PrimoAnno/DependableDistributedSystem/Dependable distributed system.md",
+    "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Ripetizioni.md",
+    "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Piano di Studio DDS (8 Gennaio).md",
     "Ripetizioni-1797677732793.webp",
     "Ripetizioni-1797677122621.webp",
     "Ripetizioni-1797676573372.webp",
