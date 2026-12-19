@@ -6,6 +6,7 @@
       {
         "id": "d0fb9a23741aea1a",
         "type": "tabs",
+        "dimension": 38.75404530744336,
         "children": [
           {
             "id": "ff5e476fa4d650b5",
@@ -26,6 +27,7 @@
       {
         "id": "0aec65cbe232122b",
         "type": "tabs",
+        "dimension": 61.24595469255664,
         "children": [
           {
             "id": "b2bef08cb0f4f878",
@@ -130,31 +132,12 @@
         "type": "tabs",
         "children": [
           {
-            "id": "2c16d5e7591454cc",
-            "type": "leaf",
-            "state": {
-              "type": "backlink",
-              "state": {
-                "file": "Dependable Distributed System/DDS part 2.md",
-                "collapseAll": false,
-                "extraContext": false,
-                "sortOrder": "alphabetical",
-                "showSearch": false,
-                "searchQuery": "",
-                "backlinkCollapsed": false,
-                "unlinkedCollapsed": true
-              },
-              "icon": "links-coming-in",
-              "title": "Riferimenti"
-            }
-          },
-          {
             "id": "b3f7ebef3ad01fad",
             "type": "leaf",
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Dependable Distributed System/DDS part 2.md",
+                "file": "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Ripetizioni.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -225,10 +208,12 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "ff5e476fa4d650b5",
+  "active": "2461e21eff25907a",
   "lastOpenFiles": [
-    "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Ripetizioni.md",
+    "Ripetizioni-1797676131903.webp",
+    "Ripetizioni-1797674955430.webp",
     "PrimoAnno/DependableDistributedSystem/Dependable distributed system.md",
+    "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Ripetizioni.md",
     "Ripetizioni-1797674334302.webp",
     "Ripetizioni-1797674289713.webp",
     "PrimoAnno/DependableDistributedSystem/EserciziBonomi/Exercises 6.pdf",
@@ -256,7 +241,6 @@
     "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_L29_41_partition_mgmt.png",
     "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_L29_38_consistency_latency.png",
     "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_L29_34_cap_normal_vs_partition.png",
-    "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_L29_23_cap_triangle.png",
     "PrimoAnno/DependableDistributedSystem/EserciziBonomi/Scheda 1.md",
     "PrimoAnno/DependableDistributedSystem/EserciziBonomi/Ex. lesson.md",
     "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Ripetizione giorno 3.md",

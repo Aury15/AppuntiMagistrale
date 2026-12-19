@@ -1063,3 +1063,33 @@ This algorithm has some properties:
 - All process agree on the same set of delivered messages. 
 - All process agree on the same delivery sequence.
 - The delivery action behaves like an atomic event: the message is delivered to everyone or no one, and any other messages are strictly ordered before or after it.
+
+Before defining the properties, fix the assumptions:
+
+- **Process set:** static set Π={p1​,p2​,…,pn​}.
+- **Channels:** perfect (messages between correct processes are delivered without loss or corruption).
+- **Time model:** asynchronous (no bound on message delay or processing speed).
+- **Fault model:** crash-stop (processes may halt, never send corrupted/malicious messages).
+
+Total Order Broadcast is specified by four properties, written TO(V,I,A,O):
+
+1. **Validity (V):** every message broadcast by a correct process is eventually delivered.
+2. **Integrity (I):** no spurious, duplicate, or invented messages, every delivered message was previously broadcast.
+3. **Agreement (A):** constrains the _set_ of messages delivered across processes.
+4. **Order (O):** constrains the _sequence_ in which messages are delivered.
+
+Each of these can be **Uniform** (applies to _all_ processes, including those that later crash) or **Non-Uniform** (applies _only_ to correct processes).
+
+![[Ripetizioni-1797674955430.webp]]
+
+There are two choice for the order property: strong or weak.
+
+| Order property                      | Scope         | Formal rule                                                                                                            | Intuition                                                                                          |
+| :---------------------------------- | :------------ | :--------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------- |
+| **SUTO**<br>*(Strong Uniform)*      | All processes | If any process delivers $m$ before $m'$, then no process can deliver $m'$ without first delivering $m$.                | Every process (even before crashing) sees a **prefix** of the exact same global sequence.          |
+| **WUTO**<br>*(Weak Uniform)*        | All processes | If two processes $p, q$ both deliver $m$ and $m'$, then $p$ delivers $m$ before $m'$ iff $q$ delivers $m$ before $m'$. | Relative order matches on **common** messages, but a crashing process may skip an earlier message. |
+| **SNUTO**<br>*(Strong Non-Uniform)* | Correct only  | Same strong prefix rule, restricted to correct processes.                                                              | Faulty processes may violate the prefix before crashing.                                           |
+| **WNUTO**<br>*(Weak Non-Uniform)*   | Correct only  | Same weak relative-order rule, restricted to correct processes.                                                        | Faulty processes may even deliver shared messages in a different order before crashing.            |
+
+
+![[Ripetizioni-1797676131903.webp]]
