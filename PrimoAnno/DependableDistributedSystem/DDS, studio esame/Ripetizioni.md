@@ -1045,3 +1045,21 @@ $$
 $$
 
 ![[Ripetizioni-1797611117005.webp]]
+>[!Resume]
+>So with this algorithm we did not have a pending list. We have delivered set and past list. In the past list are saved the pair (sender, message). When I want to broadcast a message, I recall the reliable broadcast. When a message is delivered  from a process to another process, if the message is not in the "delivered" set, for all mpast pair (sender, message), where mpast is the past list received from the sender, I check that the message (of the list mpast) is not delivered, so I deliver  them. And also if this couple is not in the past list of the process that receive the message I put the couple on its "past" list.
+
+FIFO order only message from the same sender, Causal order only message connected with the happened-before relationship. So they are not enough, so we study the total order broadcast (also called atomic broadcast).
+
+## Ripetizione giorno 10
+
+Total order broadcast
+
+A total order broadcast order all messages, even those from different senders and those that are not causally related. 
+![[Ripetizioni-1797674289713.webp]]
+
+![[Ripetizioni-1797674334302.webp]]
+
+This algorithm has some properties: 
+- All process agree on the same set of delivered messages. 
+- All process agree on the same delivery sequence.
+- The delivery action behaves like an atomic event: the message is delivered to everyone or no one, and any other messages are strictly ordered before or after it.
