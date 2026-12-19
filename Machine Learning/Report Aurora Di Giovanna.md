@@ -4,4 +4,5 @@
 4. inserire la mia prediction
 5. nel codice devo far stampare le versioni
 6. spiegare bene l'aumento di variabili per circles and cxor
-7. controlla se ho rispettato tutto ciò che viene chiesto nella traccia (per il report)
+7. controlla se ho rispettato tutto ciò che viene chiesto nella traccia (per il report
+
