@@ -4,24 +4,51 @@
     "type": "split",
     "children": [
       {
-        "id": "bf273ce1cdfa918e",
+        "id": "0aec65cbe232122b",
         "type": "tabs",
         "children": [
           {
-            "id": "20a40b4bf0b06e14",
+            "id": "b2bef08cb0f4f878",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Machine Learning/Report Aurora Di Giovanna.md",
+                "file": "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Piano di Studio DDS (8 Gennaio).md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Report Aurora Di Giovanna"
+              "title": "Piano di Studio DDS (8 Gennaio)"
+            }
+          },
+          {
+            "id": "2461e21eff25907a",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Ripetizioni.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Ripetizioni"
+            }
+          },
+          {
+            "id": "91b110dc3fbe62f8",
+            "type": "leaf",
+            "state": {
+              "type": "pdf",
+              "state": {
+                "file": "PrimoAnno/DependableDistributedSystem/EserciziBonomi/Exercises 6.pdf"
+              },
+              "icon": "lucide-file-text",
+              "title": "Exercises 6"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -189,53 +216,52 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "20a40b4bf0b06e14",
+  "active": "e085b63d3534c645",
   "lastOpenFiles": [
-    "Dependable Distributed System/DDS, studio esame/Ripetizione giorno 1.md",
+    "PrimoAnno/DependableDistributedSystem/Lezioni post vitaletti.md",
+    "PrimoAnno/DependableDistributedSystem/EserciziBonomi/Exercises 6.pdf",
+    "PrimoAnno/Dependable Distributed System/EserciziBonomi/Non confermato 402085.crdownload",
+    "PrimoAnno/DependableDistributedSystem/EserciziBonomi/Exercises 5.pdf",
+    "PrimoAnno/Dependable Distributed System/EserciziBonomi/Non confermato 400235.crdownload",
+    "PrimoAnno/DependableDistributedSystem/DDS Vitaletti.md",
+    "PrimoAnno/DependableDistributedSystem/Dependable distributed system.md",
+    "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Piano di Studio DDS (8 Gennaio).md",
+    "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Ripetizioni.md",
+    "PrimoAnno/Machine Learning/ml_homework/src/plot.py",
+    "PrimoAnno/Machine Learning/ml_homework/src/models.py",
+    "PrimoAnno/Machine Learning/ml_homework/data/xor.npz",
+    "PrimoAnno/Machine Learning/ml_homework/data/manifest.json",
+    "PrimoAnno/Machine Learning/ml_homework/data/DATASET.md",
+    "PrimoAnno/Machine Learning/ml_homework/data/linear.npz",
+    "PrimoAnno/Machine Learning/ml_homework/data/circles.npz",
+    "PrimoAnno/Machine Learning/ml_homework/readme.md",
+    "PrimoAnno/Machine Learning/Report Aurora Di Giovanna.md",
+    "PrimoAnno/Machine Learning/report_en.md",
+    "PrimoAnno/Machine Learning/Machine Learning.md",
+    "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_DEP4_54_resp_res_serv_dem.png",
+    "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_DEP4_52_service_demand.png",
+    "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_L29_47_version_vectors.png",
+    "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_L29_42_partition_detection.png",
+    "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_L29_41_partition_mgmt.png",
+    "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_L29_38_consistency_latency.png",
+    "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_L29_34_cap_normal_vs_partition.png",
+    "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_L29_23_cap_triangle.png",
+    "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_L29_22_cap_proof.png",
+    "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_L29_18_active_replication.png",
+    "PrimoAnno/DependableDistributedSystem/EserciziBonomi/Scheda 1.md",
+    "PrimoAnno/DependableDistributedSystem/EserciziBonomi/Ex. lesson.md",
+    "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Ripetizione giorno 3.md",
+    "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Ripetizione giorno 1.md",
+    "PrimoAnno/DependableDistributedSystem/Significati.md",
+    "PrimoAnno/DependableDistributedSystem/DDS part 2.md",
     "Machine Learning/Report Aurora Di Giovanna.md",
+    "Dependable Distributed System/DDS, studio esame/Ripetizione giorno 1.md",
     "Dependable Distributed System/Dependable distributed system.md",
     "Dependable Distributed System/DDS, studio esame/Ripetizioni.md",
     "Significati.md",
     "Dependable Distributed System/EserciziBonomi/Ex. lesson.md",
     "Dependable Distributed System/DDS, studio esame/Ripetizione giorno 3.md",
     "Dependable Distributed System/DDS Vitaletti.md",
-    "Dependable Distributed System/DDS, studio esame/Piano di Studio DDS (8 Gennaio).md",
-    "Altro/CV_Aurora_Di_Giovanna.pdf",
-    "Dependable Distributed System/DDS part 2.md",
-    "Dependable Distributed System/DDS, per argomenti/Abstracting communication.md",
-    "Dependable Distributed System/DDS, per argomenti/Logical Clocks and Distributed Mutual Exclusion.md",
-    "Dependable Distributed System/DDS, per argomenti/Modelling distributed system.md",
-    "Dependable Distributed System/DDS, per argomenti/Time in distributed system.md",
-    "Dependable Distributed System/DDS, per argomenti/Distributed system.md",
-    "Altro",
-    "Altro/Biglietto_Compleanno_Papa_61_Goldrake.pdf",
-    "Altro/Biglietto_Compleanno_Papa_61_Goldrake.png",
-    "Dependable Distributed System/Lezioni post vitaletti.md",
-    "Dependable Distributed System/EserciziBonomi/EsamiPassati/2017-01-09.pdf",
-    "Dependable Distributed System/EserciziBonomi/EsamiPassati/2017-07-20.pdf",
-    "Dependable Distributed System/EserciziBonomi/EsamiPassati/2017-09-18.pdf",
-    "Dependable Distributed System/EserciziBonomi/EsamiPassati/2017-10-11.pdf",
-    "Dependable Distributed System/EserciziBonomi/EsamiPassati/2018-02-09.pdf",
-    "Dependable Distributed System/EserciziBonomi/EsamiPassati/2018-06-14.pdf",
-    "Dependable Distributed System/EserciziBonomi/EsamiPassati/2018-07-06.pdf",
-    "Dependable Distributed System/immagini DS/slides/DDS_L29_47_version_vectors.png",
-    "Dependable Distributed System/immagini DS/slides/DDS_L29_42_partition_detection.png",
-    "Dependable Distributed System/immagini DS/slides/DDS_L29_41_partition_mgmt.png",
-    "Dependable Distributed System/immagini DS/slides/DDS_L29_38_consistency_latency.png",
-    "Dependable Distributed System/immagini DS/slides/DDS_L29_34_cap_normal_vs_partition.png",
-    "Dependable Distributed System/immagini DS/slides/DDS_L29_23_cap_triangle.png",
-    "Dependable Distributed System/immagini DS/slides/DDS_L29_22_cap_proof.png",
-    "Dependable Distributed System/immagini DS/slides/DDS_L29_18_active_replication.png",
-    "Dependable Distributed System/immagini DS/slides/DDS_L29_17_passive_replication.png",
-    "30.11.2026.md",
-    "Introduction to DDS, Blockchain and Dependability.md",
-    "Dependable Distributed System/Dependable distributed system 1 1.md",
-    "2026-11-19.md",
-    "Dependable Distributed System/Dependable distributed system 1 1 1.md",
-    "Cybersecurity/Lesson 10 - Block cipher operations.md",
-    "Dependable Distributed System/EserciziBonomi/Scheda 1.md",
-    "Machine Learning.md",
-    "Cybersecurity/Lesson 4 - Email system and security challenges.md",
-    "Dependable Distributed System/Dependable distributed system 1.md"
+    "Dependable Distributed System/DDS, studio esame/Piano di Studio DDS (8 Gennaio).md"
   ]
 }
