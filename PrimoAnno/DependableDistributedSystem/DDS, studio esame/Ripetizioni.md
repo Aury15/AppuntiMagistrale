@@ -1084,12 +1084,67 @@ Each of these can be **Uniform** (applies to _all_ processes, including thos
 
 There are two choice for the order property: strong or weak.
 
-| Order property                      | Scope         | Formal rule                                                                                                            | Intuition                                                                                          |
-| :---------------------------------- | :------------ | :--------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------- |
-| **SUTO**<br>*(Strong Uniform)*      | All processes | If any process delivers $m$ before $m'$, then no process can deliver $m'$ without first delivering $m$.                | Every process (even before crashing) sees a **prefix** of the exact same global sequence.          |
-| **WUTO**<br>*(Weak Uniform)*        | All processes | If two processes $p, q$ both deliver $m$ and $m'$, then $p$ delivers $m$ before $m'$ iff $q$ delivers $m$ before $m'$. | Relative order matches on **common** messages, but a crashing process may skip an earlier message. |
-| **SNUTO**<br>*(Strong Non-Uniform)* | Correct only  | Same strong prefix rule, restricted to correct processes.                                                              | Faulty processes may violate the prefix before crashing.                                           |
-| **WNUTO**<br>*(Weak Non-Uniform)*   | Correct only  | Same weak relative-order rule, restricted to correct processes.                                                        | Faulty processes may even deliver shared messages in a different order before crashing.            |
-
+| Property           | Exact statement                                                                                                                                | Type of processes |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| **$\text{SUTO}$**  | If any process delivers $m$ before $m'$, then no process (correct or faulty) delivers $m'$ unless it has first delivered $m$.                  | All processes     |
+| **$\text{WUTO}$**  | If any two processes $p, q$ (correct or faulty) both deliver $m$ and $m'$, then $p$ delivers $m$ before $m'$ iff $q$ delivers $m$ before $m'$. | Correct processes |
+| **$\text{SNUTO}$** | If a **correct** process delivers $m$ before $m'$, then no **correct** process delivers $m'$ unless it has first delivered $m$.                | All processes     |
+| **$\text{WNUTO}$** | If two **correct** processes $p, q$ both deliver $m$ and $m'$, then $p$ delivers $m$ before $m'$ iff $q$ delivers $m$ before $m'$.             | Correct processes |
 
 ![[Ripetizioni-1797676131903.webp]]
+Think of the global delivery order as a fixed sequence, say: $⟨m_1​,m_2​,m_3​⟩$
+- **Strong (SUTO):** every process's delivered sequence must be a **prefix** of the global sequence. If a process delivers m3​, it must have already delivered m1​ and m2​ before it.
+- **Weak (WUTO):** skipping is allowed (so ⟨m1​,m3​⟩ is OK), as long as no two messages are delivered in the opposite order (⟨m2​,m1​⟩ is still forbidden).
+
+Combining the 2 Agreement choices (`UA`, `NUA`) with the 4 Order choices (`SUTO`, `WUTO`, `SNUTO`, `WNUTO`) gives **8 specifications**:
+
+![[Ripetizioni-1797676573372.webp]]
+
+
+![[Ripetizioni-1797677122621.webp]]
+
+- **UA:** if any process delivers m, then all correct processes deliver m.
+- **NUA:** if a correct process delivers m, then all correct processes deliver m.
+- **SUTO:** every process (correct or faulty) delivers a **prefix** of the global order.
+- **WUTO:** every process (correct or faulty) delivers a **subsequence** of the global order (skips allowed, no swaps).
+- **SNUTO:** every **correct** process delivers a **prefix** of the global order.
+- **WNUTO:** every **correct** process delivers a **subsequence** of the global order.
+
+
+
+So we want to deliver all messages to all processes in the exact same order (total order broadcast), so for broadcast we use the reliable broadcast that guarantees every message reliably reaches all correct process unordered buffer. 
+- **Reliable Broadcast (`rb`)** handles **propagation**: guarantees every message reliably reaches all correct processes' `unordered` buffer (even if the sender crashes).
+- **Consensus (`c.round`)** handles **ordering**: agrees round by round on the exact same batch `decided`, so every process can locally `sort(decided)` and `tob.Deliver` it in the same sequence.
+
+
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 6.1:} \text{ Consensus-Based Total-Order Broadcast} \\[0.5em]
+&\textbf{Implements:} \quad \text{TotalOrderBroadcast, instance } tob. \\
+&\textbf{Uses:} \quad \text{ReliableBroadcast, instance } rb; \ \text{Consensus (multiple instances)}. \\[0.8em]
+&\mathbf{upon \ event} \ \langle tob, Init \rangle \ \mathbf{do} \\
+&\quad unordered := \emptyset; \\
+&\quad delivered := \emptyset; \\
+&\quad round := 1; \\
+&\quad wait := FALSE; \\[0.8em]
+&\mathbf{upon \ event} \ \langle tob, Broadcast \mid m \rangle \ \mathbf{do} \\
+&\quad \mathbf{trigger} \ \langle rb, Broadcast \mid m \rangle; \\[0.8em]
+&\mathbf{upon \ event} \ \langle rb, Deliver \mid p, m \rangle \ \mathbf{do} \\
+&\quad \mathbf{if} \ m \notin delivered \ \mathbf{do} \\
+&\quad\quad unordered := unordered \cup \{(p, m)\}; \\[0.8em]
+&\mathbf{upon} \ unordered \neq \emptyset \ \land \ \neg wait \ \mathbf{do} \\
+&\quad wait := TRUE; \\
+&\quad \text{Initialize a new instance } c.round \text{ of consensus}; \\
+&\quad \mathbf{trigger} \ \langle c.round, Propose \mid unordered \rangle; \\[0.8em]
+&\mathbf{upon \ event} \ \langle c.r, Decide \mid decided \rangle \ \mathbf{do} \\
+&\quad \mathbf{forall} \ (s, m) \in sort(decided) \ \mathbf{do} \\
+&\quad\quad \mathbf{trigger} \ \langle tob, Deliver \mid s, m \rangle; \\
+&\quad delivered := delivered \cup decided; \\
+&\quad unordered := unordered \setminus decided; \\
+&\quad round := round + 1; \\
+&\quad wait := FALSE;
+\end{aligned}
+$$
+
+![[Ripetizioni-1797677732793.webp]]

@@ -4,9 +4,8 @@
     "type": "split",
     "children": [
       {
-        "id": "d0fb9a23741aea1a",
+        "id": "0aec65cbe232122b",
         "type": "tabs",
-        "dimension": 38.75404530744336,
         "children": [
           {
             "id": "ff5e476fa4d650b5",
@@ -21,14 +20,7 @@
               "icon": "lucide-file",
               "title": "Dependable distributed system"
             }
-          }
-        ]
-      },
-      {
-        "id": "0aec65cbe232122b",
-        "type": "tabs",
-        "dimension": 61.24595469255664,
-        "children": [
+          },
           {
             "id": "b2bef08cb0f4f878",
             "type": "leaf",
@@ -58,7 +50,7 @@
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -210,10 +202,13 @@
   },
   "active": "2461e21eff25907a",
   "lastOpenFiles": [
-    "Ripetizioni-1797676131903.webp",
-    "Ripetizioni-1797674955430.webp",
     "PrimoAnno/DependableDistributedSystem/Dependable distributed system.md",
     "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Ripetizioni.md",
+    "Ripetizioni-1797677732793.webp",
+    "Ripetizioni-1797677122621.webp",
+    "Ripetizioni-1797676573372.webp",
+    "Ripetizioni-1797676131903.webp",
+    "Ripetizioni-1797674955430.webp",
     "Ripetizioni-1797674334302.webp",
     "Ripetizioni-1797674289713.webp",
     "PrimoAnno/DependableDistributedSystem/EserciziBonomi/Exercises 6.pdf",
@@ -237,10 +232,6 @@
     "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_DEP4_54_resp_res_serv_dem.png",
     "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_DEP4_52_service_demand.png",
     "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_L29_47_version_vectors.png",
-    "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_L29_42_partition_detection.png",
-    "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_L29_41_partition_mgmt.png",
-    "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_L29_38_consistency_latency.png",
-    "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_L29_34_cap_normal_vs_partition.png",
     "PrimoAnno/DependableDistributedSystem/EserciziBonomi/Scheda 1.md",
     "PrimoAnno/DependableDistributedSystem/EserciziBonomi/Ex. lesson.md",
     "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Ripetizione giorno 3.md",
