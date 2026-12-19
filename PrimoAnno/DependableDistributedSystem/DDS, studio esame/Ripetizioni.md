@@ -1112,11 +1112,7 @@ Combining the 2 Agreement choices (`UA`, `NUA`) with the 4 Order choices (`S
 
 
 
-So we want to deliver all messages to all processes in the exact same order (total order broadcast), so for broadcast we use the reliable broadcast that guarantees every message reliably reaches all correct process unordered buffer. 
-- **Reliable Broadcast (`rb`)** handles **propagation**: guarantees every message reliably reaches all correct processes' `unordered` buffer (even if the sender crashes).
-- **Consensus (`c.round`)** handles **ordering**: agrees round by round on the exact same batch `decided`, so every process can locally `sort(decided)` and `tob.Deliver` it in the same sequence.
-
-
+So we want to deliver all messages to all processes in the exact same order (total order broadcast), so for broadcast we use the reliable broadcast that guarantees every message reliably reaches all correct process unordered buffer. So to handle the ordering, we use the consensus that agrees round by round on the exact same batch decided, so every process can locally sort(decided) and deliver with total order broadcast. 
 
 $$
 \begin{aligned}
@@ -1148,3 +1144,9 @@ $$
 $$
 
 ![[Ripetizioni-1797677732793.webp]]
+
+| Reliable Broadcast (`rb`) | Consensus (`c.round`)   | TOB Specification                         | Why                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------------------- | ----------------------- | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Uniform (`URB`)**       | **Uniform (`UC`)**      | **$\text{TO}(\text{UA}, \text{SUTO})$**   | **Strongest.** `URB` enforces Uniform Agreement on the set of messages (`UA`); `UC` forces *all* processes (even crashing ones) to decide the exact same batch in every round, so `sort(decided)` produces the same prefix everywhere (`SUTO`).                                                                                                                                           |
+| **Uniform (`URB`)**       | **Non-Uniform (`NUC`)** | **$\text{TO}(\text{UA}, \text{WNUTO})$**  | `URB` still preserves **`UA`** on the set of messages (every message proposed in any round came from `URB.Deliver`, so if any process delivers it, all correct processes eventually receive and order it). However, **`NUC`** lets a crashing process decide a *different* batch before halting — so uniform order is lost, leaving only correct processes guaranteed to agree (`WNUTO`). |
+| **Non-Uniform (`NURB`)**  | **Non-Uniform (`NUC`)** | **$\text{TO}(\text{NUA}, \text{WNUTO})$** | **Weakest.** With both modules non-uniform, crashing processes may receive messages correct processes never see (losing `UA` $\to$ `NUA`) *and* may decide different batches before halting (losing uniform order $\to$ `WNUTO`). Only correct processes agree on the set and the sequence.                                                                                               |

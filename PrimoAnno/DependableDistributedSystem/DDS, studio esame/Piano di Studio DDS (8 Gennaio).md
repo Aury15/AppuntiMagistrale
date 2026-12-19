@@ -51,7 +51,8 @@ ritmo: 2-2.5 ore/giorno
 - [x] **4 – 17 dic:** Introduzione, Dependability, Modello di sistema, Time & Logical Clocks (Lamport, Vector), Mutual Exclusion, Failure Detection, Leader Election, Broadcast Communications, Consensus (Crash-stop)
 - [x] **Ven 18 dic (Oggi):** Paxos — meccanismi base e proprietà (Agreement, Validity, Termination)
 - [x] **Sab 19 dic:** Ordered Communication
-- [ ] & Total Order Broadcast + selezione da `Exercises 3.pdf`
+- [x] & Total Order Broadcast 
++ selezione da `Exercises 3.pdf`
 - [ ] **Dom 20 dic:** Software Replication (Passive/Active) & Distributed Registers (`(1,N)`, `(N,N)`, regular/atomic)
 - [ ] **Lun 21 dic:** Byzantine Processes & Registers in presence of Byzantine Processes
 - [ ] **Mar 22 dic:** Consensus in presence of Byzantine Processes + selezione da `Exercises 4.pdf`
