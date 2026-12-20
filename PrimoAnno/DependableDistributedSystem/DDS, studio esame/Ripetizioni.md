@@ -1,4 +1,4 @@
-# Ripetizione giorno 1
+ # Ripetizione giorno 1
 A distributed system is a piece of software that ensure that a collection of computers appears to the user like a only one single coherent system. 
 A distributed system is characterized by:
 - A single coherent system, where coherent means that it behaves to the user's expectations;
