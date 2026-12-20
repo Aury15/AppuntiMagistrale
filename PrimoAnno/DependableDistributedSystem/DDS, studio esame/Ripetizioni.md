@@ -3,7 +3,7 @@ A distributed system is a piece of software that ensure that a collection of com
 A distributed system is characterized by:
 - A single coherent system, where coherent means that it behaves to the user's expectations;
 - A collection of autonomous computers. 
-Then we have the dependability: the ability of a system to ensure the delivery of a service that can be justifiably trusted, so its the ability to avoid failure on the delivery. 
+Then we have the dependability: the ability of a system to  i haveensure the delivery of a service that can be justifiably trusted, so its the ability to avoid failure on the delivery. 
 The dependability has some properties: 
 1. Availability: the system is always available; 
 2. Safety: no catastrophic consequences; 
