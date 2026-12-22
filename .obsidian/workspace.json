@@ -22,7 +22,19 @@
             }
           },
           {
-            "id": "b2bef08cb0f4f878",
+            "id": "2461e21eff25907a",
+            "type": "leaf",
+            "state": {
+              "type": "pdf",
+              "state": {
+                "file": "PrimoAnno/DependableDistributedSystem/EserciziBonomi/Exercises 3.pdf"
+              },
+              "icon": "lucide-file-text",
+              "title": "Exercises 3"
+            }
+          },
+          {
+            "id": "e9c7002788848a4f",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -33,18 +45,6 @@
               },
               "icon": "lucide-file",
               "title": "Piano di Studio DDS (8 Gennaio)"
-            }
-          },
-          {
-            "id": "2461e21eff25907a",
-            "type": "leaf",
-            "state": {
-              "type": "pdf",
-              "state": {
-                "file": "PrimoAnno/DependableDistributedSystem/EserciziBonomi/Exercises 3.pdf"
-              },
-              "icon": "lucide-file-text",
-              "title": "Exercises 3"
             }
           },
           {
@@ -61,8 +61,7 @@
               "title": "Ripetizioni"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "vertical"
@@ -199,7 +198,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Ripetizioni.md",
+                "file": "PrimoAnno/DependableDistributedSystem/Dependable distributed system.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -231,12 +230,12 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "b4ff42de6550228b",
+  "active": "ff5e476fa4d650b5",
   "lastOpenFiles": [
-    "PrimoAnno/DependableDistributedSystem/EserciziBonomi/Exercises 3.pdf",
-    "PrimoAnno/DependableDistributedSystem/Dependable distributed system.md",
     "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Ripetizioni.md",
+    "PrimoAnno/DependableDistributedSystem/Dependable distributed system.md",
     "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Piano di Studio DDS (8 Gennaio).md",
+    "PrimoAnno/DependableDistributedSystem/EserciziBonomi/Exercises 3.pdf",
     "Ripetizioni-1797677732793.webp",
     "Ripetizioni-1797677122621.webp",
     "Ripetizioni-1797676573372.webp",
