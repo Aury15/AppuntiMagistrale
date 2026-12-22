@@ -61,7 +61,8 @@
               "title": "Ripetizioni"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -198,7 +199,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "PrimoAnno/DependableDistributedSystem/Dependable distributed system.md",
+                "file": "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Ripetizioni.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -230,10 +231,11 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "ff5e476fa4d650b5",
+  "active": "b4ff42de6550228b",
   "lastOpenFiles": [
-    "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Ripetizioni.md",
     "PrimoAnno/DependableDistributedSystem/Dependable distributed system.md",
+    "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Ripetizioni.md",
+    "Ripetizioni-1797954569288.webp",
     "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Piano di Studio DDS (8 Gennaio).md",
     "PrimoAnno/DependableDistributedSystem/EserciziBonomi/Exercises 3.pdf",
     "Ripetizioni-1797677732793.webp",
@@ -261,7 +263,6 @@
     "PrimoAnno/Machine Learning/Machine Learning.md",
     "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_DEP4_54_resp_res_serv_dem.png",
     "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_DEP4_52_service_demand.png",
-    "PrimoAnno/DependableDistributedSystem/immagini DS/slides/DDS_L29_47_version_vectors.png",
     "PrimoAnno/DependableDistributedSystem/EserciziBonomi/Scheda 1.md",
     "PrimoAnno/DependableDistributedSystem/EserciziBonomi/Ex. lesson.md",
     "PrimoAnno/DependableDistributedSystem/DDS, studio esame/Ripetizione giorno 3.md",

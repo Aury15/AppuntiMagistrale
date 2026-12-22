@@ -1160,6 +1160,21 @@ The system model of this problem is:
 - Perfect point to point links
 - The failure model is crash stop, a process $p_j$ crashes precisely when its replica $x^i$ fails. 
 - We have many operations by the process $p_i$ on an object $x$: 
-	- $Invocation [x \quad op(arg) \quad p_i]$
-	- $\mathrm{Re}sponse[x \quad ok(res) \quad p_{i}]$
-	- $Complete$ $pair[x \quad op(arg) / ok(res) \quad p_{i}]$  
+	- $Invocation [x \quad op(arg) \quad p_i]$ : a client $p_i$ sends a request to call operation $op$ with argument $arg$ and object $x$. Example: $[x \quad write(5) \quad p_1​]$, p1​ asks x to store `5`
+	- $\mathrm{Re}sponse[x \quad ok(res) \quad p_{i}]$: object $x$ finishes executing the request and returns result $res$ to client $p_i$. Example: $[x ok(ack) p1​]$, x confirms the write succeeded (often written `ok()` if there is no return value).
+	- $Complete$ $pair[x \quad op(arg) / ok(res) \quad p_{i}]$: compact shorthand combining both events into one completed operation. Example : $[x write(5)/ok(ack) p1​]$
+![[Ripetizioni-1797954569288.webp]]
+
+- Blocking clients: after issuing an invocation, a client waits until it receives the matching response;
+- Transparency: clients interact with the replicated object as if it were a single copy.
+
+Consistency criteria
+The consistency criterion defines the rules for what behavios is correct:
+- Strong consistency: linearizability, sequential consistency.
+- Weak consistency: causal consistency. 
+
+The linearizability is the strongest criterion: given two operations $O_1$, $O_2$ in an execution $E$: 
+- **Precdence:** $
+
+
+Yes — specifically, it defines the rules for **what behavior is correct** (the _specification_): which return values and orderings clients are allowed to observe.
