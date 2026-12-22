@@ -2296,6 +2296,7 @@ $$
 &\mathbf{4.} \text{ The Primary waits for all } ack \text{ messages from the correct backups to arrive and then responds to the client.}
 \end{aligned}
 $$
+
 ![[Dependable distributed system 1-1794228076737.webp]]
 
 

@@ -1174,7 +1174,33 @@ The consistency criterion defines the rules for what behavios is correct:
 - Weak consistency: causal consistency. 
 
 The linearizability is the strongest criterion: given two operations $O_1$, $O_2$ in an execution $E$: 
-- **Precdence:** $
+- **Precedence:** $O_{1} < O_{2}$ the response of $O_1$ occurs stricly before the invocation of $O_2$.
+- **Concurrency**: $O_{1} || O_{2}$ the time intervals of $O_1$ and $O_2$ overlap. 
+An execution $E$ is linearizable if there exists a global sequential order $S$  containing all operations of $E$ such that: 
+- Precedence is preserved;
+- Legality:  The sequence 𝑆 must adhere to the object's sequential specification (e.g., the logical behavior of a variable or a FIFO queue).
+Two sufficient conditions guarantee linearizability across replicas: 
+- **Atomicity:** if a replica of $x$ executes an invocation, every correct replica of $x$ executes that same invocation.
+- **Ordering:** if two replicas both execute two invocations, they execute them in the exact **same order.**
+
+![[Ripetizioni-1797956946259.webp]]
+
+![[Ripetizioni-1797956961006.webp]]
+
+![[Ripetizioni-1797956980691.webp]]
 
 
-Yes — specifically, it defines the rules for **what behavior is correct** (the _specification_): which return values and orderings clients are allowed to observe.
+Replication tecnhinques
+
+1 Primary backup (passive replication)
+
+In the primary backup, the replication's roles are asymmetric:
+- **Primary:** there is a single designated replica that receives invocations from clients, process requests, updates its own state, and coordinates the backups. 
+- **Backups:** passive replicas that receive update messages from the primary and replicate its state to ensure fault tolerance in the event of a primary crash
+
+When the **Primary crashes**, a new leader is elected among the Backups. Which case occurs depends on _when_ the crash happens:
+![[Ripetizioni-1797957501202.webp]]
+
+- Scenario 1: all surviving backups already have the update. If the response was lost and the client retries the new primary returns the stored result without re-executing
+- Scenario 2: no backup saw the operation. The clients times out and retries with the new primary as a fresh request
+- Scenario 3: some backups applied 
