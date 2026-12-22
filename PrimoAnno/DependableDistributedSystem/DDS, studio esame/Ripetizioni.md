@@ -1107,8 +1107,8 @@ Combining the 2 Agreement choices (`UA`, `NUA`) with the 4 Order choices (`S
 - **NUA:** if a correct process delivers m, then all correct processes deliver m.
 - **SUTO:** every process (correct or faulty) delivers a **prefix** of the global order.
 - **WUTO:** every process (correct or faulty) delivers a **subsequence** of the global order (skips allowed, no swaps).
-- **SNUTO:** every **correct** process delivers a **prefix** of the global order. (in the same order)
-- **WNUTO:** every **correct** process delivers a **subsequence** of the global order.
+- **SNUTO:** every **correct** process delivers a **prefix** of the global order. 
+- **WNUTO:** every **correct** process delivers a **subsequence** of the global order. (in the same order)
 
 
 
