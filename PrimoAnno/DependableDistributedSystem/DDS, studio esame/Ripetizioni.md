@@ -1217,3 +1217,4 @@ A register is a shared variable accessed by processes through read and write ope
 - read(): return the current value v of the register without modify the content of the register;
 - write(): write the value v in the register and return true (ack) at the end of the operations.
 The register stores positive integers and is initialized to 0.
+A process cannot invoke a new operation before the previously invoked one  has returned a response. 
