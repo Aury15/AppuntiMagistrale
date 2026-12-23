@@ -1204,3 +1204,6 @@ When the **Primary crashes**, a new leader is elected among the Backups. Which 
 - Scenario 1: all surviving backups already have the update. If the response was lost and the client retries the new primary returns the stored result without re-executing
 - Scenario 2: no backup saw the operation. The clients times out and retries with the new primary as a fresh request
 - Scenario 3: some backups applied 
+
+Active replication
+
