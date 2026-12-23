@@ -1222,3 +1222,4 @@ $(X,Y)$: Denotes a register to which $X$ processes can write and from which $Y$ 
 >- **(1,1)** denotes a register where only a process can write and only a process can read. It is a priori known which process can write and which can read;
 >- **(1,N)** denotes a register where a single process, a priori known, can write, and N processes can read.
 
+Each operations is delimited by two instantaneous, indivisible events: the invocation and the return 
