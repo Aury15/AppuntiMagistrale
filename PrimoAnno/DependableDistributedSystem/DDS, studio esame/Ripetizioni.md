@@ -1211,4 +1211,4 @@ in active replication we do not have a central coordinator or a primary node: al
 
 Distributed registers
 
-in multiprocessor systems, with shared memory, processes communicate by reading from and writing 
+in multiprocessor systems, with hardware-shared memory, processes communicate by reading from and writing to physical memory registers connected to a common bus. In message-passing distributed system, there is no shared physical memory. 
