@@ -1224,4 +1224,4 @@ $(X,Y)$: Denotes a register to which $X$ processes can write and from which $Y$ 
 
 Each operations is delimited by two instantaneous, indivisible events: the invocation and the return (response).
 - **Failed operation**: an operation invoked by a process $p_i$ that crashes before receiving the return;
-- **Temporal precedence <**: given two operations $o_1$ and $o_2$, we say that $o_1$ precedes 
+- **Temporal precedence <**: given two operations $o_1$ and $o_2$, we say that $o_1$ precedes $o_2$ ()
