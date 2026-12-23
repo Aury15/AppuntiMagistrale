@@ -1216,3 +1216,4 @@ in multiprocessor systems, with hardware-shared memory, processes communicate by
 A register is a shared variable accessed by processes through read and write operations.
 - read(): return the current value v of the register without modify the content of the register;
 - write(): write the value v in the register and return true (ack) at the end of the operations.
+The register stores positive integers and is initialized to 0.
