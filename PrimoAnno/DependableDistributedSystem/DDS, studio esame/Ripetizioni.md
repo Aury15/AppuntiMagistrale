@@ -1212,3 +1212,7 @@ in active replication we do not have a central coordinator or a primary node: al
 Distributed registers
 
 in multiprocessor systems, with hardware-shared memory, processes communicate by reading from and writing to physical memory registers connected to a common bus. In message-passing distributed system, there is no shared physical memory. 
+
+A register is a shared variable accessed by processes through read and write operations.
+- read(): return the current value v of the register without modify the content of the register;
+- write(): write the value v in the register and return true (ack) at the end of the operations.
