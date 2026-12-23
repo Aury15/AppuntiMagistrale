@@ -1207,4 +1207,4 @@ When the **Primary crashes**, a new leader is elected among the Backups. Which 
 
 Active replication
 
-in active replication we do not have a central coordinator or a primary node: all replicas have the same role and execute the same code in parallel. 
+in active replication we do not have a central coordinator or a primary node: all replicas have the same role and execute the same code in parallel. Each replica must be **deterministic**, to function correctly. Given the same input they will always produce the same output. The client sends its request to all replicas simultaneously
