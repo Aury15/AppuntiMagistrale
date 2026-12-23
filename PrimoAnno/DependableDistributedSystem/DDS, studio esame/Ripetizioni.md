@@ -1211,3 +1211,4 @@ in active replication we do not have a central coordinator or a primary node: al
 
 Distributed registers
 
+in multiprocessor systems, with shared memory, processes communicate by reading from and writing 
