@@ -1371,5 +1371,8 @@ $$
 $$
 ![[Ripetizioni-1798115424223.webp]]
 
-From (1,N) regul
+From (1,N) regular to (1,1) atomic registers
+
+To build an atomic register (1,N), the max level of consistency or linearizability, we need two phases:
+- **Phase 1**: star
 
