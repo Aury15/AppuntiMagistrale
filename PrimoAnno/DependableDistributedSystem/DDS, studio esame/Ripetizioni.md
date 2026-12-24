@@ -1320,7 +1320,7 @@ Majority voting regular register
 So, in the real life, the systems are asynchronous so the algorithm relies on two assumptions to ensure consistency:
 - Structure: 1 writer, N reader;
 - **Majority assumption**: it is assumed that the majority of processes ( $> \frac{N}{2}$) will not crash and will remain correct throughout execution. 
-The idea of the algorithm: each process locally stores a copy of the current value of the register. E
+The idea of the algorithm: each process locally stores a copy of the current value of the register with the timestamp associated. The writer and the reader processes use a set of witness processes, to track the last value written. 
 
 $$
 \begin{aligned}
