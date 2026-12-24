@@ -1254,4 +1254,4 @@ Now we look at four different system models
 Register specifications
 
 So, remember we have (1, N) register and (1, 1) register. We have two type of (1, N) registers:
-1. **Regular register (1**
+1. **Regular register (1, N)**: this type of registers allow for the retrieval of either the last completed value or one of the values written concurrently. R
