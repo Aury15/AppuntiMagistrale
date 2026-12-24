@@ -1370,3 +1370,6 @@ $$
 \end{aligned}
 $$
 ![[Ripetizioni-1798115424223.webp]]
+
+From (1,N) regul
+
