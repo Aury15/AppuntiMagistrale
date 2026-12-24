@@ -1267,3 +1267,5 @@ So, remember we have (1, N) register and (1, 1) register. We have two type of (1
 	3. **Ordering (ONRR3)**: if a read operation returns a value $v_1$ and a subsequent read operation (in terms of time) returns $v_2$, then the write operation that introduced $v_2$ can not have occurred before the write operation that introduced $v_1$.  
 	 ![[Ripetizioni-1798109800801.webp|637]]
 ![[Ripetizioni-1798109847248.webp|673]]
+Read-one Write-all algorithm (ROWA)
+This algorithm is the most simple 
