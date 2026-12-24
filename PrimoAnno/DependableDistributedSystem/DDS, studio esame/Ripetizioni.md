@@ -1238,4 +1238,4 @@ Now we look at four different system models
     ![[Ripetizioni-1798108681748.webp]]
 2. System with concurrency
 	 Assumption: several processes can access the register, concurrent access, no failures. 
-	 ![[Ripetizioni-1798108724345.webp]]![[Ripetizioni-1798108730208.webp]]![[Ripetizioni-1798108738288.webp]]![[Ripetizioni-1798108742881.webp]]
+![[Ripetizioni-1798108724345.webp]]
