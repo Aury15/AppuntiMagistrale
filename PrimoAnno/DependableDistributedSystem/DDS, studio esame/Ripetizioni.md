@@ -1317,4 +1317,4 @@ $$
 
 So, in the real life, the systems are asynchronous so the algorithm relies on two assumptions:
 - Structure: 1 writer, N reader;
-- **Majority assumption**: 
+- **Majority assumption**: it is assumed that the majority of processes ( $> \frac{N}{2}$) will not crash and will remain correct throughout execution. 
