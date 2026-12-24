@@ -1310,3 +1310,4 @@ $$
 \end{aligned}
 $$
 
+![[Ripetizioni-1798111826169.webp|633x347]]![[Ripetizioni-1798111837083.webp|649x293]]![[Ripetizioni-1798111867612.webp|672x301]]
