@@ -1268,4 +1268,5 @@ So, remember we have (1, N) register and (1, 1) register. We have two type of (1
 	 ![[Ripetizioni-1798109800801.webp|637]]
 ![[Ripetizioni-1798109847248.webp|673]]
 Read-one Write-all algorithm (ROWA)
-This algorithm is the most simple 
+This algorithm is the most simple algorithm for implementa regular register in a fail-stop model, using a prefect failure detector. 
+
