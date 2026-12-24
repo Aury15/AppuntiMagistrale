@@ -1373,6 +1373,5 @@ $$
 
 From (1,N) regular to (1,1) atomic registers
 
-To build an atomic register (1,N), the max level of consistency or linearizability, we need two phases:
-- **Phase 1**: star
+To build an atomic register (1,N), the max level of consistency or linearizability, we need two phases: starting from a regular register (1, N) to build an atomic register (1,1), then using a set of atomic register (1,1) to build the complete atomic register (1, N).
 
