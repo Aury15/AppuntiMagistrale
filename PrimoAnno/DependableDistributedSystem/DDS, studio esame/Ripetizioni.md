@@ -1315,6 +1315,57 @@ $$
 > The algorithm does not ensure validity if the failure detector is not perfect. The following scenario could happen: ![[Dependable distributed system 1-1794322193528.webp]]
 > $P_1$ invokes write(6) and then falsely suspects $p_2$ . Thus, $p_1$ completes the write operation without waiting for the ack of $p_2$, i.e. without being sure that the value 6 has been written in the local copy of the register at $p_2$. 
 
+Majority voting regular register 
+
 So, in the real life, the systems are asynchronous so the algorithm relies on two assumptions to ensure consistency:
 - Structure: 1 writer, N reader;
 - **Majority assumption**: it is assumed that the majority of processes ( $> \frac{N}{2}$) will not crash and will remain correct throughout execution. 
+The idea of the algorithm: each process locally stores a copy of the current value of the register. E
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 4.2:} \text{ Majority Voting Regular Register} \\[4pt]
+&\textbf{Implements: } (1, N)\text{-RegularRegister, \textbf{instance} } onrr. \\
+&\textbf{Uses: } \text{BestEffortBroadcast, \textbf{instance} } beb; \ \text{PerfectPointToPointLinks, \textbf{instance} } pl. \\[10pt]
+
+&\textbf{upon event } \langle onrr, Init \rangle \textbf{ do} \\
+&\quad (ts, val) := (0, \bot); \\
+&\quad wts := 0; \\
+&\quad acks := 0; \\
+&\quad rid := 0; \\
+&\quad readlist := [\bot]^N; \\[10pt]
+
+&\textbf{--- Write() Operation ---} \\[4pt]
+&\textbf{upon event } \langle onrr, Write \mid v \rangle \textbf{ do} \\
+&\quad wts := wts + 1; \\
+&\quad acks := 0; \\
+&\quad \textbf{trigger } \langle beb, Broadcast \mid [\text{WRITE}, wts, v] \rangle; \\[8pt]
+
+&\textbf{upon event } \langle beb, Deliver \mid p, [\text{WRITE}, ts', v'] \rangle \textbf{ do} \\
+&\quad \textbf{if } ts' > ts \textbf{ then} \\
+&\quad\quad (ts, val) := (ts', v'); \\
+&\quad \textbf{trigger } \langle pl, Send \mid p, [\text{ACK}, ts'] \rangle; \\[8pt]
+
+&\textbf{upon event } \langle pl, Deliver \mid q, [\text{ACK}, ts'] \rangle \textbf{ such that } ts' = wts \textbf{ do} \\
+&\quad acks := acks + 1; \\
+&\quad \textbf{if } acks > N/2 \textbf{ then} \\
+&\quad\quad acks := 0; \\
+&\quad\quad \textbf{trigger } \langle onrr, WriteReturn \rangle; \\[10pt]
+
+&\textbf{--- Read() Operation ---} \\[4pt]
+&\textbf{upon event } \langle onrr, Read \rangle \textbf{ do} \\
+&\quad rid := rid + 1; \\
+&\quad readlist := [\bot]^N; \\
+&\quad \textbf{trigger } \langle beb, Broadcast \mid [\text{READ}, rid] \rangle; \\[8pt]
+
+&\textbf{upon event } \langle beb, Deliver \mid p, [\text{READ}, r] \rangle \textbf{ do} \\
+&\quad \textbf{trigger } \langle pl, Send \mid p, [\text{VALUE}, r, ts, val] \rangle; \\[8pt]
+
+&\textbf{upon event } \langle pl, Deliver \mid q, [\text{VALUE}, r, ts', v'] \rangle \textbf{ such that } r = rid \textbf{ do} \\
+&\quad readlist[q] := (ts', v'); \\
+&\quad \textbf{if } \#(readlist) > N/2 \textbf{ then} \\
+&\quad\quad v := \text{highestval}(readlist); \\
+&\quad\quad readlist := [\bot]^N; \\
+&\quad\quad \textbf{trigger } \langle onrr, ReadReturn \mid v \rangle;
+\end{aligned}
+$$
