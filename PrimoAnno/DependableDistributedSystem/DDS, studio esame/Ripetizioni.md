@@ -1231,4 +1231,6 @@ Each operations is delimited by two instantaneous, indivisible events: the invoc
 
 Now we look at four different system models
 
-1. Serial system
+1. Serial system: no failures, no concurrency
+	Assumption: a process does not invoke an operation if another process has initiated one that has not yet completed. No crashes.
+   Liveness: every operation always terminates.
