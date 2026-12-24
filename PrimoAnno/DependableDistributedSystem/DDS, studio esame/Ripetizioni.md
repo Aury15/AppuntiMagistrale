@@ -1228,3 +1228,7 @@ Each operations is delimited by two instantaneous, indivisible events: the invoc
 ![[Ripetizioni-1798107318667.webp]]
 
 - **Concurrency (||)**: if the time intervals of two operations overlap, either partially or entirely, and no precedence relationship can be defined, the operations are said to be concurrent. 
+
+Now we look at four different system models
+
+1. Serial system
