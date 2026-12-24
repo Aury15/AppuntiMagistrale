@@ -1233,4 +1233,8 @@ Now we look at four different system models
 
 1. Serial system: no failures, no concurrency
 	Assumption: a process does not invoke an operation if another process has initiated one that has not yet completed. No crashes.
-   Liveness: every operation always terminates.
+    Liveness: every operation always terminates.
+    Safety: every read operation returns the most recently written value in chronological order.
+    ![[Ripetizioni-1798108681748.webp]]
+2. System with concurrency
+	 Assumption: s
