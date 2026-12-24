@@ -1246,3 +1246,10 @@ Now we look at four different system models
 	 A process can invokes a write operation and then crash before the corresponding response event is generated. The write operation could have taken place or not. 
 	 ![[Ripetizioni-1798108965308.webp]]
 
+>[!Important]
+>A read may return both: 
+>- The value written by the last write operation which completes 
+>- The value given as input to the last write operation, even though this operation will fail
+
+Register specifications
+
