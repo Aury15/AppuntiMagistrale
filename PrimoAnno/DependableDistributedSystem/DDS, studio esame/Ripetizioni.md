@@ -1316,4 +1316,5 @@ $$
 > $P_1$ invokes write(6) and then falsely suspects $p_2$ . Thus, $p_1$ completes the write operation without waiting for the ack of $p_2$, i.e. without being sure that the value 6 has been written in the local copy of the register at $p_2$. 
 
 So, in the real life, the systems are asynchronous so the algorithm relies on two assumptions:
-- Structure: 1 writed, N reader
+- Structure: 1 writer, N reader;
+- **Majority assumption**: 
