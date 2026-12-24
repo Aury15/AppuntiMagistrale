@@ -1241,3 +1241,8 @@ Now we look at four different system models
 	![[Ripetizioni-1798108724345.webp]]
 3. System with failures
 	 Assumption: several processes can access the register, serial access, processes can fail by crashing, i.e. after some point in time they stop to run they algorithm forever.
+	 ![[Ripetizioni-1798108908248.webp|589]]
+4. System with failures and concurrency
+	 A process can invokes a write operation and then crash before the corresponding response event is generated. The write operation could have taken place or not. 
+	 ![[Ripetizioni-1798108965308.webp]]
+
