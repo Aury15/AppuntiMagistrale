@@ -1269,7 +1269,7 @@ So, remember we have (1, N) register and (1, 1) register. We have two type of (1
 ![[Ripetizioni-1798109847248.webp|673]]
 Read-one Write-all algorithm (ROWA)
 This algorithm is the most simple algorithm for implementa regular register in a fail-stop model, using a prefect failure detector. This algorithm respect strong completeness and strong accuracy.
-Idea of the algorithm: each process has a local copy of the register.  When a process wants to read the register value, does not send any messages over the network. It simply reads the value stored in its local copy of the register. When the writer process wants to update the register with a new value:
+Idea of the algorithm: each process has a local copy of the register (called VAL). When a process wants to read the register value, does not send any messages over the network. It simply reads the value stored in its local copy of the register. When the writer process wants to update the register with a new value:
 - Sends the new value to all processes that the detector considers alive;
 - The write is not considered complete untile the writer receives a write acknowledgement (**ACK**) from each of the alive processes. 
 $$
@@ -1294,9 +1294,9 @@ $$
 &\quad \textbf{trigger } \langle onrr, ReadReturn \mid val \rangle; \\
 & \\
 &\textbf{upon event } \langle onrr, Write \mid v \rangle \textbf{ do} \\
-&\quad \textbf{trigger } \langle beb, Broadcast \mid [\textsc{Write}, v] \rangle; \\
+&\quad \textbf{trigger } \langle beb, Broadcast \mid [Write, v] \rangle; \\
 & \\
-&\textbf{upon event } \langle beb, Deliver \mid q, [\textsc{Write}, v] \rangle \textbf{ do} \\
+&\textbf{upon event } \langle beb, Deliver \mid q, [Write, v] \rangle \textbf{ do} \\
 &\quad val := v; \\
 &\quad \textbf{trigger } \langle pl, Send \mid q, \text{ACK} \rangle; \\
 & \\
@@ -1309,3 +1309,4 @@ $$
 &\quad \textbf{trigger } \langle onrr, WriteReturn \rangle;
 \end{aligned}
 $$
+
