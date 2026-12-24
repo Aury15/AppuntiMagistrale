@@ -1238,4 +1238,6 @@ Now we look at four different system models
     ![[Ripetizioni-1798108681748.webp]]
 2. System with concurrency
 	 Assumption: several processes can access the register, concurrent access, no failures. 
-![[Ripetizioni-1798108724345.webp]]
+	![[Ripetizioni-1798108724345.webp]]
+3. System with failures
+	 Assumption: several processes can access the register, serial access, processes can fail by crashing, i.e. after some point in time they stop to run they algorithm forever.
