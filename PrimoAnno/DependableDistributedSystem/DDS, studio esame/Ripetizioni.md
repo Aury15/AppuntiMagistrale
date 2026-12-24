@@ -1261,4 +1261,5 @@ So, remember we have (1, N) register and (1, 1) register. We have two type of (1
 		2. A read operation that is concurrent with one or more writes may return the last written value or one of the values written concurrently.  
 2. **Atomic register (1, N)**: this type of registers, impose a rigid, sequential global order, eliminating any ambiguity and ensuring that everyone sees the same timeline. Atomic register has three rules:
 	1. **Termination (ORR1)**: if a correct process invokes an operation, then the operation eventually receives the corresponding confirmation;
-	2. **Validity (ONRR2)**: a read operation returns the last value written or the v
+	2. **Validity (ONRR2)**: a read operation returns the last value written or the value concurrently being written;
+	3. **Ordering (ONRR3)**: if a read operation returns a value $v_1$ and a subsequent read operation (in terms of time) returns $v_2$. 
