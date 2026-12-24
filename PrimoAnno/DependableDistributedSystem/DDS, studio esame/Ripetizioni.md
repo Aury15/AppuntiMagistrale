@@ -1320,7 +1320,9 @@ Majority voting regular register
 So, in the real life, the systems are asynchronous so the algorithm relies on two assumptions to ensure consistency:
 - Structure: 1 writer, N reader;
 - **Majority assumption**: it is assumed that the majority of processes ( $> \frac{N}{2}$) will not crash and will remain correct throughout execution. 
-The idea of the algorithm: each process locally stores a copy of the current value of the register with the timestamp associated. The writer and the reader processes use a set of witness processes, to track the last value written. 
+The idea of the algorithm: Each process initializes its local copy `(ts, val)` to `(0, ⊥)`, along with `wts` (write timestamp), `acks`, and `rid` (read ID) to `0`, and `readlist` to empty.When the writer wants to **write** a value `v`, it increments `wts`, resets `acks` to `0`, and broadcasts `[WRITE, wts, v]` using `beb`. When a process delivers `[WRITE, ts', v']`, if `ts' > ts` (meaning the incoming value is more recent), it updates its local copy `(ts, val) := (ts', v')`; **in all cases**, it sends `[ACK, ts']` back to the writer `p`. When the writer receives an `ACK` with `ts' = wts` (matching its current write), it increments `acks`; once `acks > N/2` (a majority has confirmed), it resets `acks` and completes the operation with `WriteReturn`. 
+> 
+> _When a process wants to **read**, it increments `rid`, clears `readlist`, and broadcasts `[READ, rid]`. Every process that delivers `[READ, r]` replies directly to the reader with `[VALUE, r, ts, val]`, containing its own local copy and timestamp. The reader collects only replies with `r = rid` into `readlist`; as soon as it receives more than `N/2` replies (a majority), it selects the value with the **highest timestamp** (`highestval(readlist)`), clears `readlist`, and returns it with `ReadReturn`._
 
 $$
 \begin{aligned}
