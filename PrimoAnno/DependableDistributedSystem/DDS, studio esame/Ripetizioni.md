@@ -1374,4 +1374,4 @@ $$
 From (1,N) regular to (1,1) atomic registers
 
 To build an atomic register (1,N), the max level of consistency or linearizability, we need two phases: starting from a regular register (1, N) to build an atomic register (1,1), then using a set of atomic register (1,1) to build the complete atomic register (1, N).
-The idea: we have a writer $p_1$ and a reader $p_2$, we want to implement an atomic register (1,1) between them. Remembering the regular register has a temporal consistency flaw, we can do this: Every time $p_1$ wants to write increase its wts and saves, using the regular register algorithm, 
+The idea: we have a writer $p_1$ and a reader $p_2$, we want to implement an atomic register (1,1) between them. Remembering the regular register has a temporal consistency flaw, we can do this: Every time $p_1$ wants to write increase its wts and saves, using the regular register algorithm, the value with its timestamp. When $p_2$ wants to read: it has a copy (ts, val) that contain the more recent value read with its own time stamp. When 
