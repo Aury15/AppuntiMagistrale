@@ -1578,4 +1578,10 @@ $$
 
 Byzantine processes 
 
-In byzantine model faulty processes, called byzantine, can behave in a completely hostile. unpredictable, or malicious ma
+In byzantine model faulty processes, called byzantine, can behave in a completely hostile. unpredictable, or malicious manner.  A byzantine process can:
+- Arbitrarily deviate from the algorithm's instructions:
+	- Create forged messages;
+	- Lose or discard messages;
+	- Deliberately delay deliveries;
+	- Alter the content of messages in transit.
+- 
