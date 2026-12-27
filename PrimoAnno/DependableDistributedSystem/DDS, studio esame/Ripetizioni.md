@@ -1518,5 +1518,8 @@ $$
 
 Read-Impose Write-Majority Atomic register fail-silent
 
+In the real world, we have a fail silent model, we can't know for sure whether a node is dead or just slow. Consequently:
+- We can't demand response from all nodes;
+- We rely on the **majority**. 
 
 
