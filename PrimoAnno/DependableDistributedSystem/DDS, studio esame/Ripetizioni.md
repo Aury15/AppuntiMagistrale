@@ -1464,4 +1464,5 @@ $$
 
 
  RIWA: Read-Impose Write-All algorithm for atomic register 
-The algorithms 4.3 and 4.4 have an high message/communication overhead so we study another algorithm (that is not computationally expansive). This algorithm uses beb, pp2p and a perfect failure detector. ROWA writes on al
+The algorithms 4.3 and 4.4 have an high message/communication overhead so we study another algorithm (that is not computationally expansive). This algorithm uses beb, pp2p and a perfect failure detector. ROWA writes on all the correct nodes and the read reads only the local copy of the val. Why this was not atomic? because during a concurrent write, the node can also received another val and the,,,,,
+RIWA solves this with r
