@@ -1464,3 +1464,4 @@ $$
 
 
  RIWA: Read-Impose Write-All algorithm for atomic register 
+The algorithms 4.3 and 4.4 have an high message/co
