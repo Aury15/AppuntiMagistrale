@@ -1464,4 +1464,4 @@ $$
 
 
  RIWA: Read-Impose Write-All algorithm for atomic register 
-The algorithms 4.3 and 4.4 have an high message/co
+The algorithms 4.3 and 4.4 have an high message/communication overhead so we study another algorithm (that is not computationally expansive). This algorithm uses beb, pp2p and a perfect failure detector. ROWA writes on al
