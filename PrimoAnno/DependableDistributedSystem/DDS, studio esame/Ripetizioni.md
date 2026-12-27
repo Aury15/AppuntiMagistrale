@@ -1521,7 +1521,7 @@ Read-Impose Write-Majority Atomic register fail-silent
 In the real world, we have a fail silent model, we can't know for sure whether a node is dead or just slow. Consequently:
 - We can't demand response from all nodes;
 - We rely on the **majority**. 
-So in this algorithm each process  
+So in this algorithm each process initializes its variable to zero, empty. When the writer wants to write a new vale v, it increments both rid and wts and broadcast rid and wts to all nodes, using beb. Whenever a node receive the broadc 
 
 
 
