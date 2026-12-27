@@ -1594,4 +1594,7 @@ Authenticated perfect link
 The message sent by $apl$ can not be spoofed or altered in transit between two legitimate nodes. They add a property to the perfect link, so in total are three properties:
 1. **AL1, reliable delivery**: if a correct process sends message $m$ to a correct process $q$, then $q$ delivers $m$;
 2. **AL2, no duplication**: no message is delivered by a correct process more than once;
-3. **AL3, authenticity**: if a correct process $q$ delivers message $m$ with sender $p$ (and $p$ is correct then $)
+3. **AL3, authenticity**: if a correct process $q$ delivers message $m$ with sender $p$ (and $p$ is correct) then $m$ was previously sent to $q$ by $p$.
+
+Byzantine consistent broadcast BCB
+
