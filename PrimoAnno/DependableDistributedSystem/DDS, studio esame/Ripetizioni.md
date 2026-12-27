@@ -1522,7 +1522,7 @@ In the real world, we have a fail silent model, we can't know for sure whether a
 - We can't demand response from all nodes;
 - We rely on the **majority**. 
 So in this algorithm each process initializes its variable to zero, empty. When the writer wants to write a new vale v, it increments both rid and wts and broadcast rid and wts to all nodes, using beb. Whenever a node receive the broadcast it updates its local copy only if ts' > ts, and replies with ack. The writer counts the ACKS, when it has acks > $N/2$ and returns writeReturn. Because a write only updates a majority of nodes, a reader's local copy can might be old, so the read runs in two phases:
-- 
+1. The reader increments rid, reset acks and readlist, and reading set to true, then broadcast read, rid to all nodes. Each nodes replies, without broadcast, with their own value. The reader collects the matching replies r = rid in readlist
 
 
 
