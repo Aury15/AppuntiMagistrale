@@ -1603,3 +1603,5 @@ The goal of the BCB is to ensures that all correct nodes agree on the same messa
 2. **BCB2, no duplication**: each correct process delivers at most one message;
 3. **BCB3, integrity**: if a correct process delivers a message $m$ with sender $p$, that is correct, then $m$ was previously broadcast by $p$.
 4. **BCB4, consistency**: if a correct process delivers a message $m$ and another correct process delivers a message $m'$, then $m = m'$. 
+
+The goal of the BCB is to ensures that all nodes agree on the same message, in the presence of byzantine failures, but without the strong guarantee of universal termination if the sender fails. 
