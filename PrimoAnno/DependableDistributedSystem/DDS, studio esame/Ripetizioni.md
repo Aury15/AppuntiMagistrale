@@ -1591,3 +1591,4 @@ In byzantine model faulty processes, called byzantine, can behave in a completel
 The first fundamental tool for defending against byzantine behavior is the use of cryptography to implement authenticated perfect links, but cryptography alone is not enough.
 
 Authenticated perfect link
+The message sent by $apl$ can not be spoofed or altered in transit between two legitimate nodes. They a
