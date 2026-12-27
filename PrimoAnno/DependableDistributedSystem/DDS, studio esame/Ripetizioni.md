@@ -1578,3 +1578,4 @@ $$
 
 Byzantine processes 
 
+In byzantine model faulty processes, called byzantine, can behave in a completely hostile. unpredictable, or malicious ma
