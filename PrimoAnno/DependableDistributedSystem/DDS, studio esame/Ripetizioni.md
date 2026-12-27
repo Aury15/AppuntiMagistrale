@@ -1604,4 +1604,35 @@ The goal of the BCB is to ensures that all correct nodes agree on the same messa
 3. **BCB3, integrity**: if a correct process delivers a message $m$ with sender $p$, that is correct, then $m$ was previously broadcast by $p$.
 4. **BCB4, consistency**: if a correct process delivers a message $m$ and another correct process delivers a message $m'$, then $m = m'$. 
 
-The goal of the BCB is to ensures that all nodes agree on the same message, in the presence of byzantine failures, but without the strong guarantee of universal termination if the sender fails. 
+$$
+\begin{aligned}
+&\textbf{Algorithm 3.16:} \text{ Authenticated Echo Broadcast} \\
+&\textbf{Implements:} \\
+&\quad \text{ByzantineConsistentBroadcast, \textbf{instance } } bcb, \text{ with sender } s. \\
+&\textbf{Uses:} \\
+&\quad \text{AuthPerfectPointToPointLinks, \textbf{instance } } al. \\
+& \\
+&\textbf{upon event } \langle bcb, \text{Init} \rangle \text{ do} \\
+&\quad sentecho := \text{FALSE}; \\
+&\quad delivered := \text{FALSE}; \\
+&\quad echos := [\bot]^N; \\
+& \\
+&\textbf{upon event } \langle bcb, \text{Broadcast} \mid m \rangle \text{ do} && \text{// only process } s \\
+&\quad \textbf{forall } q \in \Pi \text{ do} \\
+&\quad\quad \text{trigger } \langle al, \text{Send} \mid q, [{Send}, m] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, \text{Deliver} \mid p, [{Send}, m] \rangle \text{ such that } p = s \text{ and } sentecho = \text{FALSE} \text{ do} \\
+&\quad sentecho := \text{TRUE}; \\
+&\quad \textbf{forall } q \in \Pi \text{ do} \\
+&\quad\quad \text{trigger } \langle al, \text{Send} \mid q, [{Echo}, m] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, \text{Deliver} \mid p, [{Echo}, m] \rangle \text{ do} \\
+&\quad \textbf{if } echos[p] = \bot \text{ then} \\
+&\quad\quad echos[p] := m; \\
+& \\
+&\textbf{upon exists } m \neq \bot \text{ such that } \#(\{p \in \Pi \mid echos[p] = m\}) > \frac{N + f}{2} \\
+&\quad \text{and } delivered = \text{FALSE} \text{ do} \\
+&\quad delivered := \text{TRUE}; \\
+&\quad \text{trigger } \langle bcb, \text{Deliver} \mid s, m \rangle;
+\end{aligned}
+$$
