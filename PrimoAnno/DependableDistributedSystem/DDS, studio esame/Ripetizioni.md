@@ -1598,4 +1598,5 @@ The message sent by $apl$ can not be spoofed or altered in transit between two l
 
 Byzantine consistent broadcast BCB
 
-The goal of the BCB is to ensures that all correct nodes agree on the same message, in the presence of byzantine failures, but without the strong guarantee of universal termination if the sender fails. 
+The goal of the BCB is to ensures that all correct nodes agree on the same message, in the presence of byzantine failures, but without the strong guarantee of universal termination if the sender fails. This algorithm has four properties:
+1. **BCB1, validity**: if a correct process $p$, acting as the sender, broadcasts a message $m$, t
