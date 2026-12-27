@@ -1407,4 +1407,4 @@ $$
 &\quad \textbf{trigger } \langle ooar, ReadReturn \mid val \rangle;
 \end{aligned}
 $$
-The first phase is ended, now we have to study how we can go from (1,1) atomic register to (1,N).  
+The first phase is ended, now we have to study how we can go from (1,1) atomic register to (1,N).  Each process starts by setting its local variables to their initial values ( to empty or zero).  Then for every pair of process 
