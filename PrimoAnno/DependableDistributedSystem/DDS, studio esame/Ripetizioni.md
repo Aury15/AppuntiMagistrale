@@ -1647,3 +1647,6 @@ Initially, every process sets `sentecho := FALSE`, `delivered := FALSE`, and ini
 >[!Warning]
 >In the previous (crash/fail-silent) models, a quorum $> N/2$ is enough to guarantee quorum intersection (at least 1 common node), because there are no liars. In the Byzantine model, however, up to $f$ processes can lie, so any two quorums must intersect in at least **f + 1** (guaranteeing at least 1 **correct** process in common) — which requires each quorum to be **> (N + f)/2** (with $N > 3f$ total processes so that the $N - f$ correct ones can always form a quorum).
 
+Byzantine reliable broadcast (BRB)
+
+Reliable broadcast adds a property over consisten broadcast
