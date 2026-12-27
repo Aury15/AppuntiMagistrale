@@ -1514,6 +1514,7 @@ $$
 $$
 
 ![[DDS_Alg4_5_RIWA_example.png]]
-
+> **Example (N=3N = 3N=3):** `p1` broadcasts `WRITE(1, new)` to all nodes, but due to network asynchrony it reaches `p2` first while `p3` still holds `(0, old)`. When `p2` calls `Read()`, before returning `new` it **imposes** `(1, new)` via broadcast to all correct nodes — so `p3` updates its local copy to `(1, new)` and replies `ACK`. Once `p2` collects ACKs from all correct processes and returns `new`, any subsequent `Read()` on `p3` already finds `(1, new)` locally, preserving atomicity.
 
 Read-Impose Write-Majority Atomic register fail-silent
+
