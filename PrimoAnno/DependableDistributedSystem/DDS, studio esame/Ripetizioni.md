@@ -1378,3 +1378,33 @@ From (1,N) regular to (1,1) atomic registers
 
 To build an atomic register (1,N), the max level of consistency or linearizability, we need two phases: starting from a regular register (1, N) to build an atomic register (1,1), then using a set of atomic register (1,1) to build the complete atomic register (1, N).
 The idea: we have a writer $w_1$ and a reader $r_2$, we want to implement an atomic register (1,1) between them. Remembering the regular register has a temporal consistency flaw ( when, with regular register, we have a concurrent read and write the read is allowed to return either the old value or new value), we can do this: Every time $w_1$ wants to write increase its wts and saves, using the regular register algorithm, the value with its timestamp. When $r_2$ wants to read: it has a copy (ts, val) that contain the more recent value read with its own time stamp. When it wants to read uses regular register algorithm that send (ts', v').  If a read returns a value with a older timestamp, the reader discard it, so we respect the atomicity, we obtained the atomic register (1,1). 
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 4.3:} \text{ From } (1, N)\text{-Regular to } (1, 1)\text{-Atomic Registers} \\
+&\textbf{Implements:} \\
+&\quad (1, 1)\text{-AtomicRegister, \textbf{instance } } ooar. \\
+&\textbf{Uses:} \\
+&\quad (1, N)\text{-RegularRegister, \textbf{instance } } onrr. \\
+& \\
+&\textbf{upon event } \langle ooar, Init \rangle \textbf{ do} \\
+&\quad (ts, val) := (0, \bot); \\
+&\quad wts := 0; \\
+& \\
+&\textbf{upon event } \langle ooar, Write \mid v \rangle \textbf{ do} \\
+&\quad wts := wts + 1; \\
+&\quad \textbf{trigger } \langle onrr, Write \mid (wts, v) \rangle; \\
+& \\
+&\textbf{upon event } \langle onrr, WriteReturn \rangle \textbf{ do} \\
+&\quad \textbf{trigger } \langle ooar, WriteReturn \rangle; \\
+& \\
+&\textbf{upon event } \langle ooar, Read \rangle \textbf{ do} \\
+&\quad \textbf{trigger } \langle onrr, Read \rangle; \\
+& \\
+&\textbf{upon event } \langle onrr, ReadReturn \mid (ts', v') \rangle \textbf{ do} \\
+&\quad \textbf{if } ts' > ts \textbf{ then} \\
+&\quad\quad (ts, val) := (ts', v'); \\
+&\quad \textbf{trigger } \langle ooar, ReadReturn \mid val \rangle;
+\end{aligned}
+$$
+The first phase is ended, now we have to study how we can go from (1,1) atomic register to (1,N).  
