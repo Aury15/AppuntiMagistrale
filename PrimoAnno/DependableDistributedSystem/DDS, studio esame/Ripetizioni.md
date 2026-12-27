@@ -1410,5 +1410,53 @@ $$
 ![[Ripetizioni-1798383411565.webp]]
 The first phase is ended, now we have to study how we can go from (1,1) atomic register to (1,N).  Each process starts by setting its local variables to their initial values ( to empty or zero).  Then for every pair of process we initialize a (1,1) atomic register using the 4.3 algorithm ($ooar_{r,w}$), we need $N^2$ pairs because every reader will also have to write back the value it reads to every other process. When the writer wants to write, it increments its local ts and set the flag to true. Then for every process that is reader it writes the pair (ts, v) using the 4.3 algorithm. Every time one register replies with writereturn, ack = ack +1. Once all the $N$ acknowledgements arrive, it resets acks and set the writing flag to false. When a reader wants to read, , it first queries every `(1,1)`-Atomic register where it is the reader (because in atomic register (1,1) only a specific process can read it). As each `ReadReturn | (ts', v')` arrives from `ooar_{self, r}`, the reader stores `(ts', v')` in `readlist[r]`. Once all N values have been collected (`#(readlist) = N`), the reader selects the pair with the highest timestamp, `(maxts, readval) := highest(readlist)`, and clears `readlist`. Before returning the new value to the application, the reader makes sure that every other reader will also see at least `(maxts, readval)` if they read afterwards. So the reader writes `(maxts, readval)` into each process's `(1,1)`-Atomic register ($ooar_{q, self}$ for all $q \in \Pi$) and waits until all $N$ writes finish (`acks = N`). Once `acks = N` (with `writing = FALSE`), it resets `acks := 0` and finally returns `ReadReturn | readval` to the application.
 
-RIWA: Read-Impose Write-All algorithm for atomic register 
+$$
+\begin{aligned}
+&\textbf{Algorithm 4.4:} \text{ From } (1, 1)\text{-Atomic to } (1, N)\text{-Atomic Registers} \\
+&\textbf{Implements:} \\
+&\quad (1, N)\text{-AtomicRegister, \textbf{instance } } onar. \\
+&\textbf{Uses:} \\
+&\quad (1, 1)\text{-AtomicRegister } (\text{multiple instances}). \\
+& \\
+&\textbf{upon event } \langle onar, Init \rangle \text{ do} \\
+&\quad ts := 0; \\
+&\quad acks := 0; \\
+&\quad writing := \text{FALSE}; \\
+&\quad readval := \bot; \\
+&\quad readlist := [\bot]^N; \\
+&\quad \textbf{forall } q \in \Pi, r \in \Pi \text{ do} \\
+&\quad\quad \text{Initialize a new instance } \text{ooar}_{q,r} \text{ of } (1, 1)\text{-AtomicRegister} \\
+&\quad\quad \text{with writer } r \text{ and reader } q; \\
+& \\
+&\textbf{upon event } \langle onar, Write \mid v \rangle \text{ do} \\
+&\quad ts := ts + 1; \\
+&\quad writing := \text{TRUE}; \\
+&\quad \textbf{forall } q \in \Pi \text{ do} \\
+&\quad\quad \text{trigger } \langle \text{ooar}_{q,\text{self}}, Write \mid (ts, v) \rangle; \\
+& \\
+&\textbf{upon event } \langle \text{ooar}_{q,\text{self}}, WriteReturn \rangle \text{ do} \\
+&\quad acks := acks + 1; \\
+&\quad \textbf{if } acks = N \text{ then} \\
+&\quad\quad acks := 0; \\
+&\quad\quad \textbf{if } writing = \text{TRUE} \text{ then} \\
+&\quad\quad\quad \text{trigger } \langle onar, WriteReturn \rangle; \\
+&\quad\quad\quad writing := \text{FALSE}; \\
+&\quad\quad \textbf{else} \\
+&\quad\quad\quad \text{trigger } \langle onar, ReadReturn \mid readval \rangle; \\
+& \\
+&\textbf{upon event } \langle onar, Read \rangle \text{ do} \\
+&\quad \textbf{forall } r \in \Pi \text{ do} \\
+&\quad\quad \text{trigger } \langle \text{ooar}_{\text{self},r}, Read \rangle; \\
+& \\
+&\textbf{upon event } \langle \text{ooar}_{\text{self},r}, ReadReturn \mid (ts', v') \rangle \text{ do} \\
+&\quad \text{readlist}[r] := (ts', v'); \\
+&\quad \textbf{if } \#(\text{readlist}) = N \text{ then} \\
+&\quad\quad (\text{maxts}, readval) := \text{highest}(\text{readlist}); \\
+&\quad\quad \text{readlist} := [\bot]^N; \\
+&\quad\quad \textbf{forall } q \in \Pi \text{ do} \\
+&\quad\quad\quad \text{trigger } \langle \text{ooar}_{q,\text{self}}, Write \mid (\text{maxts}, readval) \rangle;
+\end{aligned}
+$$
+
+
 
