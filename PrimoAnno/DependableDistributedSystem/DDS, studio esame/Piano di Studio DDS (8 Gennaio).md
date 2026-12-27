@@ -53,7 +53,7 @@ ritmo: 2-2.5 ore/giorno
 - [x] **Sab 19 dic:** Ordered Communication
 - [x] & Total Order Broadcast 
 + selezione da `Exercises 3.pdf`
-- [ ] **Dom 20 dic:** Software Replication (Passive/Active) & Distributed Registers (`(1,N)`, `(N,N)`, regular/atomic)
+- [x] **Dom 20 dic:** Software Replication (Passive/Active) & Distributed Registers (`(1,N)`, `(N,N)`, regular/atomic)
 - [ ] **Lun 21 dic:** Byzantine Processes & Registers in presence of Byzantine Processes
 - [ ] **Mar 22 dic:** Consensus in presence of Byzantine Processes + selezione da `Exercises 4.pdf`
 - [ ] **Mer 23 dic:** Ripasso veloce pseudocodici Modulo 1 + 1 esercizio d'esame passato (`2016-06-17.pdf` o `2017-01-09.pdf`) solo su Sistemi Distribuiti
