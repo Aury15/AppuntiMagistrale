@@ -1637,6 +1637,9 @@ $$
 \end{aligned}
 $$
 ![[Ripetizioni-1798398316969.webp]]
+1. Each correct process sends at most one ECHO message (in response to the first message received from $s$).
+2. Two distinct correct processes ($p_1$ and $p_3$) might send ECHO messages for different messages ($m_1$ and $m_2$)—specifically when the sender $s$ is Byzantine and provides different information to different nodes.
+3. However, thanks to the threshold of $>(N + f)/2$, at most one of those messages ($m_1$ or $m_2$—never both!) will be able to collect enough ECHO messages to reach the DELIVER stage!.
 ![[DDS_Alg3_16_BCB_example.png]]
 
 Initially, every process sets `sentecho := FALSE`, `delivered := FALSE`, and initializes `echos := [⊥]^N`. When the designated sender `s` wants to broadcast a message `m`, it sends `[SEND, m]` to all processes using Authenticated Perfect Point-to-Point Links (`al`). When a process delivers `[SEND, m]` from `p` over `al`, it checks that `p = s` (so only the real sender can initiate the broadcast) and `sentecho = FALSE` (so each correct process echoes at most one message, preventing equivocation). If both hold, it sets `sentecho := TRUE` and sends `[ECHO, m]` to every process via `al`. A second `al, Deliver` handler collects the `[ECHO, m]` messages coming from all other processes: for each sender `p`, it records `echos[p] := m` only if `echos[p] = ⊥` (accepting at most one echo per process). Finally, as soon as there exists a message `m ≠ ⊥` with more than $\frac{N + f}{2}$​ matching entries in `echos` (with $N > 3f$ and `delivered = FALSE`, the process sets `delivered := TRUE` and delivers `m` to the application (`<bcb, Deliver | s, m>`).
