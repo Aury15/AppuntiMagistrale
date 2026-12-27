@@ -1591,4 +1591,5 @@ In byzantine model faulty processes, called byzantine, can behave in a completel
 The first fundamental tool for defending against byzantine behavior is the use of cryptography to implement authenticated perfect links, but cryptography alone is not enough.
 
 Authenticated perfect link
-The message sent by $apl$ can not be spoofed or altered in transit between two legitimate nodes. They a
+The message sent by $apl$ can not be spoofed or altered in transit between two legitimate nodes. They add a property to the perfect link, so in total are three properties:
+1. **AL1, reliable delivery**: if a correct process sends message $m$ to a correct process $q$, then $q$ 
