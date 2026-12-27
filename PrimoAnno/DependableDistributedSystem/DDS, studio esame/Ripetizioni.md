@@ -1151,7 +1151,7 @@ $$
 | **Uniform (`URB`)**       | **Non-Uniform (`NUC`)** | **$\text{TO}(\text{UA}, \text{WNUTO})$**  | `URB` still preserves **`UA`** on the set of messages (every message proposed in any round came from `URB.Deliver`, so if any process delivers it, all correct processes eventually receive and order it). However, **`NUC`** lets a crashing process decide a *different* batch before halting — so uniform order is lost, leaving only correct processes guaranteed to agree (`WNUTO`). |
 | **Non-Uniform (`NURB`)**  | **Non-Uniform (`NUC`)** | **$\text{TO}(\text{NUA}, \text{WNUTO})$** | **Weakest.** With both modules non-uniform, crashing processes may receive messages correct processes never see (losing `UA` $\to$ `NUA`) *and* may decide different batches before halting (losing uniform order $\to$ `WNUTO`). Only correct processes agree on the set and the sequence.                                                                                               |
 
-## Ripetizioni giorno ? 10? 
+## Ripetizioni giorno 11
 
 The goal of software replication is high availability: keeping a local service (object) running despite node crashes by maintaining multiple copies, called **replicas**, $x_{1}, x_{2}, x_{3}, \dots, x_{n}$ on separate sites.
 If a single node fails with probability $p$, its availability its $1 - p$. So, with $n$ replicas whose failures are independent, all $n$ fail simultaneously with probability $p^n$, so the availability is = $1 - p^n$
@@ -1370,6 +1370,9 @@ $$
 \end{aligned}
 $$
 ![[Ripetizioni-1798115424223.webp]]
+
+
+## Ripetizione giorno 12 
 
 From (1,N) regular to (1,1) atomic registers
 
