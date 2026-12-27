@@ -1589,3 +1589,5 @@ In byzantine model faulty processes, called byzantine, can behave in a completel
 >A Byzantine process may act arbitrarily, and no mechanism can guarantee anything related to its actions.
 
 The first fundamental tool for defending against byzantine behavior is the use of cryptography to implement authenticated perfect links, but cryptography alone is not enough.
+
+Authenticated perfect link
