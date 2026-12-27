@@ -1465,4 +1465,50 @@ $$
 
  RIWA: Read-Impose Write-All algorithm for atomic register 
 The algorithms 4.3 and 4.4 have an high message/communication overhead so we study another algorithm (that is not computationally expansive). This algorithm uses beb, pp2p and a perfect failure detector. ROWA writes on all the correct nodes and the read reads only the local copy of the val. Why this was not atomic? because during a concurrent write, the node can also received another val and the,,,,,
-RIWA solves this with the rule "The read operation writes", so the read takes its own local (ts, val) but before returning the copy imposes to every correct process, with a broadcast, its own ca
+RIWA solves this with the rule "The read operation writes", so the read takes its own local (ts, val) but before returning the copy imposes to every correct process, with a broadcast, its own copy, waiting for the ack. 
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 4.5:} \text{ Read-Impose Write-All Atomic Register} \\
+&\textbf{Implements:} \\
+&\quad (1, N)\text{-AtomicRegister, \textbf{instance } } onar. \\
+&\textbf{Uses:} \\
+&\quad \text{BestEffortBroadcast, \textbf{instance } } beb; \\
+&\quad \text{PerfectPointToPointLinks, \textbf{instance } } pl; \\
+&\quad \text{PerfectFailureDetector, \textbf{instance } } \mathcal{P}. \\
+& \\
+&\textbf{upon event } \langle onar, Init \rangle \textbf{ do} \\
+&\quad (ts, val) := (0, \bot); \\
+&\quad correct := \Pi; \\
+&\quad writeset := \emptyset; \\
+&\quad readval := \bot; \\
+&\quad reading := \text{FALSE}; \\
+& \\
+&\textbf{upon event } \langle \mathcal{P}, Crash \mid p \rangle \textbf{ do} \\
+&\quad correct := correct \setminus \{p\}; \\
+& \\
+&\textbf{upon event } \langle onar, Read \rangle \textbf{ do} \\
+&\quad reading := \text{TRUE}; \\
+&\quad readval := val; \\
+&\quad \textbf{trigger } \langle beb, Broadcast \mid [Write, ts, val] \rangle; \\
+& \\
+&\textbf{upon event } \langle onar, Write \mid v \rangle \textbf{ do} \\
+&\quad \textbf{trigger } \langle beb, Broadcast \mid [Write, ts + 1, v] \rangle; \\
+& \\
+&\textbf{upon event } \langle beb, Deliver \mid p, [Write, ts', v'] \rangle \textbf{ do} \\
+&\quad \textbf{if } ts' > ts \textbf{ then} \\
+&\quad\quad (ts, val) := (ts', v'); \\
+&\quad \textbf{trigger } \langle pl, Send \mid p, [Ack] \rangle; \\
+& \\
+&\textbf{upon event } \langle pl, Deliver \mid p, [Ack] \rangle \textbf{ do} \\
+&\quad writeset := writeset \cup \{p\}; \\
+& \\
+&\textbf{upon event } correct \subseteq writeset \textbf{ do} \\
+&\quad writeset := \emptyset; \\
+&\quad \textbf{if } reading = \text{TRUE} \textbf{ then} \\
+&\quad\quad reading := \text{FALSE}; \\
+&\quad\quad \textbf{trigger } \langle onar, ReadReturn \mid readval \rangle; \\
+&\quad \textbf{else} \\
+&\quad\quad \textbf{trigger } \langle onar, WriteReturn \rangle;
+\end{aligned}
+$$
