@@ -1649,4 +1649,53 @@ Initially, every process sets `sentecho := FALSE`, `delivered := FALSE`, and ini
 
 Byzantine reliable broadcast (BRB)
 
-Reliable broadcast adds a property over consisten broadcast
+Reliable broadcast adds a property over consisten broadcast: the totality. So we have the four property of bcb plus:
+- **Totality**: if a message is delivered by any correct process, then every correct process eventually delivers a message. 
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 3.18:} \text{ Authenticated Double-Echo Broadcast} \\
+&\textbf{Implements:} \\
+&\quad \text{ByzantineReliableBroadcast, instance } brb \text{ with sender } s. \\
+&\textbf{Uses:} \\
+&\quad \text{AuthPerfectPointToPointLinks, instance } al. \\
+& \\
+&\textbf{upon event } \langle brb, Init \rangle \text{ do} \\
+&\quad sentecho := \text{FALSE}; \\
+&\quad sentready := \text{FALSE}; \\
+&\quad delivered := \text{FALSE}; \\
+&\quad echos := [\bot]^N; \\
+&\quad readys := [\bot]^N; \\
+& \\
+&\textbf{upon event } \langle brb, Broadcast \mid m \rangle \text{ do} \\
+&\quad \textbf{forall } q \in \Pi \text{ do} \\
+&\quad\quad \text{trigger } \langle al, Send \mid q, [\text{SEND}, m] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid p, [\text{SEND}, m] \rangle \text{ such that } p = s \text{ and } sentecho = \text{FALSE} \text{ do} \\
+&\quad sentecho := \text{TRUE}; \\
+&\quad \textbf{forall } q \in \Pi \text{ do} \\
+&\quad\quad \text{trigger } \langle al, Send \mid q, [\text{ECHO}, m] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid p, [\text{ECHO}, m] \rangle \text{ do} \\
+&\quad \textbf{if } echos[p] = \bot \text{ then} \\
+&\quad\quad echos[p] := m; \\
+& \\
+&\textbf{upon exists } m \neq \bot \text{ such that } \#(\{p \in \Pi \mid echos[p] = m\}) > \frac{N + f}{2} \text{ and } sentready = \text{FALSE} \text{ do} \\
+&\quad sentready := \text{TRUE}; \\
+&\quad \textbf{forall } q \in \Pi \text{ do} \\
+&\quad\quad \text{trigger } \langle al, Send \mid q, [\text{READY}, m] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid p, [\text{READY}, m] \rangle \text{ do} \\
+&\quad \textbf{if } readys[p] = \bot \text{ then} \\
+&\quad\quad readys[p] := m; \\
+& \\
+&\textbf{upon exists } m \neq \bot \text{ such that } \#(\{p \in \Pi \mid readys[p] = m\}) > f \text{ and } sentready = \text{FALSE} \text{ do} \\
+&\quad sentready := \text{TRUE}; \\
+&\quad \textbf{forall } q \in \Pi \text{ do} \\
+&\quad\quad \text{trigger } \langle al, Send \mid q, [\text{READY}, m] \rangle; \\
+& \\
+&\textbf{upon exists } m \neq \bot \text{ such that } \#(\{p \in \Pi \mid readys[p] = m\}) > 2f \text{ and } delivered = \text{FALSE} \text{ do} \\
+&\quad delivered := \text{TRUE}; \\
+&\quad \text{trigger } \langle brb, Deliver \mid s, m \rangle;
+\end{aligned}
+$$
