@@ -1516,3 +1516,4 @@ $$
 ![[DDS_Alg4_5_RIWA_example.png]]
 
 
+Read-Impose Write-Majority Atomic register fail-silent
