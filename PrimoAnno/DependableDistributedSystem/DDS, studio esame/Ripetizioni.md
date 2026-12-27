@@ -1407,4 +1407,4 @@ $$
 &\quad \textbf{trigger } \langle ooar, ReadReturn \mid val \rangle;
 \end{aligned}
 $$
-The first phase is ended, now we have to study how we can go from (1,1) atomic register to (1,N).  Each process starts by setting its local variables to their initial values ( to empty or zero).  Then for every pair of process we initialize a (1,1) atomic register using the 4.3 algorithm ($ooar_{r,w}$), we need $N^2$ pairs because every reader will also have to write back the value it reads to every other process. 
+The first phase is ended, now we have to study how we can go from (1,1) atomic register to (1,N).  Each process starts by setting its local variables to their initial values ( to empty or zero).  Then for every pair of process we initialize a (1,1) atomic register using the 4.3 algorithm ($ooar_{r,w}$), we need $N^2$ pairs because every reader will also have to write back the value it reads to every other process. When the writer wants to write, it increments its local ts and set the flag to true. Then for every process that is reader it writes the pair (ts, v) using the 4.3 algorithm. 
