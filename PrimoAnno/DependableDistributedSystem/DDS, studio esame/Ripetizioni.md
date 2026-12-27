@@ -1585,4 +1585,7 @@ In byzantine model faulty processes, called byzantine, can behave in a completel
 	- Deliberately delay deliveries;
 	- Alter the content of messages in transit.
 - Actively act to sabotage the system, preventing the achievement of the algorithm's objectives. 
+>[!Warning]
+>A Byzantine process may act arbitrarily, and no mechanism can guarantee anything related to its actions.
 
+The first fundamental tool for defending against byzantine behavior is the use of cryptography to implement authenticated perfect links. 
