@@ -1602,7 +1602,7 @@ The goal of the BCB is to ensures that all correct nodes agree on the same messa
 1. **BCB1, validity**: if a correct process $p$, acting as the sender, broadcasts a message $m$, then every correct process eventually delivers m.
 2. **BCB2, no duplication**: each correct process delivers at most one message;
 3. **BCB3, integrity**: if a correct process delivers a message $m$ with sender $p$, that is correct, then $m$ was previously broadcast by $p$.
-4. **BCB4, consistency**: if a correct process delivers a message $m$ and another correct process delivers a message $m'$, then $m = m'$. 
+4. **BCB4, consistency**: if a correct process delivers a message $m$ and another correct process delivers a message $m'$, then $m = m'$. (because the goal is that every process send the same message)
 
 $$
 \begin{aligned}
@@ -1636,3 +1636,7 @@ $$
 &\quad \text{trigger } \langle bcb, \text{Deliver} \mid s, m \rangle;
 \end{aligned}
 $$
+
+![[DDS_Alg3_16_BCB_example.png]]
+
+
