@@ -1843,5 +1843,54 @@ So, respect to the previous algorithm, we add some modifies to control the digit
 One phase is not enough without cryptography: if a reader queries the servers and receives `(0, ⊥)` from slow processes and `(1, x)` from only one node, it cannot decide, `(0, ⊥)` might be stale, while `(1, x)` is newer but could be forged by a single Byzantine server. Therefore, a **two-phase Double-Write** is needed:
 - **Phase 1, pre-write:** the writer sends a pre-warning and waits for $N - f$ confirmations to ensure a majority of processes are alerted to the intention to write.
 - **Phase 2, write:** after the phase 1, it sends the actual write and waits for $N - f$ ACKs before returning WriteReturn. 
-Each server stores two pairs (pre-write, write), in this ways the reader can perform logical "triangulation": if they notice discrepancies, they can unma
+Each server stores two pairs (pre-write, write), in this ways the reader can perform logical "triangulation": if they notice discrepancies, they can unmask which process is lying.
 ![[Ripetizioni-1798471135248.webp]]
+
+Regular register write implementation without cryptographic assumptions
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 4.16:} \text{ Double-Write Byzantine Quorum (part 1, write)} \\
+&\textbf{Implements:} \\
+&\quad (1, N)\text{-ByzantineRegularRegister, \textbf{instance } } bonrr, \text{ with writer } w. \\
+&\textbf{Uses:} \\
+&\quad \text{AuthPerfectPointToPointLinks, \textbf{instance } } al. \\
+& \\
+&\textbf{upon event } \langle bonrr, Init \rangle \text{ do} \\
+&\quad (pts, pval) := (0, \bot); \\
+&\quad (ts, val) := (0, \bot); \\
+&\quad (wts, wval) := (0, \bot); \\
+&\quad preacklist := [\bot]^N; \\
+&\quad acklist := [\bot]^N; \\
+&\quad rid := 0; \\
+&\quad readlist := [\bot]^N; \\
+& \\
+&\textbf{upon event } \langle bonrr, Write \mid v \rangle \text{ do} \\
+&\quad (wts, wval) := (wts + 1, v); \\
+&\quad preacklist := [\bot]^N; \\
+&\quad acklist := [\bot]^N; \\
+&\quad \textbf{forall } q \in \Pi \text{ do} \\
+&\quad\quad \text{trigger } \langle al, Send \mid q, [{PreWrite}, wts, wval] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid p, [{PreWrite}, pts', pval'] \rangle \text{ such that } p = w \land pts' = pts + 1 \text{ do} \\
+&\quad (pts, pval) := (pts', pval'); \\
+&\quad \text{trigger } \langle al, Send \mid p, [{PreAck}, pts] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid q, [{PreAck}, pts'] \rangle \text{ such that } pts' = wts \text{ do} \\
+&\quad preacklist[q] := \text{PREACK}; \\
+&\quad \text{if } \#(preacklist) > N - f \text{ then} \\
+&\quad\quad preacklist := [\bot]^N; \\
+&\quad\quad \textbf{forall } q \in \Pi \text{ do} \\
+&\quad\quad\quad \text{trigger } \langle al, Send \mid q, [{Write}, wts, wval] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid p, [{Write}, ts', val'] \rangle \text{ such that } p = w \land ts' = pts \land ts' > ts \text{ do} \\
+&\quad (ts, val) := (ts', val'); \\
+&\quad \text{trigger } \langle al, Send \mid p, [{Ack}, ts] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid q, [{Ack}, ts'] \rangle \text{ such that } ts' = wts \text{ do} \\
+&\quad acklist[q] := \text{ACK}; \\
+&\quad \text{if } \#(acklist) > N - f \text{ then} \\
+&\quad\quad acklist := [\bot]^N; \\
+&\quad\quad \text{trigger } \langle bonrr, WriteReturn \rangle;
+\end{aligned}
+$$
