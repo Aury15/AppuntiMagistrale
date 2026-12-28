@@ -1927,5 +1927,5 @@ The goal is that every process decides the same value v. In presence of byzantin
 - **Integrity**: no correct process decides twice;
 - **Agreement**: two correct processes cannot decide on different values;
 - **Validity**:
-	- **Weak**: f _all_ processes are correct and propose the same value $v$, then no correct process can decide on a value other than $v$; furthermore, if all are correct and one process decides on $v$, then $v$ was proposed by someone.
-	- **Strong**:
+	- **Weak**: If _all_ processes are correct and propose the same value $v$, then no correct process can decide on a value other than $v$; furthermore, if all are correct and one process decides on $v$, then $v$ was proposed by someone.
+	- **Strong**: If all valid processes propose the same value $v$, no valid process can decide otherwise; otherwise, a valid process can only decide on a value proposed by a valid process or a special default value.
