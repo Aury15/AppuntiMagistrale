@@ -1975,5 +1975,7 @@ $$
 &\quad\quad \text{Decision } := \text{majority}(v_1, v_2, \dots, v_{N-1}).
 \end{aligned}
 $$
-
-![[Ripetizioni-1798473561557.webp]]
+![[Ripetizioni-1798473561557.webp]]![[Ripetizioni-1798473565476.webp]]![[Ripetizioni-1798473571012.webp]]
+>[!Observations]
+>This algorithm is strongly inefficent because the recursion creates a large number of messages. The complexity lies in the fact that a Byzantine process can easily change the content of messages.
+>
