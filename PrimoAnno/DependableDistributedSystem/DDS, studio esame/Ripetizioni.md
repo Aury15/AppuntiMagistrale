@@ -1715,4 +1715,4 @@ We introduce another type of register: safe register. Safe register has two prop
 - **BONSR1, termination**: if a valid process invokes an operation, it eventually completes;
 - **BONSR2, validity**: a read that is not concurrent with a write returns the last value written. 
 
-In Byzantine broadcast, a quorum of $\frac{N+f}{2}$ was sufficient (with $N > 3f$).
+In Byzantine broadcast, a quorum of $\frac{N+f}{2}$ was sufficient (with $N > 3f$). However, for **safe registers** the semantics are stronger: we require that a write be visible to everyone once it finishes. So, to achieve this guarantee,
