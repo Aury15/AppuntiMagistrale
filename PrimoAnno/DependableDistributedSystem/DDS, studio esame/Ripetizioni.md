@@ -1920,4 +1920,4 @@ $$
 In this case the termination property is weak, we have the finite-write termination that say: if a read operation is concurrent with infinitely continuous writes, it may never terminate. 
 
 
-yes
+Consensus in presence of byzantine processes
