@@ -1840,3 +1840,4 @@ So, respect to the previous algorithm, we add some modifies to control the digit
 
 ![[Ripetizioni-1798470183167.webp]]
 
+One phase is not en
