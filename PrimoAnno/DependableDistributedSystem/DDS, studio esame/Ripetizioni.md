@@ -1699,3 +1699,6 @@ $$
 &\quad \text{trigger } \langle brb, Deliver \mid s, m \rangle;
 \end{aligned}
 $$
+
+## Ripetizione giorno 13
+
