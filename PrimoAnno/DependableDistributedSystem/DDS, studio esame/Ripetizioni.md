@@ -1934,3 +1934,6 @@ The Byzantine generals problem
 The classic problem models abstract consensus through a military analogy: a commander want to transmit his order (attack or retreat) to $N - 1$ lieutenants, knowing that up to $f$ of them (maybe also the commander) can be traitor ($byzantine$). There are only two properties:
 1. **IC1, agreement**: All loyal lieutenants must obey the same order;
 2. **IC2, validity**: if the commander is loyal, every loyal lieutenant must follow the order sent by the commander exactly. 
+>[!Warning] Impossibility Result 
+>If generals can only exchange plain text messages, there is no solution that can tolerate traitors unless more than two-thirds of the generals are loyal (i.e., $N \ge 3f + 1$, where $f$ is the maximum number of traitors).
+
