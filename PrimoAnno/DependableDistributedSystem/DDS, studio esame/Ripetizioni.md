@@ -1939,3 +1939,6 @@ The classic problem models abstract consensus through a military analogy: a comm
 
 ![[DDS_Byzantine_Generals_3_1.png]]`
 
+Byzantine reliable consensus
+
+Now up to $f$ process can be byzantine
