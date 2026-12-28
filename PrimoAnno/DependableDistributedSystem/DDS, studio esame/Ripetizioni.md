@@ -1931,4 +1931,5 @@ The goal is that every process decides the same value v. In presence of byzantin
 	- **Strong**: If all valid processes propose the same value $v$, no valid process can decide otherwise; otherwise, a valid process can only decide on a value proposed by a valid process or a special default value.
 
 The Byzantine generals problem
-The classic problem models abstract consensus through a military analogy: a commander want to transmit his order (attack or retreat) to $N - 1$ lieutenants, knowing that up to $f$ of them (maybe also the commander) can be traitor ($byzantine$) 
+The classic problem models abstract consensus through a military analogy: a commander want to transmit his order (attack or retreat) to $N - 1$ lieutenants, knowing that up to $f$ of them (maybe also the commander) can be traitor ($byzantine$). There are only two properties:
+1. **IC1, agreement**: every loyal lieutenants has to 
