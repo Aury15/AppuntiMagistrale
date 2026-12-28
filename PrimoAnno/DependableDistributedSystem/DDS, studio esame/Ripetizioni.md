@@ -1838,6 +1838,8 @@ So, respect to the previous algorithm, we add some modifies to control the digit
 >[!warning]
 >👺 A Byzantine process is prevented from returning an arbitrary timestamp and value in the VALUE message, although it may include a signed value with an outdated timestamp.
 
+Regular register write implementation without cryptographic assumptions
+
 ![[Ripetizioni-1798470183167.webp]]
 
 One phase is not enough without cryptography: if a reader queries the servers and receives `(0, ⊥)` from slow processes and `(1, x)` from only one node, it cannot decide, `(0, ⊥)` might be stale, while `(1, x)` is newer but could be forged by a single Byzantine server. Therefore, a **two-phase Double-Write** is needed:
@@ -1845,8 +1847,6 @@ One phase is not enough without cryptography: if a reader queries the servers an
 - **Phase 2, write:** after the phase 1, it sends the actual write and waits for $N - f$ ACKs before returning WriteReturn. 
 Each server stores two pairs (pre-write, write), in this ways the reader can perform logical "triangulation": if they notice discrepancies, they can unmask which process is lying.
 ![[Ripetizioni-1798471135248.webp]]
-
-Regular register write implementation without cryptographic assumptions
 
 $$
 \begin{aligned}
