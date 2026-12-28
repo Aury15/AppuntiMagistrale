@@ -1159,3 +1159,1186 @@ The protocol is divided into two main phases (each consisting of a request and a
 | **Agreement** *(Uniform)* | **Safety** | Al massimo un unico valore viene scelto/appreso | **Sempre** |
 | **Integrity** | **Safety** | Si decide solo ciò che è scelto da una maggioranza, max 1 volta | **Sempre** |
 | **Termination** | **Liveness** | Alla fine un valore viene scelto e tutti i learner corretti decidono | **Solo** con maggioranza viva + sincronia parziale + **leader unico** |
+
+---
+
+## Ordered Communication
+
+A reliable broadcast ensures that every correct process delivers the same set of messages, but it does not impose any property on the order of delivery. Without order guarantees, serious application inconsistencies can arise. **Ordered communication** adds one or more ordering properties to reliable broadcast. We have three categories:
+1. **FIFO order**;
+2. **Causal order**;
+3. **Total Order / Atomic broadcast**.
+
+### FIFO Broadcast
+
+**FIFO broadcast** ensures that messages sent from the same sender are delivered to all processes in the same order in which they were issued.
+
+The properties of FIFO Reliable Broadcast are:
+- **FRB1–FRB4:** satisfies all the basic properties of Reliable Broadcast (validity, no duplication, no creation, agreement);
+- **FRB5, FIFO Delivery:** if a process $p$ emits message $m_1$ before $m_2$, then no correct process delivers $m_2$ unless it has previously delivered $m_1$.
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 3.12: Broadcast with Sequence Number}\\[4pt]
+&\textbf{Implements: } \text{FIFOReliableBroadcast, instance } frb.\\
+&\textbf{Uses: } \text{ReliableBroadcast, instance } rb.\\[10pt]
+
+&\textbf{upon event } \langle frb, Init \rangle \textbf{ do} \quad {\color{gray}\text{// Initialization handler}}\\
+&\qquad lsn := 0; \quad {\color{gray}\text{// Local sequence number for outgoing messages}}\\
+&\qquad pending := \emptyset; \quad {\color{gray}\text{// Buffer for messages received out of order}}\\
+&\qquad next := [1]^N; \quad {\color{gray}\text{// Next expected sequence number for each sender (starts at 1)}}\\[10pt]
+
+&\textbf{upon event } \langle frb, Broadcast \mid m \rangle \textbf{ do} \quad {\color{gray}\text{// Application requests FIFO broadcast of } m}\\
+&\qquad lsn := lsn + 1; \quad {\color{gray}\text{// Increment own sequence number}}\\
+&\qquad \textbf{trigger } \langle rb, Broadcast \mid [DATA, self, m, lsn] \rangle; \quad {\color{gray}\text{// Reliably broadcast } m \text{ tagged with sender ID and } lsn}\\[10pt]
+
+&\textbf{upon event } \langle rb, Deliver \mid p, [DATA, s, m, sn] \rangle \textbf{ do} \quad {\color{gray}\text{// Reliable broadcast delivers message } m \text{ from sender } s}\\
+&\qquad pending := pending \cup \{(s,m,sn)\}; \quad {\color{gray}\text{// Store message in the pending buffer}}\\
+&\qquad \textbf{while there exists } (s,m,sn) \in pending \\
+&\qquad\quad \textbf{such that } sn = next[s] \textbf{ do} \quad {\color{gray}\text{// Check if the next in-order message from } s \text{ is ready}}\\
+&\qquad\qquad next[s] := next[s] + 1; \quad {\color{gray}\text{// Advance expected sequence number for sender } s}\\
+&\qquad\qquad pending := pending \setminus \{(s,m,sn)\}; \quad {\color{gray}\text{// Remove message from pending buffer}}\\
+&\qquad\qquad \textbf{trigger } \langle frb, Deliver \mid s,m \rangle. \quad {\color{gray}\text{// Deliver } m \text{ to the application in FIFO order}}
+\end{aligned}
+$$
+
+![[Ripetizioni-1797607456887.webp]]
+
+### Causal Order Broadcast
+
+**Causal order** extends the concept of ordering by capturing cause-effect dependencies—that is, the happened-before relationships—between messages. A message $m_1$ has potentially caused a message $m_2$ if at least one of the following conditions is true:
+
+![[Ripetizioni-1797607931513.webp]]
+
+This algorithm has the following properties:
+- **CRB1–CRB4:** same properties as RB1–RB4 in Reliable Broadcast;
+- **CRB5, Causal Delivery:** for any message $m_1$ that potentially caused a message $m_2$ ($m_1 \rightarrow m_2$), no process delivers $m_2$ unless it has already delivered $m_1$.
+
+> [!note] Observations
+> - $\text{Causal broadcast} = \text{Reliable broadcast} + \text{Causal order}$
+> - $\text{Causal order} \implies \text{FIFO order}$
+> - $\text{FIFO order} \not\implies \text{Causal order}$
+> - $\text{Causal order} = \text{FIFO order} + \text{Local order}$
+
+**Local order:** if a process delivers a message $m_a$ before sending a message $m_b$, then no correct process delivers $m_b$ if it has not already delivered $m_a$.
+
+![[Ripetizioni-1797608190937.webp]]
+
+![[Ripetizioni-1797608196932.webp]]
+
+![[Ripetizioni-1797608205768.webp]]
+
+#### Waiting Causal Broadcast
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 3.15:} \text{ Waiting Causal Broadcast} \\[4pt]
+&\textbf{Implements:} \ \text{CausalOrderReliableBroadcast, instance } crb. \\
+&\textbf{Uses:} \ \text{ReliableBroadcast, instance } rb. \\[10pt]
+
+&\mathbf{upon \ event} \ \langle crb, Init \rangle \ \mathbf{do} \quad {\color{gray}\text{// Initialization handler}} \\
+&\quad V := [0]^N; \quad {\color{gray}\text{// Vector clock: count of messages delivered from each process}} \\
+&\quad lsn := 0; \quad {\color{gray}\text{// Local sequence number: count of own messages broadcast so far}} \\
+&\quad pending := \emptyset; \quad {\color{gray}\text{// Buffer for messages waiting on causal dependencies}} \\[10pt]
+
+&\mathbf{upon \ event} \ \langle crb, Broadcast \mid m \rangle \ \mathbf{do} \quad {\color{gray}\text{// Application requests causal broadcast of } m} \\
+&\quad W := V; \quad {\color{gray}\text{// Copy current vector clock (messages delivered before sending } m\text{)}} \\
+&\quad W[rank(self)] := lsn; \quad {\color{gray}\text{// Set own entry to number of prior messages sent by self}} \\
+&\quad lsn := lsn + 1; \quad {\color{gray}\text{// Increment own broadcast counter for the next message}} \\
+&\quad \mathbf{trigger} \ \langle rb, Broadcast \mid [DATA, W, m] \rangle; \quad {\color{gray}\text{// Reliably broadcast } m \text{ tagged with causal vector } W} \\[10pt]
+
+&\mathbf{upon \ event} \ \langle rb, Deliver \mid p, [DATA, W, m] \rangle \ \mathbf{do} \quad {\color{gray}\text{// Reliable broadcast delivers } m \text{ from } p \text{ with vector } W} \\
+&\quad pending := pending \cup \{(p, W, m)\}; \quad {\color{gray}\text{// Store message in the pending buffer}} \\
+&\quad \mathbf{while} \ \text{exists } (p', W', m') \in pending \\
+&\qquad \text{such that } W' \le V \ \mathbf{do} \quad {\color{gray}\text{// Ready if all causal dependencies in } W' \text{ are already delivered in } V} \\
+&\quad\quad pending := pending \setminus \{(p', W', m')\}; \quad {\color{gray}\text{// Remove ready message from pending buffer}} \\
+&\quad\quad V[rank(p')] := V[rank(p')] + 1; \quad {\color{gray}\text{// Record delivery of a message from } p' \text{ in vector } V} \\
+&\quad\quad \mathbf{trigger} \ \langle crb, Deliver \mid p', m' \rangle; \quad {\color{gray}\text{// Deliver } m' \text{ to the application in causal order}}
+\end{aligned}
+$$
+
+> [!summary] Resume
+> Initially, we initialize a vector clock $V$ (with all entries set to $0$ for every process), a counter `lsn` set to $0$, and an empty `pending` list.
+> When a process wishes to perform a causal broadcast of a message $m$, it copies its current vector clock $V$ into a vector $W$, sets the entry corresponding to itself (`W[rank(self)]`) to the current value of `lsn`, increments `lsn` by $1$, and initiates a Reliable Broadcast of the message, accompanied by the vector $W$.
+> Conversely, when the Reliable Broadcast mechanism delivers a message—consisting of a sender $p$, a vector clock $W$, and the content $m$—the process adds it to the `pending` list. Then, as long as there exists a message in the `pending` list whose vector clock $W'$ is less than or equal to the process's current vector clock $V$ ($W' \le V$), the process removes it from the `pending` list, increments the entry for the sender $p'$ in its own vector clock $V$ (to record that it has delivered a message from that sender), and finally delivers the message to the application.
+
+| Property | Type | Definition | How Waiting Causal Broadcast Ensures It |
+| :--- | :---: | :--- | :--- |
+| **Causal Delivery** | **Safety** | If $\text{broadcast}(m) \to \text{broadcast}(m')$, no process delivers $m'$ before $m$. *(Implies FIFO delivery.)* | Each message $m$ carries its causal dependencies $W$ (with $W[i] = k - 1$ for $p_i$'s $k$-th message); a recipient holds $m$ in `pending` until $W \le V$. |
+| **No Duplication** | **Safety** | No message is delivered more than once by any process. | Inherited from the underlying **Reliable Broadcast (`rb`)** and removing delivered messages from `pending`. |
+| **No Creation** | **Safety** | If a process delivers $m$ with sender $s$, then $m$ was previously broadcast by $s$. | Inherited from the underlying **Reliable Broadcast (`rb`)**. |
+| **Validity** | **Liveness** | If a **correct** process broadcasts $m$, it eventually delivers $m$ (never stuck forever in `pending`). | Every causal dependency in $W$ was already broadcast via `rb`; by `rb`'s Validity & Agreement, all dependencies eventually arrive, advancing $V$ until $W \le V$. |
+| **Agreement** *(or Uniform Agreement)* | **Liveness** | If a message $m$ is delivered by any **correct** process *(or any process, in the Uniform variant)*, then every correct process eventually delivers $m$. | Inherited from `rb` *(or `urb`)*: all correct processes eventually receive $m$ and all of its causal dependencies, so $W \le V$ eventually holds for all of them. |
+
+#### No-Waiting Causal Broadcast
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 3.13:} \text{ No-Waiting Causal Broadcast} \\[0.5em]
+&\textbf{Implements:} \quad \text{CausalOrderReliableBroadcast, instance } crb. \\
+&\textbf{Uses:} \quad \text{ReliableBroadcast, instance } rb. \\[0.8em]
+&\mathbf{upon \ event} \ \langle crb, Init \rangle \ \mathbf{do} \\
+&\quad delivered := \emptyset; \\
+&\quad past := []; \\[0.8em]
+&\mathbf{upon \ event} \ \langle crb, Broadcast \mid m \rangle \ \mathbf{do} \\
+&\quad \mathbf{trigger} \ \langle rb, Broadcast \mid [DATA, past, m] \rangle; \\
+&\quad append(past, (self, m)); \\[0.8em]
+&\mathbf{upon \ event} \ \langle rb, Deliver \mid p, [DATA, mpast, m] \rangle \ \mathbf{do} \\
+&\quad \mathbf{if} \ m \notin delivered \ \mathbf{do} \\
+&\quad\quad \mathbf{forall} \ (s, n) \in mpast \ \mathbf{do} \\
+&\quad\quad\quad \mathbf{if} \ n \notin delivered \ \mathbf{do} \\
+&\quad\quad\quad\quad \mathbf{trigger} \ \langle crb, Deliver \mid s, n \rangle; \\
+&\quad\quad\quad\quad delivered := delivered \cup \{n\}; \\
+&\quad\quad\quad\quad \mathbf{if} \ (s, n) \notin past \ \mathbf{do} \\
+&\quad\quad\quad\quad\quad append(past, (s, n)); \\
+&\quad\quad \mathbf{trigger} \ \langle crb, Deliver \mid p, m \rangle; \\
+&\quad\quad delivered := delivered \cup \{m\}; \\
+&\quad\quad \mathbf{if} \ (p, m) \notin past \ \mathbf{do} \\
+&\quad\quad\quad append(past, (p, m));
+\end{aligned}
+$$
+
+![[Ripetizioni-1797611117005.webp]]
+
+> [!summary] Resume
+> With this algorithm we do not have a `pending` list; we have a `delivered` set and a `past` list. In the `past` list, pairs `(sender, message)` are saved. When a process wants to broadcast a message, it calls Reliable Broadcast. When a message is delivered from a process to another process, if the message is not in the `delivered` set, for all pairs `(sender, message)` in `mpast` (where `mpast` is the `past` list received from the sender), it checks whether the message is not yet delivered and delivers it. Also, if this pair is not in the `past` list of the receiving process, it appends the pair to its `past` list.
+
+FIFO orders only messages from the same sender; Causal order orders only messages connected by the happened-before relationship. Since they are not always enough, we study **Total Order Broadcast** (also called **Atomic Broadcast**).
+
+### Total Order Broadcast (Atomic Broadcast)
+
+A **Total Order Broadcast** orders all messages, even those from different senders and those that are not causally related.
+
+![[Ripetizioni-1797674289713.webp]]
+
+![[Ripetizioni-1797674334302.webp]]
+
+This algorithm has the following properties:
+- All processes agree on the same set of delivered messages.
+- All processes agree on the same delivery sequence.
+- The delivery action behaves like an atomic event: the message is delivered to everyone or to no one, and any other messages are strictly ordered before or after it.
+
+#### Specifications and Variants
+
+Before defining the properties, we fix the assumptions:
+- **Process set:** static set $\Pi = \{p_1, p_2, \dots, p_n\}$.
+- **Channels:** perfect (messages between correct processes are delivered without loss or corruption).
+- **Time model:** asynchronous (no bound on message delay or processing speed).
+- **Fault model:** crash-stop (processes may halt, never send corrupted/malicious messages).
+
+Total Order Broadcast is specified by four properties, written $\text{TO}(V, I, A, O)$:
+1. **Validity ($V$):** every message broadcast by a correct process is eventually delivered.
+2. **Integrity ($I$):** no spurious, duplicate, or invented messages; every delivered message was previously broadcast.
+3. **Agreement ($A$):** constrains the *set* of messages delivered across processes.
+4. **Order ($O$):** constrains the *sequence* in which messages are delivered.
+
+Each of these can be **Uniform** (applies to *all* processes, including those that later crash) or **Non-Uniform** (applies *only* to correct processes).
+
+![[Ripetizioni-1797674955430.webp]]
+
+There are two choices for the order property: **strong** or **weak**.
+
+| Property | Exact Statement | Type of Processes |
+| :--- | :--- | :--- |
+| **$\text{SUTO}$** | If any process delivers $m$ before $m'$, then no process (correct or faulty) delivers $m'$ unless it has first delivered $m$. | All processes |
+| **$\text{WUTO}$** | If any two processes $p, q$ (correct or faulty) both deliver $m$ and $m'$, then $p$ delivers $m$ before $m'$ iff $q$ delivers $m$ before $m'$. | Correct processes |
+| **$\text{SNUTO}$** | If a **correct** process delivers $m$ before $m'$, then no **correct** process delivers $m'$ unless it has first delivered $m$. | All processes |
+| **$\text{WNUTO}$** | If two **correct** processes $p, q$ both deliver $m$ and $m'$, then $p$ delivers $m$ before $m'$ iff $q$ delivers $m$ before $m'$. | Correct processes |
+
+![[Ripetizioni-1797676131903.webp]]
+
+Think of the global delivery order as a fixed sequence, say: $\langle m_1, m_2, m_3 \rangle$.
+- **Strong (SUTO):** every process's delivered sequence must be a **prefix** of the global sequence. If a process delivers $m_3$, it must have already delivered $m_1$ and $m_2$ before it.
+- **Weak (WUTO):** skipping is allowed (so $\langle m_1, m_3 \rangle$ is OK), as long as no two messages are delivered in the opposite order ($\langle m_2, m_1 \rangle$ is still forbidden).
+
+Combining the 2 Agreement choices (`UA`, `NUA`) with the 4 Order choices (`SUTO`, `WUTO`, `SNUTO`, `WNUTO`) gives **8 specifications**:
+
+![[Ripetizioni-1797676573372.webp]]
+
+![[Ripetizioni-1797677122621.webp]]
+
+- **UA:** if any process delivers $m$, then all correct processes deliver $m$.
+- **NUA:** if a correct process delivers $m$, then all correct processes deliver $m$.
+- **SUTO:** every process (correct or faulty) delivers a **prefix** of the global order.
+- **WUTO:** every process (correct or faulty) delivers a **subsequence** of the global order (skips allowed, no swaps).
+- **SNUTO:** every **correct** process delivers a **prefix** of the global order.
+- **WNUTO:** every **correct** process delivers a **subsequence** of the global order (in the same order).
+
+#### Consensus-Based Total-Order Broadcast
+
+To deliver all messages to all processes in the exact same order (Total Order Broadcast), for broadcasting we use Reliable Broadcast, which guarantees that every message reliably reaches every correct process's `unordered` buffer. To handle ordering, we use Consensus, which agrees round by round on the exact same batch `decided`, so every process can locally compute `sort(decided)` and deliver via Total Order Broadcast.
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 6.1:} \text{ Consensus-Based Total-Order Broadcast} \\[0.5em]
+&\textbf{Implements:} \quad \text{TotalOrderBroadcast, instance } tob. \\
+&\textbf{Uses:} \quad \text{ReliableBroadcast, instance } rb; \ \text{Consensus (multiple instances)}. \\[0.8em]
+&\mathbf{upon \ event} \ \langle tob, Init \rangle \ \mathbf{do} \\
+&\quad unordered := \emptyset; \\
+&\quad delivered := \emptyset; \\
+&\quad round := 1; \\
+&\quad wait := FALSE; \\[0.8em]
+&\mathbf{upon \ event} \ \langle tob, Broadcast \mid m \rangle \ \mathbf{do} \\
+&\quad \mathbf{trigger} \ \langle rb, Broadcast \mid m \rangle; \\[0.8em]
+&\mathbf{upon \ event} \ \langle rb, Deliver \mid p, m \rangle \ \mathbf{do} \\
+&\quad \mathbf{if} \ m \notin delivered \ \mathbf{do} \\
+&\quad\quad unordered := unordered \cup \{(p, m)\}; \\[0.8em]
+&\mathbf{upon} \ unordered \neq \emptyset \ \land \ \neg wait \ \mathbf{do} \\
+&\quad wait := TRUE; \\
+&\quad \text{Initialize a new instance } c.round \text{ of consensus}; \\
+&\quad \mathbf{trigger} \ \langle c.round, Propose \mid unordered \rangle; \\[0.8em]
+&\mathbf{upon \ event} \ \langle c.r, Decide \mid decided \rangle \ \mathbf{do} \\
+&\quad \mathbf{forall} \ (s, m) \in sort(decided) \ \mathbf{do} \\
+&\quad\quad \mathbf{trigger} \ \langle tob, Deliver \mid s, m \rangle; \\
+&\quad delivered := delivered \cup decided; \\
+&\quad unordered := unordered \setminus decided; \\
+&\quad round := round + 1; \\
+&\quad wait := FALSE;
+\end{aligned}
+$$
+
+![[Ripetizioni-1797677732793.webp]]
+
+| Reliable Broadcast (`rb`) | Consensus (`c.round`) | TOB Specification | Why |
+| :--- | :--- | :--- | :--- |
+| **Uniform (`URB`)** | **Uniform (`UC`)** | **$\text{TO}(\text{UA}, \text{SUTO})$** | **Strongest.** `URB` enforces Uniform Agreement on the set of messages (`UA`); `UC` forces *all* processes (even crashing ones) to decide the exact same batch in every round, so `sort(decided)` produces the same prefix everywhere (`SUTO`). |
+| **Uniform (`URB`)** | **Non-Uniform (`NUC`)** | **$\text{TO}(\text{UA}, \text{WNUTO})$** | `URB` still preserves **`UA`** on the set of messages (every message proposed in any round came from `URB.Deliver`, so if any process delivers it, all correct processes eventually receive and order it). However, **`NUC`** lets a crashing process decide a *different* batch before halting—so uniform order is lost, leaving only correct processes guaranteed to agree (`WNUTO`). |
+| **Non-Uniform (`NURB`)** | **Non-Uniform (`NUC`)** | **$\text{TO}(\text{NUA}, \text{WNUTO})$** | **Weakest.** With both modules non-uniform, crashing processes may receive messages correct processes never see (losing `UA` $\to$ `NUA`) *and* may decide different batches before halting (losing uniform order $\to$ `WNUTO`). Only correct processes agree on the set and the sequence. |
+
+---
+
+## Software Replication
+
+The goal of **software replication** is **high availability**: keeping a local service (object) running despite node crashes by maintaining multiple copies, called **replicas**, $x_1, x_2, x_3, \dots, x_n$ on separate sites.
+
+If a single node fails with probability $p$, its availability is $1 - p$. With $n$ replicas whose failures are independent, all $n$ fail simultaneously with probability $p^n$, so the availability is $1 - p^n$.
+
+### Replication System Model
+
+The system model for this problem is:
+- **Perfect point-to-point links**;
+- **Crash-stop failure model:** a process $p_j$ crashes precisely when its replica $x_j$ fails;
+- Operations by process $p_i$ on an object $x$:
+  - $\text{Invocation}[x \quad op(arg) \quad p_i]$: a client $p_i$ sends a request to call operation $op$ with argument $arg$ on object $x$. Example: $[x \quad \text{write}(5) \quad p_1]$, $p_1$ asks $x$ to store `5`.
+  - $\text{Response}[x \quad ok(res) \quad p_i]$: object $x$ finishes executing the request and returns result $res$ to client $p_i$. Example: $[x \quad ok(ack) \quad p_1]$, $x$ confirms the write succeeded (often written `ok()` if there is no return value).
+  - $\text{Complete pair}[x \quad op(arg)/ok(res) \quad p_i]$: compact shorthand combining both events into one completed operation. Example: $[x \quad \text{write}(5)/ok(ack) \quad p_1]$.
+
+![[Ripetizioni-1797954569288.webp]]
+
+- **Blocking clients:** after issuing an invocation, a client waits until it receives the matching response;
+- **Transparency:** clients interact with the replicated object as if it were a single copy.
+
+### Consistency Criteria and Linearizability
+
+The **consistency criterion** defines the rules for what behavior is correct:
+- **Strong consistency:** linearizability, sequential consistency.
+- **Weak consistency:** causal consistency.
+
+**Linearizability** is the strongest criterion. Given two operations $O_1, O_2$ in an execution $E$:
+- **Precedence ($O_1 < O_2$):** the response of $O_1$ occurs strictly before the invocation of $O_2$.
+- **Concurrency ($O_1 \parallel O_2$):** the time intervals of $O_1$ and $O_2$ overlap.
+
+An execution $E$ is **linearizable** if there exists a global sequential order $S$ containing all operations of $E$ such that:
+- **Precedence** is preserved;
+- **Legality:** the sequence $S$ must adhere to the object's sequential specification (e.g., the logical behavior of a variable or a FIFO queue).
+
+Two sufficient conditions guarantee linearizability across replicas:
+- **Atomicity:** if a replica of $x$ executes an invocation, every correct replica of $x$ executes that same invocation.
+- **Ordering:** if two replicas both execute two invocations, they execute them in the exact **same order**.
+
+![[Ripetizioni-1797956946259.webp]]
+
+![[Ripetizioni-1797956961006.webp]]
+
+![[Ripetizioni-1797956980691.webp]]
+
+### Replication Techniques
+
+#### Primary-Backup (Passive Replication)
+
+In **primary-backup** replication, the roles are asymmetric:
+- **Primary:** a single designated replica that receives invocations from clients, processes requests, updates its own state, and coordinates the backups.
+- **Backups:** passive replicas that receive update messages from the primary and replicate its state to ensure fault tolerance in the event of a primary crash.
+
+When the **Primary crashes**, a new leader is elected among the Backups. Which case occurs depends on *when* the crash happens:
+
+![[Ripetizioni-1797957501202.webp]]
+
+- **Scenario 1:** all surviving backups already have the update. If the response was lost and the client retries, the new primary returns the stored result without re-executing.
+- **Scenario 2:** no backup saw the operation. The client times out and retries with the new primary as a fresh request.
+- **Scenario 3:** some backups applied
+
+#### Active Replication
+
+In **active replication**, we do not have a central coordinator or a primary node: all replicas have the same role and execute the same code in parallel. Each replica must be **deterministic** to function correctly—given the same input, they will always produce the same output. The client sends its request to all replicas simultaneously and receives responses from each of them. Maintaining atomicity and ordering without a primary requires the rigorous use of **Total Order Broadcast**. We do not need complex state recovery, as the remaining replicas continue to process requests without interruption.
+
+---
+
+## Distributed Registers
+
+In multiprocessor systems with hardware-shared memory, processes communicate by reading from and writing to physical memory registers connected to a common bus. In message-passing distributed systems, there is no shared physical memory.
+
+### Register Model and Operations
+
+A **register** is a shared variable accessed by processes through read and write operations:
+- `read()`: returns the current value $v$ of the register without modifying its content;
+- `write(v)`: writes the value $v$ in the register and returns `true` (`ack`) at the end of the operation.
+
+The register stores positive integers and is initialized to $0$. A process cannot invoke a new operation before the previously invoked one has returned a response.
+
+$(X, Y)$ denotes a register to which $X$ processes can write and from which $Y$ processes can read (e.g., $(1, 1)$ or $(1, N)$):
+> - **$(1, 1)$** denotes a register where only one process can write and only one process can read. It is known *a priori* which process can write and which can read.
+> - **$(1, N)$** denotes a register where a single process, known *a priori*, can write, and $N$ processes can read.
+
+Each operation is delimited by two instantaneous, indivisible events: the **invocation** and the **return (response)**:
+- **Failed operation:** an operation invoked by a process $p_i$ that crashes before receiving the return;
+- **Temporal precedence ($<$):** given two operations $o_1$ and $o_2$, we say that $o_1$ precedes $o_2$ ($o_1 < o_2$) if the return time of $o_1$ occurs before the invocation time of $o_2$.
+
+![[Ripetizioni-1798107318667.webp]]
+
+- **Concurrency ($\parallel$):** if the time intervals of two operations overlap, either partially or entirely, and no precedence relationship can be defined, the operations are said to be concurrent.
+
+### System Models for Registers
+
+We consider four different system models:
+1. **Serial system (no failures, no concurrency):**
+   - *Assumption:* a process does not invoke an operation if another process has initiated one that has not yet completed. No crashes.
+   - *Liveness:* every operation always terminates.
+   - *Safety:* every read operation returns the most recently written value in chronological order.
+
+   ![[Ripetizioni-1798108681748.webp]]
+
+2. **System with concurrency:**
+   - *Assumption:* several processes can access the register concurrently; no failures.
+
+   ![[Ripetizioni-1798108724345.webp]]
+
+3. **System with failures:**
+   - *Assumption:* several processes can access the register serially; processes can fail by crashing, i.e., after some point in time they stop running their algorithm forever.
+
+   ![[Ripetizioni-1798108908248.webp|589]]
+
+4. **System with failures and concurrency:**
+   - A process can invoke a write operation and then crash before the corresponding response event is generated. The write operation could have taken place or not.
+
+   ![[Ripetizioni-1798108965308.webp]]
+
+> [!important]
+> A read may return either:
+> - The value written by the last write operation that completes;
+> - The value given as input to the last write operation, even though this operation will fail.
+
+### Register Specifications
+
+We have two types of $(1, N)$ registers:
+1. **Regular register $(1, N)$:** allows the retrieval of either the last completed value or one of the values written concurrently. A regular register has two rules:
+   - **Termination:** if a correct process invokes an operation, then the operation eventually receives the corresponding confirmation.
+   - **Validity:**
+     - A read operation that is not concurrent with any write returns the last written value;
+     - A read operation that is concurrent with one or more writes may return the last written value or one of the values written concurrently.
+
+   ![[Ripetizioni-1798109790824.webp|737x226]]
+
+2. **Atomic register $(1, N)$:** imposes a rigid, sequential global order, eliminating any ambiguity and ensuring that everyone sees the same timeline. An atomic register has three rules:
+   - **Termination (ORR1):** if a correct process invokes an operation, then the operation eventually receives the corresponding confirmation;
+   - **Validity (ONRR2):** a read operation returns the last value written or the value concurrently being written;
+   - **Ordering (ONRR3):** if a read operation returns a value $v_1$ and a subsequent read operation (in terms of time) returns $v_2$, then the write operation that introduced $v_2$ cannot have occurred before the write operation that introduced $v_1$.
+
+   ![[Ripetizioni-1798109800801.webp|637]]
+
+![[Ripetizioni-1798109847248.webp|673]]
+
+### Read-One Write-All (ROWA)
+
+This algorithm is the simplest algorithm to implement a regular register in a fail-stop model, using a Perfect Failure Detector ($\mathcal{P}$), which respects strong completeness and strong accuracy.
+
+**Idea of the algorithm:** Each process has a local copy of the register (called `val`). When a process wants to read the register value, it does not send any messages over the network—it simply reads the value stored in its local copy of the register. When the writer process wants to update the register with a new value:
+- It sends the new value to all processes that the detector considers alive;
+- The write is not considered complete until the writer receives a write acknowledgment (`ACK`) from each of the alive processes.
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 4.1:} \text{ Read-One Write-All} \\
+&\textbf{Implements:} \\
+&\quad (1, N)\text{-RegularRegister, \textbf{instance } } onrr. \\
+&\textbf{Uses:} \\
+&\quad \text{BestEffortBroadcast, \textbf{instance } } beb; \\
+&\quad \text{PerfectPointToPointLinks, \textbf{instance } } pl; \\
+&\quad \text{PerfectFailureDetector, \textbf{instance } } \mathcal{P}. \\
+& \\
+&\textbf{upon event } \langle onrr, Init \rangle \textbf{ do} \\
+&\quad val := \bot; \\
+&\quad correct := \Pi; \\
+&\quad writeset := \emptyset; \\
+& \\
+&\textbf{upon event } \langle \mathcal{P}, Crash \mid p \rangle \textbf{ do} \\
+&\quad correct := correct \setminus \{p\}; \\
+& \\
+&\textbf{upon event } \langle onrr, Read \rangle \textbf{ do} \\
+&\quad \textbf{trigger } \langle onrr, ReadReturn \mid val \rangle; \\
+& \\
+&\textbf{upon event } \langle onrr, Write \mid v \rangle \textbf{ do} \\
+&\quad \textbf{trigger } \langle beb, Broadcast \mid [Write, v] \rangle; \\
+& \\
+&\textbf{upon event } \langle beb, Deliver \mid q, [Write, v] \rangle \textbf{ do} \\
+&\quad val := v; \\
+&\quad \textbf{trigger } \langle pl, Send \mid q, \text{ACK} \rangle; \\
+& \\
+&\textbf{upon event } \langle pl, Deliver \mid p, \text{ACK} \rangle \textbf{ do} \\
+&\quad writeset := writeset \cup \{p\}; \\
+& \\
+&\textbf{upon event } \text{correct} \subseteq \text{writeset} \textbf{ do} \\
+&\quad writeset := \emptyset; \\
+&\quad \textbf{trigger } \langle onrr, WriteReturn \rangle;
+\end{aligned}
+$$
+
+![[Ripetizioni-1798111826169.webp|633x347]]
+
+![[Ripetizioni-1798111837083.webp|649x293]]
+
+![[Ripetizioni-1798111867612.webp|672x301]]
+
+> [!warning] Problem of the Algorithm
+> The algorithm does not ensure validity if the failure detector is not perfect. The following scenario could happen:
+>
+> ![[Dependable distributed system 1-1794322193528.webp]]
+>
+> $p_1$ invokes `write(6)` and then falsely suspects $p_2$. Thus, $p_1$ completes the write operation without waiting for the `ACK` of $p_2$, i.e., without being sure that the value `6` has been written in the local copy of the register at $p_2$.
+
+### Majority Voting Regular Register
+
+In real life, systems are asynchronous, so this algorithm relies on two assumptions to ensure consistency:
+- **Structure:** $1$ writer, $N$ readers;
+- **Majority assumption:** it is assumed that a majority of processes ($> \frac{N}{2}$) will not crash and will remain correct throughout execution.
+
+**Idea of the algorithm:** Each process initializes its local copy `(ts, val)` to `(0, ⊥)`, along with `wts` (write timestamp), `acks`, and `rid` (read ID) to `0`, and `readlist` to empty. When the writer wants to **write** a value `v`, it increments `wts`, resets `acks` to `0`, and broadcasts `[WRITE, wts, v]` using `beb`. When a process delivers `[WRITE, ts', v']`, if `ts' > ts` (meaning the incoming value is more recent), it updates its local copy `(ts, val) := (ts', v')`; **in all cases**, it sends `[ACK, ts']` back to the writer `p`. When the writer receives an `ACK` with `ts' = wts` (matching its current write), it increments `acks`; once `acks > N/2` (a majority has confirmed), it resets `acks` and completes the operation with `WriteReturn`. When a process wants to **read**, it increments `rid`, clears `readlist`, and broadcasts `[READ, rid]`. Every process that delivers `[READ, r]` replies directly to the reader with `[VALUE, r, ts, val]`, containing its own local copy and timestamp. The reader collects only replies with `r = rid` into `readlist`; as soon as it receives more than `N/2` replies (a majority), it selects the value with the **highest timestamp** (`highestval(readlist)`), clears `readlist`, and returns it with `ReadReturn`.
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 4.2:} \text{ Majority Voting Regular Register} \\[4pt]
+&\textbf{Implements: } (1, N)\text{-RegularRegister, \textbf{instance} } onrr. \\
+&\textbf{Uses: } \text{BestEffortBroadcast, \textbf{instance} } beb; \ \text{PerfectPointToPointLinks, \textbf{instance} } pl. \\[10pt]
+
+&\textbf{upon event } \langle onrr, Init \rangle \textbf{ do} \\
+&\quad (ts, val) := (0, \bot); \\
+&\quad wts := 0; \\
+&\quad acks := 0; \\
+&\quad rid := 0; \\
+&\quad readlist := [\bot]^N; \\[10pt]
+
+&\textbf{--- Write() Operation ---} \\[4pt]
+&\textbf{upon event } \langle onrr, Write \mid v \rangle \textbf{ do} \\
+&\quad wts := wts + 1; \\
+&\quad acks := 0; \\
+&\quad \textbf{trigger } \langle beb, Broadcast \mid [\text{WRITE}, wts, v] \rangle; \\[8pt]
+
+&\textbf{upon event } \langle beb, Deliver \mid p, [\text{WRITE}, ts', v'] \rangle \textbf{ do} \\
+&\quad \textbf{if } ts' > ts \textbf{ then} \\
+&\quad\quad (ts, val) := (ts', v'); \\
+&\quad \textbf{trigger } \langle pl, Send \mid p, [\text{ACK}, ts'] \rangle; \\[8pt]
+
+&\textbf{upon event } \langle pl, Deliver \mid q, [\text{ACK}, ts'] \rangle \textbf{ such that } ts' = wts \textbf{ do} \\
+&\quad acks := acks + 1; \\
+&\quad \textbf{if } acks > N/2 \textbf{ then} \\
+&\quad\quad acks := 0; \\
+&\quad\quad \textbf{trigger } \langle onrr, WriteReturn \rangle; \\[10pt]
+
+&\textbf{--- Read() Operation ---} \\[4pt]
+&\textbf{upon event } \langle onrr, Read \rangle \textbf{ do} \\
+&\quad rid := rid + 1; \\
+&\quad readlist := [\bot]^N; \\
+&\quad \textbf{trigger } \langle beb, Broadcast \mid [\text{READ}, rid] \rangle; \\[8pt]
+
+&\textbf{upon event } \langle beb, Deliver \mid p, [\text{READ}, r] \rangle \textbf{ do} \\
+&\quad \textbf{trigger } \langle pl, Send \mid p, [\text{VALUE}, r, ts, val] \rangle; \\[8pt]
+
+&\textbf{upon event } \langle pl, Deliver \mid q, [\text{VALUE}, r, ts', v'] \rangle \textbf{ such that } r = rid \textbf{ do} \\
+&\quad readlist[q] := (ts', v'); \\
+&\quad \textbf{if } \#(readlist) > N/2 \textbf{ then} \\
+&\quad\quad v := \text{highestval}(readlist); \\
+&\quad\quad readlist := [\bot]^N; \\
+&\quad\quad \textbf{trigger } \langle onrr, ReadReturn \mid v \rangle;
+\end{aligned}
+$$
+
+![[Ripetizioni-1798115424223.webp]]
+
+### From (1,N)-Regular to (1,1)-Atomic Registers
+
+To build a $(1, N)$-Atomic register (the maximum level of consistency, i.e., linearizability), we need two phases: first, starting from a $(1, N)$-Regular register to build a $(1, 1)$-Atomic register; second, using a set of $(1, 1)$-Atomic registers to build the complete $(1, N)$-Atomic register.
+
+**Idea:** We have a writer $w_1$ and a reader $r_2$, and we want to implement a $(1, 1)$-Atomic register between them. Remembering that the regular register has a temporal consistency flaw (when we have a concurrent read and write, the read is allowed to return either the old value or the new value), we do the following: every time $w_1$ wants to write, it increments its `wts` and saves, using the regular register algorithm, the value along with its timestamp. Meanwhile, $r_2$ keeps a local copy `(ts, val)` containing the most recent value read with its own timestamp. When $r_2$ wants to read, it uses the regular register algorithm, which returns `(ts', v')`. If a read returns a value with an older timestamp, the reader discards it; thus we respect atomicity and obtain a $(1, 1)$-Atomic register.
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 4.3:} \text{ From } (1, N)\text{-Regular to } (1, 1)\text{-Atomic Registers} \\
+&\textbf{Implements:} \\
+&\quad (1, 1)\text{-AtomicRegister, \textbf{instance } } ooar. \\
+&\textbf{Uses:} \\
+&\quad (1, N)\text{-RegularRegister, \textbf{instance } } onrr. \\
+& \\
+&\textbf{upon event } \langle ooar, Init \rangle \textbf{ do} \\
+&\quad (ts, val) := (0, \bot); \\
+&\quad wts := 0; \\
+& \\
+&\textbf{upon event } \langle ooar, Write \mid v \rangle \textbf{ do} \\
+&\quad wts := wts + 1; \\
+&\quad \textbf{trigger } \langle onrr, Write \mid (wts, v) \rangle; \\
+& \\
+&\textbf{upon event } \langle onrr, WriteReturn \rangle \textbf{ do} \\
+&\quad \textbf{trigger } \langle ooar, WriteReturn \rangle; \\
+& \\
+&\textbf{upon event } \langle ooar, Read \rangle \textbf{ do} \\
+&\quad \textbf{trigger } \langle onrr, Read \rangle; \\
+& \\
+&\textbf{upon event } \langle onrr, ReadReturn \mid (ts', v') \rangle \textbf{ do} \\
+&\quad \textbf{if } ts' > ts \textbf{ then} \\
+&\quad\quad (ts, val) := (ts', v'); \\
+&\quad \textbf{trigger } \langle ooar, ReadReturn \mid val \rangle;
+\end{aligned}
+$$
+
+![[DDS_Alg4_3_example.png]]
+
+### From (1,1)-Atomic to (1,N)-Atomic Registers
+
+Once the first phase is complete, we study how to go from $(1, 1)$-Atomic registers to a $(1, N)$-Atomic register.
+
+Each process starts by setting its local variables to their initial values (empty or zero). Then, for every pair of processes, we initialize a $(1, 1)$-Atomic register using Algorithm 4.3 ($ooar_{q,r}$); we need $N^2$ pairs because every reader will also have to write back the value it reads to every other process. When the writer wants to write, it increments its local `ts` and sets the `writing` flag to `TRUE`. Then, for every reader process, it writes the pair `(ts, v)` using Algorithm 4.3. Every time a register replies with `WriteReturn`, it increments `acks := acks + 1`. Once all $N$ acknowledgments arrive, it resets `acks` and sets the `writing` flag to `FALSE`.
+
+When a reader wants to read, it first queries every $(1, 1)$-Atomic register where it is the reader (because in a $(1, 1)$-Atomic register, only a specific process can read it). As each `ReadReturn | (ts', v')` arrives from $ooar_{\text{self}, r}$, the reader stores `(ts', v')` in `readlist[r]`. Once all $N$ values have been collected (`#(readlist) = N`), the reader selects the pair with the highest timestamp, `(maxts, readval) := highest(readlist)`, and clears `readlist`. Before returning the new value to the application, the reader makes sure that every other reader will also see at least `(maxts, readval)` if they read afterwards. Therefore, the reader writes `(maxts, readval)` into each process's $(1, 1)$-Atomic register ($ooar_{q, \text{self}}$ for all $q \in \Pi$) and waits until all $N$ writes finish (`acks = N`). Once `acks = N` (with `writing = FALSE`), it resets `acks := 0` and finally returns `ReadReturn | readval` to the application.
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 4.4:} \text{ From } (1, 1)\text{-Atomic to } (1, N)\text{-Atomic Registers} \\
+&\textbf{Implements:} \\
+&\quad (1, N)\text{-AtomicRegister, \textbf{instance } } onar. \\
+&\textbf{Uses:} \\
+&\quad (1, 1)\text{-AtomicRegister } (\text{multiple instances}). \\
+& \\
+&\textbf{upon event } \langle onar, Init \rangle \textbf{ do} \\
+&\quad ts := 0; \\
+&\quad acks := 0; \\
+&\quad writing := \text{FALSE}; \\
+&\quad readval := \bot; \\
+&\quad readlist := [\bot]^N; \\
+&\quad \textbf{forall } q \in \Pi, r \in \Pi \textbf{ do} \\
+&\quad\quad \text{Initialize a new instance } \text{ooar}_{q,r} \text{ of } (1, 1)\text{-AtomicRegister} \\
+&\quad\quad \text{with writer } r \text{ and reader } q; \\
+& \\
+&\textbf{upon event } \langle onar, Write \mid v \rangle \textbf{ do} \\
+&\quad ts := ts + 1; \\
+&\quad writing := \text{TRUE}; \\
+&\quad \textbf{forall } q \in \Pi \textbf{ do} \\
+&\quad\quad \text{trigger } \langle \text{ooar}_{q,\text{self}}, Write \mid (ts, v) \rangle; \\
+& \\
+&\textbf{upon event } \langle \text{ooar}_{q,\text{self}}, WriteReturn \rangle \textbf{ do} \\
+&\quad acks := acks + 1; \\
+&\quad \textbf{if } acks = N \textbf{ then} \\
+&\quad\quad acks := 0; \\
+&\quad\quad \textbf{if } writing = \text{TRUE} \textbf{ then} \\
+&\quad\quad\quad \text{trigger } \langle onar, WriteReturn \rangle; \\
+&\quad\quad\quad writing := \text{FALSE}; \\
+&\quad\quad \textbf{else} \\
+&\quad\quad\quad \text{trigger } \langle onar, ReadReturn \mid readval \rangle; \\
+& \\
+&\textbf{upon event } \langle onar, Read \rangle \textbf{ do} \\
+&\quad \textbf{forall } r \in \Pi \textbf{ do} \\
+&\quad\quad \text{trigger } \langle \text{ooar}_{\text{self},r}, Read \rangle; \\
+& \\
+&\textbf{upon event } \langle \text{ooar}_{\text{self},r}, ReadReturn \mid (ts', v') \rangle \textbf{ do} \\
+&\quad \text{readlist}[r] := (ts', v'); \\
+&\quad \textbf{if } \#(\text{readlist}) = N \textbf{ then} \\
+&\quad\quad (\text{maxts}, readval) := \text{highest}(\text{readlist}); \\
+&\quad\quad \text{readlist} := [\bot]^N; \\
+&\quad\quad \textbf{forall } q \in \Pi \textbf{ do} \\
+&\quad\quad\quad \text{trigger } \langle \text{ooar}_{q,\text{self}}, Write \mid (\text{maxts}, readval) \rangle;
+\end{aligned}
+$$
+
+![[DDS_Alg4_4_example.png]]
+
+### Read-Impose Write-All (RIWA)
+
+Algorithms 4.3 and 4.4 have a high message/communication overhead ($N^2$ underlying registers and $O(N^2)$ messages), so we study a direct implementation (**RIWA — Read-Impose Write-All**) that reduces message complexity to at most $2N$ messages per operation. This algorithm works in the **Fail-Stop** model and uses Best-Effort Broadcast (`beb`), Perfect Point-to-Point Links (`pl`), and a Perfect Failure Detector ($\mathcal{P}$).
+
+Recall that in **ROWA** (Regular), `Write` writes to all correct nodes while `Read` only reads the local copy `val`. Why was ROWA not atomic? Because during a concurrent `Write(1, new)`, node $p_1$ may have already received the new value (so a `Read` on $p_1$ returns `new`), while node $p_2$ has not received it yet—so a subsequent `Read` on $p_2$ returns `old`, violating atomicity.
+
+**RIWA** solves this with the rule *"The read operation writes"*: when `Read` is invoked, the process saves its local `(ts, val)` in `readval`, sets `reading := TRUE`, and—before returning—broadcasts `[WRITE, ts, val]` to impose it on every correct process. When any node receives `[WRITE, ts', v']`, it updates its local `(ts, val)` only if `ts' > ts`, and always replies with `[ACK]`. Once ACKs arrive from all correct processes (`correct ⊆ writeset`), the reader resets `reading := FALSE` and returns `readval` (while a `Write` broadcasts `[WRITE, ts + 1, v]` and returns `WriteReturn`). Both `Write` and `Read` cost at most $2N$ messages.
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 4.5:} \text{ Read-Impose Write-All Atomic Register} \\
+&\textbf{Implements:} \\
+&\quad (1, N)\text{-AtomicRegister, \textbf{instance } } onar. \\
+&\textbf{Uses:} \\
+&\quad \text{BestEffortBroadcast, \textbf{instance } } beb; \\
+&\quad \text{PerfectPointToPointLinks, \textbf{instance } } pl; \\
+&\quad \text{PerfectFailureDetector, \textbf{instance } } \mathcal{P}. \\
+& \\
+&\textbf{upon event } \langle onar, Init \rangle \textbf{ do} \\
+&\quad (ts, val) := (0, \bot); \\
+&\quad correct := \Pi; \\
+&\quad writeset := \emptyset; \\
+&\quad readval := \bot; \\
+&\quad reading := \text{FALSE}; \\
+& \\
+&\textbf{upon event } \langle \mathcal{P}, Crash \mid p \rangle \textbf{ do} \\
+&\quad correct := correct \setminus \{p\}; \\
+& \\
+&\textbf{upon event } \langle onar, Read \rangle \textbf{ do} \\
+&\quad reading := \text{TRUE}; \\
+&\quad readval := val; \\
+&\quad \textbf{trigger } \langle beb, Broadcast \mid [Write, ts, val] \rangle; \\
+& \\
+&\textbf{upon event } \langle onar, Write \mid v \rangle \textbf{ do} \\
+&\quad \textbf{trigger } \langle beb, Broadcast \mid [Write, ts + 1, v] \rangle; \\
+& \\
+&\textbf{upon event } \langle beb, Deliver \mid p, [Write, ts', v'] \rangle \textbf{ do} \\
+&\quad \textbf{if } ts' > ts \textbf{ then} \\
+&\quad\quad (ts, val) := (ts', v'); \\
+&\quad \textbf{trigger } \langle pl, Send \mid p, [Ack] \rangle; \\
+& \\
+&\textbf{upon event } \langle pl, Deliver \mid p, [Ack] \rangle \textbf{ do} \\
+&\quad writeset := writeset \cup \{p\}; \\
+& \\
+&\textbf{upon event } correct \subseteq writeset \textbf{ do} \\
+&\quad writeset := \emptyset; \\
+&\quad \textbf{if } reading = \text{TRUE} \textbf{ then} \\
+&\quad\quad reading := \text{FALSE}; \\
+&\quad\quad \textbf{trigger } \langle onar, ReadReturn \mid readval \rangle; \\
+&\quad \textbf{else} \\
+&\quad\quad \textbf{trigger } \langle onar, WriteReturn \rangle;
+\end{aligned}
+$$
+
+![[DDS_Alg4_5_RIWA_example.png]]
+
+> [!example] Example ($N = 3$)
+> `p1` broadcasts `WRITE(1, new)` to all nodes, but due to network asynchrony it reaches `p2` first while `p3` still holds `(0, old)`. When `p2` calls `Read()`, before returning `new` it **imposes** `(1, new)` via broadcast to all correct nodes—so `p3` updates its local copy to `(1, new)` and replies `ACK`. Once `p2` collects ACKs from all correct processes and returns `new`, any subsequent `Read()` on `p3` already finds `(1, new)` locally, preserving atomicity.
+
+### Read-Impose Write-Majority (RIWM)
+
+In the real world, we have a **fail-silent** model: we cannot know for sure whether a node is dead or just slow. Consequently:
+- We cannot demand responses from all nodes;
+- We rely on a **majority**.
+
+In this algorithm, each process initializes its variables to zero or empty. When the writer wants to write a new value $v$, it increments both `rid` and `wts` and broadcasts them along with $v$ to all nodes using `beb`. Whenever a node receives the broadcast, it updates its local copy only if `ts' > ts` and replies with `ACK`. The writer counts the ACKs; when `acks > N/2`, it returns `WriteReturn`.
+
+Because a write only updates a majority of nodes, a reader's local copy might be outdated, so the **read runs in two phases**:
+1. **Read phase:** the reader increments `rid`, resets `acks` and `readlist`, sets `reading := TRUE`, and broadcasts `[READ, rid]` to all nodes. Each node replies directly (without broadcast) with its own value. The reader collects matching replies (`r = rid`) in `readlist`; when `#(readlist) > N/2`, it picks the pair with the highest timestamp, `(maxts, readval) := highest(readlist)`, and clears `readlist`.
+2. **Write-back (impose) phase:** *before* returning `readval`, the reader broadcasts `[WRITE, rid, maxts, readval]` to impose this value on a majority of nodes. Nodes update `(ts, val)` if `ts' > ts` and reply `[ACK, r]`. Once `acks > N/2`, the reader resets `acks := 0`, sets `reading := FALSE`, and returns `ReadReturn | readval` to the application.
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 4.6:} \text{ Read-Impose Write-Majority Atomic Register} \\
+&\textbf{Implements:} \\
+&\quad (1, N)\text{-AtomicRegister, \textbf{instance } } onar. \\
+&\textbf{Uses:} \\
+&\quad \text{BestEffortBroadcast, \textbf{instance } } beb; \\
+&\quad \text{PerfectPointToPointLinks, \textbf{instance } } pl. \\
+& \\
+&\textbf{upon event } \langle onar, Init \rangle \textbf{ do} \\
+&\quad (ts, val) := (0, \bot); \\
+&\quad wts := 0; \\
+&\quad acks := 0; \\
+&\quad rid := 0; \\
+&\quad readlist := [\bot]^N; \\
+&\quad readval := \bot; \\
+&\quad reading := \text{FALSE}; \\
+& \\
+&\textbf{upon event } \langle onar, Read \rangle \textbf{ do} \\
+&\quad rid := rid + 1; \\
+&\quad acks := 0; \\
+&\quad readlist := [\bot]^N; \\
+&\quad reading := \text{TRUE}; \\
+&\quad \textbf{trigger } \langle beb, Broadcast \mid [\text{READ}, rid] \rangle; \\
+& \\
+&\textbf{upon event } \langle beb, Deliver \mid p, [\text{READ}, r] \rangle \textbf{ do} \\
+&\quad \textbf{trigger } \langle pl, Send \mid p, [\text{VALUE}, r, ts, val] \rangle; \\
+& \\
+&\textbf{upon event } \langle pl, Deliver \mid q, [\text{VALUE}, r, ts', v'] \rangle \textbf{ such that } r = rid \textbf{ do} \\
+&\quad \text{readlist}[q] := (ts', v'); \\
+&\quad \textbf{if } \#(\text{readlist}) > N/2 \textbf{ then} \\
+&\quad\quad (\text{maxts}, readval) := \text{highest}(\text{readlist}); \\
+&\quad\quad \text{readlist} := [\bot]^N; \\
+&\quad\quad \textbf{trigger } \langle beb, Broadcast \mid [\text{WRITE}, rid, \text{maxts}, readval] \rangle; \\
+& \\
+&\textbf{upon event } \langle onar, Write \mid v \rangle \textbf{ do} \\
+&\quad rid := rid + 1; \\
+&\quad wts := wts + 1; \\
+&\quad acks := 0; \\
+&\quad \textbf{trigger } \langle beb, Broadcast \mid [\text{WRITE}, rid, wts, v] \rangle; \\
+& \\
+&\textbf{upon event } \langle beb, Deliver \mid p, [\text{WRITE}, r, ts', v'] \rangle \textbf{ do} \\
+&\quad \textbf{if } ts' > ts \textbf{ then} \\
+&\quad\quad (ts, val) := (ts', v'); \\
+&\quad \textbf{trigger } \langle pl, Send \mid p, [\text{ACK}, r] \rangle; \\
+& \\
+&\textbf{upon event } \langle pl, Deliver \mid q, [\text{ACK}, r] \rangle \textbf{ such that } r = rid \textbf{ do} \\
+&\quad acks := acks + 1; \\
+&\quad \textbf{if } acks > N/2 \textbf{ then} \\
+&\quad\quad acks := 0; \\
+&\quad\quad \textbf{if } reading = \text{TRUE} \textbf{ then} \\
+&\quad\quad\quad reading := \text{FALSE}; \\
+&\quad\quad\quad \textbf{trigger } \langle onar, ReadReturn \mid readval \rangle; \\
+&\quad\quad \textbf{else} \\
+&\quad\quad\quad \textbf{trigger } \langle onar, WriteReturn \rangle;
+\end{aligned}
+$$
+
+![[DDS_Alg4_6_RIWM_example.png]]
+
+### Summary Table — Distributed Register Algorithms
+
+| Algorithm | Register & Model | Correctness (Termination, Validity, Ordering) | Performance (Write / Read) |
+| :--- | :--- | :--- | :--- |
+| **ROWA** *(Read-One Write-All)* | `(1,N)`-Regular · Fail-Stop (`beb`, `pl`, $\mathcal{P}$) | **Termination:** guaranteed by `beb`, `pl`, and $\mathcal{P}$ (crashed nodes removed from `correct`). **Validity:** every completed `Write` updates all correct nodes, so non-concurrent `Read` sees the latest value. **Ordering:** *Not atomic* (concurrent `Write` can cause reads on different nodes to go backwards). | **Write:** max $2N$ messages ($N$ `WRITE` + $N$ `ACK`). **Read:** $0$ messages (local read only). |
+| **Majority Voting** | `(1,N)`-Regular · Fail-Silent (`beb`, `pl`, $> N/2$ correct) | **Termination:** guaranteed by `beb`, `pl`, and a majority of correct processes ($> N/2$). **Validity:** **quorum intersection** guarantees any `Read` majority intersects the last completed `Write` majority; `highestval` returns a valid value. **Ordering:** *Not atomic* (two reads during a partial concurrent `Write` can still invert). | **Write:** max $2N$ messages ($N$ `WRITE` + $N$ `ACK`). **Read:** max $2N$ messages ($N$ `READ` + $N$ `VALUE`). |
+| **Algorithm 4.3** *(Regular $\to$ `(1,1)`-Atomic)* | `(1,1)`-Atomic · uses `(1,N)`-Regular (`onrr`) | **Termination & Validity:** inherited directly from the underlying `onrr`. **Ordering (Atomicity):** writer attaches monotonic `wts`; the single reader tracks local `ts` and discards any `ts' <= ts`, preventing time from going backwards for that reader. | **Write:** 1 `onrr.Write`. **Read:** 1 `onrr.Read`. **0 extra network messages** (filtering is purely local). |
+| **Algorithm 4.4** *(`(1,1)` $\to$ `(1,N)`-Atomic)* | `(1,N)`-Atomic · uses $N^2$ `(1,1)`-Atomic (`ooar_{q,r}`) | **Termination & Validity:** inherited from the underlying `(1,1)`-Atomic registers. **Ordering (Atomicity):** before returning `(maxts, readval)`, every reader writes it back to `ooar_{q,self}` for all $q \in \Pi$; any subsequent reader $r_2$ reads `ooar_{r_2,r_1}` and is guaranteed a timestamp $\ge \text{maxts}$. | **Write:** $N$ writes on `(1,1)`-Atomic registers. **Read:** $N$ reads + $N$ writes (write-back). High overhead ($N^2$ registers, $O(N^2)$ messages overall). |
+| **Algorithm 4.5 — RIWA** *(Read-Impose Write-All)* | `(1,N)`-Atomic · Fail-Stop (`beb`, `pl`, $\mathcal{P}$) | **Termination & Validity:** same as ROWA (`beb`, `pl`, $\mathcal{P}$). **Ordering (Atomicity):** before returning `readval`, the reader imposes `(ts, val)` on **all correct processes** (`correct ⊆ writeset`), so every subsequent `Read` on any node sees a timestamp $\ge ts$. | **Write:** max $2N$ messages ($N$ `WRITE` + $N$ `ACK`). **Read:** max $2N$ messages ($N$ `WRITE` impose + $N$ `ACK`). |
+| **Algorithm 4.6 — Read-Impose Write-Majority** | `(1,N)`-Atomic · Fail-Silent (`beb`, `pl`, $> N/2$ correct) | **Termination & Validity:** same as Majority Voting (`beb`, `pl`, $> N/2$ correct). **Ordering (Atomicity):** every `Read`/`Write` imposes its value on a majority $M_1$ before returning, and every subsequent `Read` polls a majority $M_2$; by **quorum intersection** ($M_1 \cap M_2 \neq \emptyset$), time never goes backwards. | **Write:** max $2N$ messages (1 majority round). **Read:** max **$4N$ messages** (2 majority rounds: $2N$ polling + $2N$ read-impose). |
+
+---
+
+## Byzantine Fault Tolerance
+
+### Byzantine Processes
+
+In the **Byzantine model**, faulty processes—called **Byzantine**—can behave in a completely hostile, unpredictable, or malicious manner. A Byzantine process can:
+- Arbitrarily deviate from the algorithm's instructions:
+  - Create forged (false) messages;
+  - Lose or discard messages;
+  - Deliberately delay deliveries;
+  - Alter the content of messages in transit.
+- Actively act to sabotage the system, preventing the achievement of the algorithm's objectives.
+
+> [!warning]
+> A Byzantine process may act arbitrarily, and no mechanism can guarantee anything related to its actions.
+
+The first fundamental tool for defending against Byzantine behavior is the use of cryptography to implement **Authenticated Perfect Links**, but cryptography alone is not enough.
+
+### Authenticated Perfect Links
+
+Messages sent over Authenticated Perfect Links (`al`) cannot be spoofed or altered in transit between two legitimate nodes. They add a property to Perfect Links, giving three properties in total:
+1. **AL1, Reliable Delivery:** if a correct process sends message $m$ to a correct process $q$, then $q$ delivers $m$;
+2. **AL2, No Duplication:** no message is delivered by a correct process more than once;
+3. **AL3, Authenticity:** if a correct process $q$ delivers message $m$ with sender $p$ (and $p$ is correct), then $m$ was previously sent to $q$ by $p$.
+
+### Byzantine Consistent Broadcast (BCB)
+
+The goal of **BCB** is to ensure that all correct nodes agree on the same message in the presence of Byzantine failures, without the strong guarantee of universal termination if the sender fails.
+
+This algorithm has four properties:
+1. **BCB1, Validity:** if a correct process $p$, acting as the sender, broadcasts a message $m$, then every correct process eventually delivers $m$.
+2. **BCB2, No Duplication:** each correct process delivers at most one message;
+3. **BCB3, Integrity:** if a correct process delivers a message $m$ with sender $p$, and $p$ is correct, then $m$ was previously broadcast by $p$.
+4. **BCB4, Consistency:** if a correct process delivers a message $m$ and another correct process delivers a message $m'$, then $m = m'$ (since the goal is for every process to deliver the same message).
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 3.16:} \text{ Authenticated Echo Broadcast} \\
+&\textbf{Implements:} \\
+&\quad \text{ByzantineConsistentBroadcast, \textbf{instance } } bcb, \text{ with sender } s. \\
+&\textbf{Uses:} \\
+&\quad \text{AuthPerfectPointToPointLinks, \textbf{instance } } al. \\
+& \\
+&\textbf{upon event } \langle bcb, \text{Init} \rangle \textbf{ do} \\
+&\quad sentecho := \text{FALSE}; \\
+&\quad delivered := \text{FALSE}; \\
+&\quad echos := [\bot]^N; \\
+& \\
+&\textbf{upon event } \langle bcb, \text{Broadcast} \mid m \rangle \textbf{ do} && \text{// only process } s \\
+&\quad \textbf{forall } q \in \Pi \textbf{ do} \\
+&\quad\quad \text{trigger } \langle al, \text{Send} \mid q, [{Send}, m] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, \text{Deliver} \mid p, [{Send}, m] \rangle \text{ such that } p = s \text{ and } sentecho = \text{FALSE} \textbf{ do} \\
+&\quad sentecho := \text{TRUE}; \\
+&\quad \textbf{forall } q \in \Pi \textbf{ do} \\
+&\quad\quad \text{trigger } \langle al, \text{Send} \mid q, [{Echo}, m] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, \text{Deliver} \mid p, [{Echo}, m] \rangle \textbf{ do} \\
+&\quad \textbf{if } echos[p] = \bot \textbf{ then} \\
+&\quad\quad echos[p] := m; \\
+& \\
+&\textbf{upon exists } m \neq \bot \text{ such that } \#(\{p \in \Pi \mid echos[p] = m\}) > \frac{N + f}{2} \\
+&\quad \text{and } delivered = \text{FALSE} \textbf{ do} \\
+&\quad delivered := \text{TRUE}; \\
+&\quad \text{trigger } \langle bcb, \text{Deliver} \mid s, m \rangle;
+\end{aligned}
+$$
+
+![[Ripetizioni-1798398316969.webp]]
+
+1. Each correct process sends at most one `ECHO` message (in response to the first message received from $s$).
+2. Two distinct correct processes ($p_1$ and $p_3$) might send `ECHO` messages for different messages ($m_1$ and $m_2$)—specifically when the sender $s$ is Byzantine and provides different information to different nodes.
+3. However, thanks to the threshold of $> (N + f)/2$, at most one of those messages ($m_1$ or $m_2$—never both!) will be able to collect enough `ECHO` messages to reach the `DELIVER` stage.
+
+![[DDS_Alg3_16_BCB_example.png]]
+
+Initially, every process sets `sentecho := FALSE`, `delivered := FALSE`, and initializes `echos := [⊥]^N`. When the designated sender `s` wants to broadcast a message `m`, it sends `[SEND, m]` to all processes using Authenticated Perfect Point-to-Point Links (`al`). When a process delivers `[SEND, m]` from `p` over `al`, it checks that `p = s` (so only the real sender can initiate the broadcast) and `sentecho = FALSE` (so each correct process echoes at most one message, preventing equivocation). If both hold, it sets `sentecho := TRUE` and sends `[ECHO, m]` to every process via `al`. A second `al, Deliver` handler collects the `[ECHO, m]` messages coming from all other processes: for each sender `p`, it records `echos[p] := m` only if `echos[p] = ⊥` (accepting at most one echo per process). Finally, as soon as there exists a message `m ≠ ⊥` with more than $\frac{N + f}{2}$ matching entries in `echos` (with $N > 3f$) and `delivered = FALSE`, the process sets `delivered := TRUE` and delivers `m` to the application (`<bcb, Deliver | s, m>`).
+
+> [!warning]
+> In the previous (crash/fail-silent) models, a quorum $> N/2$ is enough to guarantee quorum intersection (at least 1 common node), because there are no liars. In the Byzantine model, however, up to $f$ processes can lie, so any two quorums must intersect in at least **$f + 1$** nodes (guaranteeing at least 1 **correct** process in common)—which requires each quorum to be **$> (N + f)/2$** (with $N > 3f$ total processes so that the $N - f$ correct ones can always form a quorum).
+
+### Byzantine Reliable Broadcast (BRB)
+
+**Byzantine Reliable Broadcast** adds one property over Consistent Broadcast: **totality**. Thus, we have the four properties of BCB plus:
+- **Totality:** if a message is delivered by any correct process, then every correct process eventually delivers a message.
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 3.18:} \text{ Authenticated Double-Echo Broadcast} \\
+&\textbf{Implements:} \\
+&\quad \text{ByzantineReliableBroadcast, instance } brb \text{ with sender } s. \\
+&\textbf{Uses:} \\
+&\quad \text{AuthPerfectPointToPointLinks, instance } al. \\
+& \\
+&\textbf{upon event } \langle brb, Init \rangle \textbf{ do} \\
+&\quad sentecho := \text{FALSE}; \\
+&\quad sentready := \text{FALSE}; \\
+&\quad delivered := \text{FALSE}; \\
+&\quad echos := [\bot]^N; \\
+&\quad readys := [\bot]^N; \\
+& \\
+&\textbf{upon event } \langle brb, Broadcast \mid m \rangle \textbf{ do} \\
+&\quad \textbf{forall } q \in \Pi \textbf{ do} \\
+&\quad\quad \text{trigger } \langle al, Send \mid q, [\text{SEND}, m] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid p, [\text{SEND}, m] \rangle \text{ such that } p = s \text{ and } sentecho = \text{FALSE} \textbf{ do} \\
+&\quad sentecho := \text{TRUE}; \\
+&\quad \textbf{forall } q \in \Pi \textbf{ do} \\
+&\quad\quad \text{trigger } \langle al, Send \mid q, [\text{ECHO}, m] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid p, [\text{ECHO}, m] \rangle \textbf{ do} \\
+&\quad \textbf{if } echos[p] = \bot \textbf{ then} \\
+&\quad\quad echos[p] := m; \\
+& \\
+&\textbf{upon exists } m \neq \bot \text{ such that } \#(\{p \in \Pi \mid echos[p] = m\}) > \frac{N + f}{2} \text{ and } sentready = \text{FALSE} \textbf{ do} \\
+&\quad sentready := \text{TRUE}; \\
+&\quad \textbf{forall } q \in \Pi \textbf{ do} \\
+&\quad\quad \text{trigger } \langle al, Send \mid q, [\text{READY}, m] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid p, [\text{READY}, m] \rangle \textbf{ do} \\
+&\quad \textbf{if } readys[p] = \bot \textbf{ then} \\
+&\quad\quad readys[p] := m; \\
+& \\
+&\textbf{upon exists } m \neq \bot \text{ such that } \#(\{p \in \Pi \mid readys[p] = m\}) > f \text{ and } sentready = \text{FALSE} \textbf{ do} \\
+&\quad sentready := \text{TRUE}; \\
+&\quad \textbf{forall } q \in \Pi \textbf{ do} \\
+&\quad\quad \text{trigger } \langle al, Send \mid q, [\text{READY}, m] \rangle; \\
+& \\
+&\textbf{upon exists } m \neq \bot \text{ such that } \#(\{p \in \Pi \mid readys[p] = m\}) > 2f \text{ and } delivered = \text{FALSE} \textbf{ do} \\
+&\quad delivered := \text{TRUE}; \\
+&\quad \text{trigger } \langle brb, Deliver \mid s, m \rangle;
+\end{aligned}
+$$
+
+![[DDS_Alg3_18_BRB_example.png]]
+
+### Registers in the Presence of Byzantine Processes
+
+We extend the study to Byzantine fault-tolerant registers. We have one writer and $n$ readers with $N$ servers (replicas).
+
+> [!important]
+> $N \neq n$
+
+Up to $f$ servers can be Byzantine; clients (readers and writer) can crash, but cannot be Byzantine. They use Authenticated Perfect Links (`al`).
+
+#### Byzantine Safe Register (Masking Quorum)
+
+We introduce another type of register: the **safe register**. A safe register has two properties:
+- **BONSR1, Termination:** if a valid process invokes an operation, it eventually completes;
+- **BONSR2, Validity:** a read that is not concurrent with a write returns the last value written.
+
+In Byzantine broadcast, a quorum of $\frac{N + f}{2}$ was sufficient (with $N > 3f$). However, for **safe registers** the semantics are stronger: we require that a write be visible to everyone once it finishes. To achieve this guarantee, the quorum changes; now we need:
+$$\text{Quorum} > \frac{N + 2f}{2} \quad (\text{i.e., } 3f + 1), \quad \text{with } N > 4f$$
+
+![[Ripetizioni-1798453631997.webp]]
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 4.14:} \text{ Byzantine Masking Quorum} \\
+&\textbf{Implements:} \\
+&\quad (1, N)\text{-ByzantineSafeRegister, \textbf{instance } } bonsr, \text{ with writer } w. \\
+&\textbf{Uses:} \\
+&\quad \text{AuthPerfectPointToPointLinks, \textbf{instance } } al. \\
+& \\
+&\textbf{upon event } \langle bonsr, Init \rangle \textbf{ do} \\
+&\quad (ts, val) := (0, \bot); \\
+&\quad wts := 0; \\
+&\quad acklist := [\bot]^N; \\
+&\quad rid := 0; \\
+&\quad readlist := [\bot]^N; \\
+& \\
+&\textbf{upon event } \langle bonsr, Write \mid v \rangle \textbf{ do} \\
+&\quad wts := wts + 1; \\
+&\quad acklist := [\bot]^N; \\
+&\quad \textbf{forall } q \in \Pi \textbf{ do} \\
+&\quad\quad \text{trigger } \langle al, Send \mid q, [{Write}, wts, v] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid p, [{Write}, ts', v'] \rangle \text{ such that } p = w \textbf{ do} \\
+&\quad \textbf{if } ts' > ts \textbf{ then} \\
+&\quad\quad (ts, val) := (ts', v'); \\
+&\quad \textbf{trigger } \langle al, Send \mid p, [{Ack}, ts'] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid q, [{Ack}, ts'] \rangle \text{ such that } ts' = wts \textbf{ do} \\
+&\quad acklist[q] := \text{ACK}; \\
+&\quad \textbf{if } \#(acklist) > \frac{N + 2f}{2} \textbf{ then} \\
+&\quad\quad acklist := [\bot]^N; \\
+&\quad\quad \text{trigger } \langle bonsr, WriteReturn \rangle; \\
+& \\
+&\textbf{upon event } \langle bonsr, Read \rangle \textbf{ do} \\
+&\quad rid := rid + 1; \\
+&\quad readlist := [\bot]^N; \\
+&\quad \textbf{forall } q \in \Pi \textbf{ do} \\
+&\quad\quad \text{trigger } \langle al, Send \mid q, [{Read}, rid] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid p, [{Read}, r] \rangle \textbf{ do} \\
+&\quad \textbf{trigger } \langle al, Send \mid p, [{Value}, r, ts, val] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid q, [\text{Value}, r, ts', v'] \rangle \text{ such that } r = rid \textbf{ do} \\
+&\quad readlist[q] := (ts', v'); \\
+&\quad \textbf{if } \#(readlist) > \frac{N + 2f}{2} \textbf{ then} \\
+&\quad\quad v := \text{byzhighestval}(readlist); \\
+&\quad\quad readlist := [\bot]^N; \\
+&\quad\quad \text{trigger } \langle bonsr, ReadReturn \mid v \rangle;
+\end{aligned}
+$$
+
+Initially, every process sets its local variables to `0` or empty (`(ts, val) := (0, ⊥)`, `wts := 0`, `rid := 0`, `acklist := [⊥]^N`, `readlist := [⊥]^N`).
+
+- **Write Operation (`Write(v)`):** When the writer wants to write a value `v`, it increments `wts := wts + 1`, clears `acklist`, and sends `[WRITE, wts, v]` to every server via `al`. When a server delivers `[WRITE, ts', v']` from `p`, it checks that `p = w` (the real writer); if `ts' > ts`, it updates its local `(ts, val) := (ts', v')`, and in any case replies `[ACK, ts']` via `al`. When the writer delivers `[ACK, ts']` from server `q` matching `ts' = wts`, it sets `acklist[q] := ACK`. Once `#(acklist) > (N + 2f)/2`, the writer clears `acklist` and returns `WriteReturn`.
+- **Read Operation (`Read()`):** When a reader wants to read, it increments `rid := rid + 1`, clears `readlist`, and sends `[READ, rid]` to every server via `al`. Each server delivers `[READ, r]` from reader `p` and replies with `[VALUE, r, ts, val]`. When the reader delivers `[VALUE, r, ts', v']` from server `q` matching `r = rid`, it stores `(ts', v')` in `readlist[q]`. Once `#(readlist) > (N + 2f)/2`, it selects `v := byzhighestval(readlist)`—picking the value with the highest timestamp among those appearing **more than $f$ times** (so at least one honest server confirms it)—clears `readlist`, and returns `ReadReturn | v`.
+
+![[Ripetizioni-1798454274577.webp]]
+
+#### Byzantine Regular Register with Cryptographic Assumptions
+
+Without cryptography, a Byzantine process has complete destructive power: it can invent data out of thin air and alter messages in transit. To prevent a reader from falling for a trick and accepting a false value, we use the masking quorum (the previous algorithm) and add **asymmetric cryptography**. The writer possesses a secret private key; when writing a value, it uses this key to create a digital signature:
+$$\sigma = \text{sign}(\text{writer}, \dots, \text{WRITE}, \text{timestamp}, \text{value})$$
+
+The server stores the value with the respective signature: $(ts, val, \sigma)$. When the reader receives response messages from servers, it verifies the digital signature using the writer's public key. If the signature is invalid (a Byzantine node attempted to modify it), the reader discards the message **immediately**. Thanks to cryptography, a Byzantine process cannot generate a valid signature for an invented value; the only thing a Byzantine node can do is a **replay attack** (replaying an old legitimate message, which has a past timestamp, so it is outdated and easy to manage).
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 4.15:} \text{ Authenticated-Data Byzantine Quorum} \\
+&\textbf{Implements:} \\
+&\quad (1, N)\text{-ByzantineRegularRegister, \textbf{instance } } bonrr, \text{ with writer } w. \\
+&\textbf{Uses:} \\
+&\quad \text{AuthPerfectPointToPointLinks, \textbf{instance } } al. \\
+& \\
+&\textbf{upon event } \langle bonrr, Init \rangle \textbf{ do} \\
+&\quad (ts, val, \sigma) := (0, \bot, \bot); \\
+&\quad wts := 0; \\
+&\quad acklist := [\bot]^N; \\
+&\quad rid := 0; \\
+&\quad readlist := [\bot]^N; \\
+& \\
+&\textbf{upon event } \langle bonrr, Write \mid v \rangle \textbf{ do} \\
+&\quad wts := wts + 1; \\
+&\quad acklist := [\bot]^N; \\
+&\quad \sigma := \text{sign}(self, bonrr \parallel self \parallel {Write} \parallel wts \parallel v); \\
+&\quad \textbf{forall } q \in \Pi \textbf{ do} \\
+&\quad\quad \text{trigger } \langle al, Send \mid q, [{Write}, wts, v, \sigma] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid p, [{Write}, ts', v', \sigma'] \rangle \text{ such that } p = w \textbf{ do} \\
+&\quad \textbf{if } ts' > ts \textbf{ then} \\
+&\quad\quad (ts, val, \sigma) := (ts', v', \sigma'); \\
+&\quad \textbf{trigger } \langle al, Send \mid p, [{Ack}, ts'] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid q, [{Ack}, ts'] \rangle \text{ such that } ts' = wts \textbf{ do} \\
+&\quad acklist[q] := \text{ACK}; \\
+&\quad \textbf{if } \#(acklist) > \frac{N + f}{2} \textbf{ then} \\
+&\quad\quad acklist := [\bot]^N; \\
+&\quad\quad \text{trigger } \langle bonrr, WriteReturn \rangle; \\
+& \\
+&\textbf{upon event } \langle bonrr, Read \rangle \textbf{ do} \\
+&\quad rid := rid + 1; \\
+&\quad readlist := [\bot]^N; \\
+&\quad \textbf{forall } q \in \Pi \textbf{ do} \\
+&\quad\quad \text{trigger } \langle al, Send \mid q, [{Read}, rid] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid p, [{Read}, r] \rangle \textbf{ do} \\
+&\quad \textbf{trigger } \langle al, Send \mid p, [{Value}, r, ts, val, \sigma] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid q, [{Value}, r, ts', v', \sigma'] \rangle \text{ such that } r = rid \textbf{ do} \\
+&\quad \textbf{if } \text{verifysig}(q, bonrr \parallel w \parallel {Write} \parallel ts' \parallel v' \parallel \sigma') \textbf{ then} \\
+&\quad\quad readlist[q] := (ts', v'); \\
+&\quad \textbf{if } \#(readlist) > \frac{N + f}{2} \textbf{ then} \\
+&\quad\quad v := \text{highestval}(readlist); \\
+&\quad\quad readlist := [\bot]^N; \\
+&\quad\quad \text{trigger } \langle bonrr, ReadReturn \mid v \rangle;
+\end{aligned}
+$$
+
+Compared to the previous algorithm, we add several modifications to handle the digital signature: every server saves the triple $(ts, val, \sigma)$; the writer generates the digital signature with its own private key and sends `[WRITE, wts, v, σ]` to all servers; the quorum is smaller ($> (N + f)/2$); when the reader receives `[VALUE, r, ts', v', σ']`, it verifies the digital signature via **`if verifysig(...) then readlist[q] := (ts', v')`**; and at the end, the selection uses `highestval(readlist)` instead of `byzhighestval`.
+
+**Sequential event:**
+
+![[Ripetizioni-1798458219569.webp]]
+
+**Concurrent event:**
+
+![[Ripetizioni-1798458249001.webp]]
+
+> [!warning]
+> 👺 A Byzantine process is prevented from returning an arbitrary timestamp and value in the `VALUE` message, although it may include a signed value with an outdated timestamp.
+
+#### Byzantine Regular Register without Cryptographic Assumptions (Double-Write)
+
+![[Ripetizioni-1798470183167.webp]]
+
+One phase is not enough without cryptography: if a reader queries the servers and receives `(0, ⊥)` from slow processes and `(1, x)` from only one node, it cannot decide—`(0, ⊥)` might be stale, while `(1, x)` is newer but could be forged by a single Byzantine server. Therefore, a **two-phase Double-Write** is needed:
+- **Phase 1 — Pre-Write:** the writer sends a pre-warning and waits for $N - f$ confirmations to ensure a majority of processes are alerted to the intention to write.
+- **Phase 2 — Write:** after Phase 1, it sends the actual write and waits for $N - f$ ACKs before returning `WriteReturn`.
+
+Each server stores two pairs `(pre-write, write)`. In this way, readers can perform logical "triangulation": if they notice discrepancies, they can unmask which process is lying. It is effectively two rounds of the write event.
+
+![[Ripetizioni-1798471135248.webp]]
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 4.16:} \text{ Double-Write Byzantine Quorum (part 1, write)} \\
+&\textbf{Implements:} \\
+&\quad (1, N)\text{-ByzantineRegularRegister, \textbf{instance } } bonrr, \text{ with writer } w. \\
+&\textbf{Uses:} \\
+&\quad \text{AuthPerfectPointToPointLinks, \textbf{instance } } al. \\
+& \\
+&\textbf{upon event } \langle bonrr, Init \rangle \textbf{ do} \\
+&\quad (pts, pval) := (0, \bot); \\
+&\quad (ts, val) := (0, \bot); \\
+&\quad (wts, wval) := (0, \bot); \\
+&\quad preacklist := [\bot]^N; \\
+&\quad acklist := [\bot]^N; \\
+&\quad rid := 0; \\
+&\quad readlist := [\bot]^N; \\
+& \\
+&\textbf{upon event } \langle bonrr, Write \mid v \rangle \textbf{ do} \\
+&\quad (wts, wval) := (wts + 1, v); \\
+&\quad preacklist := [\bot]^N; \\
+&\quad acklist := [\bot]^N; \\
+&\quad \textbf{forall } q \in \Pi \textbf{ do} \\
+&\quad\quad \text{trigger } \langle al, Send \mid q, [{PreWrite}, wts, wval] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid p, [{PreWrite}, pts', pval'] \rangle \text{ such that } p = w \land pts' = pts + 1 \textbf{ do} \\
+&\quad (pts, pval) := (pts', pval'); \\
+&\quad \text{trigger } \langle al, Send \mid p, [{PreAck}, pts] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid q, [{PreAck}, pts'] \rangle \text{ such that } pts' = wts \textbf{ do} \\
+&\quad preacklist[q] := \text{PREACK}; \\
+&\quad \textbf{if } \#(preacklist) > N - f \textbf{ then} \\
+&\quad\quad preacklist := [\bot]^N; \\
+&\quad\quad \textbf{forall } q \in \Pi \textbf{ do} \\
+&\quad\quad\quad \text{trigger } \langle al, Send \mid q, [{Write}, wts, wval] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid p, [{Write}, ts', val'] \rangle \text{ such that } p = w \land ts' = pts \land ts' > ts \textbf{ do} \\
+&\quad (ts, val) := (ts', val'); \\
+&\quad \text{trigger } \langle al, Send \mid p, [{Ack}, ts] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid q, [{Ack}, ts'] \rangle \text{ such that } ts' = wts \textbf{ do} \\
+&\quad acklist[q] := \text{ACK}; \\
+&\quad \textbf{if } \#(acklist) > N - f \textbf{ then} \\
+&\quad\quad acklist := [\bot]^N; \\
+&\quad\quad \text{trigger } \langle bonrr, WriteReturn \rangle;
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 4.17:} \text{ Double-Write Byzantine Quorum (part 2, read)} \\
+&\textbf{upon event } \langle \text{bonrr}, \text{Read} \rangle \textbf{ do} \\
+&\quad rid := rid + 1; \\
+&\quad readlist := [\bot]^N; \\
+&\quad \textbf{forall } q \in \Pi \textbf{ do} \\
+&\quad\quad \text{trigger } \langle al, \text{Send} \mid q, [\text{READ}, rid] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, \text{Deliver} \mid p, [\text{READ}, r] \rangle \textbf{ do} \\
+&\quad \text{trigger } \langle al, \text{Send} \mid p, [\text{VALUE}, r, pts, pval, ts, val] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, \text{Deliver} \mid q, [\text{VALUE}, r, pts', pval', ts', val'] \rangle \text{ such that } r = rid \textbf{ do} \\
+&\quad \textbf{if } pts' = ts' + 1 \lor (pts', pval') = (ts', val') \textbf{ then} \\
+&\quad\quad readlist[q] := (pts', pval', ts', val'); \\
+&\quad \textbf{if } \exists (ts, v) \text{ in an entry of } readlist \text{ such that } authentic(ts, v, readlist) = \text{TRUE} \\
+&\quad\quad \textbf{and } \exists Q \subseteq readlist \text{ such that } \#(Q) > \frac{N + f}{2} \land selectedmax(ts, v, Q) = \text{TRUE} \textbf{ then} \\
+&\quad\quad readlist := [\bot]^N; \\
+&\quad\quad \text{trigger } \langle \text{bonrr}, \text{ReadReturn} \mid v \rangle; \\
+&\quad \textbf{else} \\
+&\quad\quad \text{trigger } \langle al, \text{Send} \mid q, [\text{READ}, r] \rangle;
+\end{aligned}
+$$
+
+In this case, the termination property is weak—we have **finite-write termination**, which states that if a read operation is concurrent with infinitely continuous writes, it may never terminate.
+
+### Consensus in the Presence of Byzantine Processes
+
+The goal is for every process to decide on the same value $v$. In the presence of Byzantine processes, we have the following properties:
+- **Termination:** every correct process decides on a value;
+- **Integrity:** no correct process decides twice;
+- **Agreement:** two correct processes cannot decide on different values;
+- **Validity:**
+  - **Weak:** if *all* processes are correct and propose the same value $v$, then no correct process can decide on a value other than $v$; furthermore, if all are correct and one process decides on $v$, then $v$ was proposed by someone.
+  - **Strong:** if all valid processes propose the same value $v$, no valid process can decide otherwise; otherwise, a valid process can only decide on a value proposed by a valid process or a special default value.
+
+#### The Byzantine Generals Problem
+
+The classic problem models abstract consensus through a military analogy: a **commander** wants to transmit an order (*attack* or *retreat*) to $N - 1$ **lieutenants**, knowing that up to $f$ of them (possibly including the commander) can be traitors (*Byzantine*).
+
+There are two properties:
+1. **IC1, Agreement:** all loyal lieutenants must obey the same order;
+2. **IC2, Validity:** if the commander is loyal, every loyal lieutenant must follow the order sent by the commander exactly.
+
+> [!warning] Impossibility Result
+> If generals can only exchange plain-text messages, there is no solution that can tolerate traitors unless more than two-thirds of the generals are loyal (i.e., $N \ge 3f + 1$, where $f$ is the maximum number of traitors).
+
+![[DDS_Byzantine_Generals_3_1.png]]
+
+#### Byzantine Reliable Consensus and Oral Message Algorithm
+
+Up to $f$ processes can be Byzantine, and the number of processes is $N \geq 3f + 1$, so we can solve this problem. We assume that:
+- Every message that is sent is delivered correctly;
+- The message source is known to the receiver;
+- Message omissions can be detected;
+- The default decision for lieutenants is *retreat*.
+
+We use the recursive **Oral Message algorithm $\text{OM}(f)$**:
+- **Base Case $\text{OM}(0)$:**
+  1. The commander sends his value to each lieutenant.
+  2. Each lieutenant uses the received value, or a default value (`RETREAT`, i.e., $\bot$) if nothing is received.
+
+  ![[Ripetizioni-1798473515991.webp|547]]
+
+- **Recursive Case $\text{OM}(f)$ with $f > 0$:**
+  1. The commander sends his value to all lieutenants.
+  2. Each lieutenant $i$ receives a value $v_i$ (or `RETREAT`), and in turn acts as commander by executing the algorithm $\text{OM}(f - 1)$ to forward that value to the other $N - 2$ lieutenants.
+  3. For each $i$ and $j$ ($j \neq i$), let $v_j$ be the value Lieutenant $i$ received from Lieutenant $j$ in step (2) (or `RETREAT` if he received no value): Lieutenant $i$ uses the value $\text{majority}(v_1, \dots, v_{N-1})$.
+
+$$
+\begin{aligned}
+&\textbf{Algorithm:} \text{ Oral Message Consensus OM(f)} \\
+&\textbf{System Model:} \text{ Up to } f \text{ Byzantine processes, } N \ge 3f + 1. \\
+& \\
+&\textbf{Function } OM(0): \\
+&\quad 1. \text{ Commander sends value } v \text{ to every lieutenant.} \\
+&\quad 2. \text{ Each lieutenant uses the received value } v \text{ (or default } {Retreat}). \\
+& \\
+&\textbf{Function } OM(f) \text{ where } f > 0: \\
+&\quad 1. \text{ Commander sends value } v \text{ to every lieutenant } i. \\
+&\quad 2. \text{ Let } v_i \text{ be the value received by lieutenant } i \text{ (or } {Retreat}). \\
+&\quad 3. \text{ Lieutenant } i \text{ acts as commander and runs } OM(f-1) \\
+&\quad\quad \text{to broadcast } v_i \text{ to the other } N-2 \text{ lieutenants.} \\
+&\quad 4. \text{ Each lieutenant collects all values and computes:} \\
+&\quad\quad \text{Decision } := \text{majority}(v_1, v_2, \dots, v_{N-1}).
+\end{aligned}
+$$
+
+![[Ripetizioni-1798473561557.webp]]
+
+![[Ripetizioni-1798473565476.webp]]
+
+![[Ripetizioni-1798473571012.webp]]
+
+> [!note] Observations
+> This algorithm is strongly inefficient because the recursion creates a large number of messages. The complexity lies in the fact that a Byzantine process can easily change the content of messages.
