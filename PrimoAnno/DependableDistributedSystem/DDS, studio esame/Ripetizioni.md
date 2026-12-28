@@ -1840,4 +1840,4 @@ So, respect to the previous algorithm, we add some modifies to control the digit
 
 ![[Ripetizioni-1798470183167.webp]]
 
-One phase is not enough, without cryptography, because if one process want to read and receives (0, ⊥) from slow processes and (1, x) from a only node 
+One phase is not enough, without cryptography, because if one process want to read and receives (0, ⊥) from slow processes and (1, x) from a only node, the reader read "(0, ⊥)" is old, (1, x) is 
