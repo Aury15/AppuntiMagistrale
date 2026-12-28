@@ -1940,5 +1940,4 @@ The classic problem models abstract consensus through a military analogy: a comm
 ![[DDS_Byzantine_Generals_3_1.png]]`
 
 Byzantine reliable consensus
-
-Now up to $f$ process can be byzantine
+Up to $f$ process can be byzantine and the number of processes now is $N \geq 3f + 1$   
