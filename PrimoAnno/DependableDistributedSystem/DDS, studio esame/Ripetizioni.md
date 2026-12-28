@@ -1771,4 +1771,4 @@ $$
 
 Regular register with cryptographic assumption
 
-Without the cryptography a byzantine process has complete destructive power: it can invent data out o
+Without the cryptography a byzantine process has complete destructive power: it can invent data out of thin air, alter messages in transit. To prevent a reader from falling for a trick and accepting a false value 
