@@ -1940,4 +1940,7 @@ The classic problem models abstract consensus through a military analogy: a comm
 ![[DDS_Byzantine_Generals_3_1.png]]`
 
 Byzantine reliable consensus
-Up to $f$ process can be byzantine and the number of processes now is $N \geq 3f + 1$   
+Up to $f$ process can be byzantine and the number of processes now is $N \geq 3f + 1$, so we can solve this. We assume that:
+- Every message that is sent is delivered correctly;
+- Message source is known to the receiver;
+- Message omissions can be detected.
