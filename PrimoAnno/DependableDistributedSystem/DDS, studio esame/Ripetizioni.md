@@ -1827,4 +1827,4 @@ $$
 \end{aligned}
 $$
 
-So, respect to the previous algorithm, we add some modifies to control the digital signature: every server saves the triple $(ts, val, \sigma)$, the writer generates the digital signature with its own private key, 
+So, respect to the previous algorithm, we add some modifies to control the digital signature: every server saves the triple $(ts, val, \sigma)$, the writer generates the digital signature with its own private key and then send `[WRITE, wts, v, σ]` to all the server, the quorum is smaller, the read verifies the digital signature of the value:
