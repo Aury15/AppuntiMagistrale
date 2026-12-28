@@ -1921,3 +1921,5 @@ In this case the termination property is weak, we have the finite-write terminat
 
 
 Consensus in presence of byzantine processes
+
+The goal is that every process decides
