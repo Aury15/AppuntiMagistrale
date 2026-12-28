@@ -1770,3 +1770,5 @@ $$
 ![[Ripetizioni-1798454274577.webp]]
 
 Regular register with cryptographic assumption
+
+Without the cr
