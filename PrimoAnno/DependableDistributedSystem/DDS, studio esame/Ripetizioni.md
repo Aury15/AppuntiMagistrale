@@ -1937,3 +1937,5 @@ The classic problem models abstract consensus through a military analogy: a comm
 >[!Warning] Impossibility Result 
 >If generals can only exchange plain text messages, there is no solution that can tolerate traitors unless more than two-thirds of the generals are loyal (i.e., $N \ge 3f + 1$, where $f$ is the maximum number of traitors).
 
+![[DDS_Byzantine_Generals_3_1.png]]`
+
