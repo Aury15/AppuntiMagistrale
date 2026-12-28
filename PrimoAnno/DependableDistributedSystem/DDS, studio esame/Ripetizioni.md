@@ -1773,7 +1773,7 @@ Regular register with cryptographic assumption
 
 Without the cryptography a byzantine process has complete destructive power: it can invent data out of thin air, alter messages in transit. To prevent a reader from falling for a trick and accepting a false value we use the masking quorum (the previous algorithm) but, now, we add the asymmetric cyptograpy. The writer possesses a secret private key, when writing the value uses this key to create a digital signature:
 $$\sigma = \text{sign}(\text{writer}, \dots, \text{WRITE}, \text{timestamp}, \text{value})$$
-The server stores the value with the respective $\sigma$ signature $(ts, val, σ)$. When the reader receives response messages from server, it verifies the digital signature using the writer's public key. If the signature is invalid (a byzantine node attempted to modify the it), the reader discard the message **immediately**. So, thanks to the cryptography, the byzantine process cannot generate valid signature for an invented value and the only thing a byzantine node can do is a replay attack (replay an old legitimate message but it has a past time stamp, so its hotdated and easy to manage). 
+The server stores the value with the respective $\sigma$ signature $(ts, val, σ)$. When the reader receives response messages from server, it verifies the digital signature using the writer's public key. If the signature is invalid (a byzantine node attempted to modify the it), the reader discard the message **immediately**. So, thanks to the cryptography, the byzantine process cannot generate valid signature for an invented value and the only thing a byzantine node can do is a replay attack (replay an old legitimate message but it has a past time stamp, so its old dated and easy to manage). 
 
 $$
 \begin{aligned}
@@ -1826,3 +1826,5 @@ $$
 &\quad\quad \text{trigger } \langle bonrr, ReadReturn \mid v \rangle;
 \end{aligned}
 $$
+
+So, respect to the previous algorithm, we add some mody
