@@ -1950,5 +1950,30 @@ We use the recursive algorithm **Oral Message OM(f)**.
 Oral message algorithm
 
 - **Base Case OM(0):
-- The commander sends his value to each lieutenant.
-2. Each lieutenant uses the received value or a default value (`RETREAT` i.e., ⏊) if nothing is received.**
+1. The commander sends his value to each lieutenant.
+2. Each lieutenant uses the received value or a default value (`RETREAT` i.e., ⏊) if nothing is received. 
+![[Ripetizioni-1798473515991.webp|547]]
+- **Recursive Case OM(f) with $f > 0$:**
+1. The commander sends his value to all lieutenants.
+2. Each lieutenant $i$ receives a value $v_i$ (or `RETREAT`), and in turn acts as commander by executing the algorithm **OM(f-1)** to forward that value to the other $N-2$ lieutenants.
+3. For each i and j (j≠i), let vj be the value Lieutenant i received from Lieutenant j in step (2), or else RETREAT if he received no value: Lieutenant i uses the value **majority** $v_l, ..., v_{N-1})$.
+$$
+\begin{aligned}
+&\textbf{Algorithm:} \text{ Oral Message Consensus OM(f)} \\
+&\textbf{System Model:} \text{ Up to } f \text{ Byzantine processes, } N \ge 3f + 1. \\
+& \\
+&\textbf{Function } OM(0): \\
+&\quad 1. \text{ Commander sends value } v \text{ to every lieutenant.} \\
+&\quad 2. \text{ Each lieutenant uses the received value } v \text{ (or default } {Retreat}). \\
+& \\
+&\textbf{Function } OM(f) \text{ where } f > 0: \\
+&\quad 1. \text{ Commander sends value } v \text{ to every lieutenant } i. \\
+&\quad 2. \text{ Let } v_i \text{ be the value received by lieutenant } i \text{ (or } {Retreat}). \\
+&\quad 3. \text{ Lieutenant } i \text{ acts as commander and runs } OM(f-1) \\
+&\quad\quad \text{to broadcast } v_i \text{ to the other } N-2 \text{ lieutenants.} \\
+&\quad 4. \text{ Each lieutenant collects all values and computes:} \\
+&\quad\quad \text{Decision } := \text{majority}(v_1, v_2, \dots, v_{N-1}).
+\end{aligned}
+$$
+
+![[Ripetizioni-1798473561557.webp]]
