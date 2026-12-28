@@ -1925,4 +1925,7 @@ Consensus in presence of byzantine processes
 The goal is that every process decides the same value v. In presence of byzantine processes we have some properties:
 - **Termination**: every correct process decides on a value;
 - **Integrity**: no correct process decides twice;
-- **Agreement**
+- **Agreement**: two correct processes cannot decide on different values;
+- **Validity**:
+	- **Weak**: 
+	- **Strong**:
