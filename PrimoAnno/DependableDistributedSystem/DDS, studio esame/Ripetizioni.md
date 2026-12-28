@@ -1717,4 +1717,53 @@ We introduce another type of register: safe register. Safe register has two prop
 
 In Byzantine broadcast, a quorum of $\frac{N+f}{2}$ was sufficient (with $N > 3f$). However, for **safe registers** the semantics are stronger: we require that a write be visible to everyone once it finishes. So, to achieve this guarantee, the quorum change, now we need: $\text{Quorum} = \frac{N + 2f}{2} \quad (\text{ i.e. } 3f + 1), \quad \text{with} \quad N > 4f$
 
-![[Ripetizioni-1798453631997.webp]]
+![[Ripetizioni-1798453631997.webp]]$$
+\begin{aligned}
+&\textbf{Algorithm 4.14:} \text{ Byzantine Masking Quorum} \\
+&\textbf{Implements:} \\
+&\quad (1, N)\text{-ByzantineSafeRegister, \textbf{instance } } bonsr, \text{ with writer } w. \\
+&\textbf{Uses:} \\
+&\quad \text{AuthPerfectPointToPointLinks, \textbf{instance } } al. \\
+& \\
+&\textbf{upon event } \langle bonsr, Init \rangle \text{ do} \\
+&\quad (ts, val) := (0, \bot); \\
+&\quad wts := 0; \\
+&\quad acklist := [\bot]^N; \\
+&\quad rid := 0; \\
+&\quad readlist := [\bot]^N; \\
+& \\
+&\textbf{upon event } \langle bonsr, Write \mid v \rangle \text{ do} \\
+&\quad wts := wts + 1; \\
+&\quad acklist := [\bot]^N; \\
+&\quad \textbf{forall } q \in \Pi \text{ do} \\
+&\quad\quad \text{trigger } \langle al, Send \mid q, [{Write}, wts, v] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid p, [{Write}, ts', v'] \rangle \text{ such that } p = w \text{ do} \\
+&\quad \textbf{if } ts' > ts \text{ then} \\
+&\quad\quad (ts, val) := (ts', v'); \\
+&\quad \textbf{trigger } \langle al, Send \mid p, [{Ack}, ts'] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid q, [{Ack}, ts'] \rangle \text{ such that } ts' = wts \text{ do} \\
+&\quad acklist[q] := \text{ACK}; \\
+&\quad \textbf{if } \#(acklist) > \frac{N + 2f}{2} \text{ then} \\
+&\quad\quad acklist := [\bot]^N; \\
+&\quad\quad \text{trigger } \langle bonsr, WriteReturn \rangle; \\
+& \\
+&\textbf{upon event } \langle bonsr, Read \rangle \text{ do} \\
+&\quad rid := rid + 1; \\
+&\quad readlist := [\bot]^N; \\
+&\quad \textbf{forall } q \in \Pi \text{ do} \\
+&\quad\quad \text{trigger } \langle al, Send \mid q, [{Read}, rid] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid p, [{Read}, r] \rangle \text{ do} \\
+&\quad \textbf{trigger } \langle al, Send \mid p, [{Value}, r, ts, val] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid q, [\text{Value}, r, ts', v'] \rangle \text{ such that } r = rid \text{ do} \\
+&\quad readlist[q] := (ts', v'); \\
+&\quad \textbf{if } \#(readlist) > \frac{N + 2f}{2} \text{ do} \\
+&\quad\quad v := \text{byzhighestval}(readlist); \\
+&\quad\quad readlist := [\bot]^N; \\
+&\quad\quad \text{trigger } \langle bonsr, ReadReturn \mid v \rangle;
+\end{aligned}
+$$
+
