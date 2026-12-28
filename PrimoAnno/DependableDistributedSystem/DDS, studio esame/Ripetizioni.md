@@ -1706,4 +1706,8 @@ $$
 
 Registers in presence of byzantine processes
 
-We extend the study of byzantine fault-tolerant registers. We have one writer and N readers with
+We extend the study of byzantine fault-tolerant registers. We have one writer and $n$ readers with $N$ servers (replicas). 
+>[!important] 
+>$N \neq n$
+
+$f$ servers can be byzantine
