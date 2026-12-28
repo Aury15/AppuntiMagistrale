@@ -1845,7 +1845,7 @@ Regular register write implementation without cryptographic assumptions
 One phase is not enough without cryptography: if a reader queries the servers and receives `(0, ⊥)` from slow processes and `(1, x)` from only one node, it cannot decide, `(0, ⊥)` might be stale, while `(1, x)` is newer but could be forged by a single Byzantine server. Therefore, a **two-phase Double-Write** is needed:
 - **Phase 1, pre-write:** the writer sends a pre-warning and waits for $N - f$ confirmations to ensure a majority of processes are alerted to the intention to write.
 - **Phase 2, write:** after the phase 1, it sends the actual write and waits for $N - f$ ACKs before returning WriteReturn. 
-Each server stores two pairs (pre-write, write), in this ways the reader can perform logical "triangulation": if they notice discrepancies, they can unmask which process is lying.
+Each server stores two pairs (pre-write, write), in this ways the reader can perform logical "triangulation": if they notice discrepancies, they can unmask which process is lying. So its like we do two round of the write event.
 ![[Ripetizioni-1798471135248.webp]]
 
 $$
