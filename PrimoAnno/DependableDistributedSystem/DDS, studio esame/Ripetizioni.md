@@ -1943,4 +1943,12 @@ Byzantine reliable consensus
 Up to $f$ process can be byzantine and the number of processes now is $N \geq 3f + 1$, so we can solve this. We assume that:
 - Every message that is sent is delivered correctly;
 - Message source is known to the receiver;
-- Message omissions can be detected.
+- Message omissions can be detected;
+- The default decision for lieutenants is *retreat*.
+We use the recursive algorithm **Oral Message OM(f)**. 
+
+Oral message algorithm
+
+- **Base Case OM(0):
+- The commander sends his value to each lieutenant.
+2. Each lieutenant uses the received value or a default value (`RETREAT` i.e., ⏊) if nothing is received.**
