@@ -1773,4 +1773,56 @@ Regular register with cryptographic assumption
 
 Without the cryptography a byzantine process has complete destructive power: it can invent data out of thin air, alter messages in transit. To prevent a reader from falling for a trick and accepting a false value we use the masking quorum (the previous algorithm) but, now, we add the asymmetric cyptograpy. The writer possesses a secret private key, when writing the value uses this key to create a digital signature:
 $$\sigma = \text{sign}(\text{writer}, \dots, \text{WRITE}, \text{timestamp}, \text{value})$$
-The server stores the value with the respective $\sigma$ signature $(ts, val, σ)$. When the reader receives response messages from server, it verifies the digital signature using the writer's public key. If the signature is invalid (a byzantine node attempted to modify the it), the reader discard the message **immediately**. So, thanks to the cryptography, the byzantine process cannot generate valid signature for an invented value and the only thing a byzantine node can do is a replay attack (replay an old. 
+The server stores the value with the respective $\sigma$ signature $(ts, val, σ)$. When the reader receives response messages from server, it verifies the digital signature using the writer's public key. If the signature is invalid (a byzantine node attempted to modify the it), the reader discard the message **immediately**. So, thanks to the cryptography, the byzantine process cannot generate valid signature for an invented value and the only thing a byzantine node can do is a replay attack (replay an old legitimate message but it has a past time stamp, so its hotdated and easy to manage). 
+
+$$
+\begin{aligned}
+&\textbf{Algorithm 4.15:} \text{ Authenticated-Data Byzantine Quorum} \\
+&\textbf{Implements:} \\
+&\quad (1, N)\text{-ByzantineRegularRegister, \textbf{instance } } bonrr, \text{ with writer } w. \\
+&\textbf{Uses:} \\
+&\quad \text{AuthPerfectPointToPointLinks, \textbf{instance } } al. \\
+& \\
+&\textbf{upon event } \langle bonrr, Init \rangle \text{ do} \\
+&\quad (ts, val, \sigma) := (0, \bot, \bot); \\
+&\quad wts := 0; \\
+&\quad acklist := [\bot]^N; \\
+&\quad rid := 0; \\
+&\quad readlist := [\bot]^N; \\
+& \\
+&\textbf{upon event } \langle bonrr, Write \mid v \rangle \text{ do} \\
+&\quad wts := wts + 1; \\
+&\quad acklist := [\bot]^N; \\
+&\quad \sigma := \text{sign}(self, bonrr \parallel self \parallel {Write} \parallel wts \parallel v); \\
+&\quad \textbf{forall } q \in \Pi \text{ do} \\
+&\quad\quad \text{trigger } \langle al, Send \mid q, [{Write}, wts, v, \sigma] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid p, [{Write}, ts', v', \sigma'] \rangle \text{ such that } p = w \text{ do} \\
+&\quad \textbf{if } ts' > ts \text{ then} \\
+&\quad\quad (ts, val, \sigma) := (ts', v', \sigma'); \\
+&\quad \textbf{trigger } \langle al, Send \mid p, [{Ack}, ts'] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid q, [{Ack}, ts'] \rangle \text{ such that } ts' = wts \text{ do} \\
+&\quad acklist[q] := \text{ACK}; \\
+&\quad \textbf{if } \#(acklist) > \frac{N + f}{2} \text{ then} \\
+&\quad\quad acklist := [\bot]^N; \\
+&\quad\quad \text{trigger } \langle bonrr, WriteReturn \rangle; \\
+& \\
+&\textbf{upon event } \langle bonrr, Read \rangle \text{ do} \\
+&\quad rid := rid + 1; \\
+&\quad readlist := [\bot]^N; \\
+&\quad \textbf{forall } q \in \Pi \text{ do} \\
+&\quad\quad \text{trigger } \langle al, Send \mid q, [{Read}, rid] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid p, [{Read}, r] \rangle \text{ do} \\
+&\quad \textbf{trigger } \langle al, Send \mid p, [{Value}, r, ts, val, \sigma] \rangle; \\
+& \\
+&\textbf{upon event } \langle al, Deliver \mid q, [{Value}, r, ts', v', \sigma'] \rangle \text{ such that } r = rid \text{ do} \\
+&\quad \textbf{if } \text{verifysig}(q, bonrr \parallel w \parallel {Write} \parallel ts' \parallel v' \parallel \sigma') \text{ then} \\
+&\quad\quad readlist[q] := (ts', v'); \\
+&\quad \textbf{if } \#(readlist) > \frac{N + f}{2} \text{ then} \\
+&\quad\quad v := \text{highestval}(readlist); \\
+&\quad\quad readlist := [\bot]^N; \\
+&\quad\quad \text{trigger } \langle bonrr, ReadReturn \mid v \rangle;
+\end{aligned}
+$$
