@@ -1711,4 +1711,5 @@ We extend the study of byzantine fault-tolerant registers. We have one writer an
 >$N \neq n$
 
 Up to $f$ servers can be byzantine, clients (readers and writer) can crash but can not be byzantine. They use $apl$ links. 
-We introduce another type of register 
+We introduce another type of register: safe register. Safe register has two properties:
+- **BONS**
