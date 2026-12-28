@@ -1705,3 +1705,5 @@ $$
 ## Ripetizione giorno 13
 
 Registers in presence of byzantine processes
+
+We extend the study of byzantine fault-tolerant registers. We have one writer and N readers with
