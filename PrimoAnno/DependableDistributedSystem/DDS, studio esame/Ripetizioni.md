@@ -1700,6 +1700,7 @@ $$
 \end{aligned}
 $$
 
+![[DDS_Alg3_18_BRB_example.png]]
 
 ## Ripetizione giorno 13
 
