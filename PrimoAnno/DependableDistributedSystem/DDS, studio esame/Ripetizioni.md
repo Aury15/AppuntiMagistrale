@@ -1773,3 +1773,4 @@ Regular register with cryptographic assumption
 
 Without the cryptography a byzantine process has complete destructive power: it can invent data out of thin air, alter messages in transit. To prevent a reader from falling for a trick and accepting a false value we use the masking quorum (the previous algorithm) but, now, we add the asymmetric cyptograpy. The writer possesses a secret private key, when writing the value uses this key to create a digital signature:
 $$\sigma = \text{sign}(\text{writer}, \dots, \text{WRITE}, \text{timestamp}, \text{value})$$
+The server saves 
