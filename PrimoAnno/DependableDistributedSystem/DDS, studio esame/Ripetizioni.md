@@ -1704,3 +1704,4 @@ $$
 
 ## Ripetizione giorno 13
 
+Registers in presence of byzantine processes
