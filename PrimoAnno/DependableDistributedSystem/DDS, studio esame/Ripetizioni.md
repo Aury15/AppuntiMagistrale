@@ -1841,4 +1841,4 @@ So, respect to the previous algorithm, we add some modifies to control the digit
 ![[Ripetizioni-1798470183167.webp]]
 
 One phase is not enough without cryptography: if a reader queries the servers and receives `(0, ⊥)` from slow processes and `(1, x)` from only one node, it cannot decide, `(0, ⊥)` might be stale, while `(1, x)` is newer but could be forged by a single Byzantine server. Therefore, a **two-phase Double-Write** is needed:
-- 
+- **Phase 1, pre-write:** the writer sends a pre-warning and waits for $N - f$ confirmations to ensure a majority of processes are   
