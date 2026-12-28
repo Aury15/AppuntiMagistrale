@@ -1710,4 +1710,5 @@ We extend the study of byzantine fault-tolerant registers. We have one writer an
 >[!important] 
 >$N \neq n$
 
-$f$ servers can be byzantine
+$f$ servers can be byzantine, clients (readers and writer) can crash but can not be byzantine. They use $apl$ links. 
+We introduce another type of register 
