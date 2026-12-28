@@ -1837,3 +1837,4 @@ So, respect to the previous algorithm, we add some modifies to control the digit
 
 >[!warning]
 >👺 A Byzantine process is prevented from returning an arbitrary timestamp and value in the VALUE message, although it may include a signed value with an outdated timestamp.
+ 
