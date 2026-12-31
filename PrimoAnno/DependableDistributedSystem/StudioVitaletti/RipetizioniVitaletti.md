@@ -1,1 +1,1 @@
-A system is an entity that interacts with other entities
+A system is an entity that interacts with other entities. The dependability is the ability of the system to deliver a service that can justifiably trusted, so its the ability to avoid failures that are more frequent 
