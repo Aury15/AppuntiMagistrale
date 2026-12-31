@@ -1,0 +1,1 @@
+A system is an entity that interacts with other entities
