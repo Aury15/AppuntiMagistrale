@@ -20,6 +20,12 @@ tags:
 5. [[#5. Overview on Capacity Planning (Lecture 22A)]]
 6. [[#6. Modeling the Workload of a System (Lecture 22B)]]
 7. [[#7. Building a Performance Model 1 — Operational Laws and Queueing Theory (Lecture 23)]]
+8. [[#8. Smart Contracts in Solidity]]
+9. [[#9. Zero-Knowledge Proofs (ZKP) & ZK-SNARKs]]
+10. [[#10. From Web2.0 to Web3.0]]
+11. [[#11. Dependability Evaluation & Chaos Engineering (Lecture 24)]]
+12. [[#12. Building a Performance Model 2 — Simulation (Lecture 25)]]
+13. [[#13. Impact of Distributed Computing & Grassroots Systems]]
 
 ---
 
@@ -1257,5 +1263,510 @@ $$N = \sum_i N_i, \qquad R = \sum_i R'_i$$
 Finally, just like workload models, the **performance model** undergoes **validation and calibration** against real system measurements until its predictions match reality within acceptable tolerances.
 
 ![[DDS_DEP4_62_perf_validation.png]]
+
+---
+
+# 8. Smart Contracts in Solidity
+
+*(Based on `4.1 Smart Contracts in Solidity.pdf`)*
+
+## 8.1 Development Environment & Core Solidity Constructs
+- **Remix IDE**: browser-based IDE for writing, compiling, deploying, and debugging Solidity smart contracts; can be connected to a local filesystem via **`remixd`** (`remixd -s <shared-folder> --remix-ide https://remix.ethereum.org`).
+- **Ether & Payment Modifiers**:
+  - `payable`: required on functions (or addresses) that receive ETH.
+  - `msg.sender`: address of the immediate caller (EOA or another contract).
+  - `msg.value`: amount of Wei sent with the call.
+  - `require(condition, "reason")` / `revert()`: validates preconditions; if false, reverts all state changes and refunds remaining gas.
+- **Data Structures**:
+  - `mapping(KeyType => ValueType)`: hash-table-like key-value storage (not iterable; uninitialized keys return default zero values).
+  - `struct`: custom composite data type grouping related fields.
+- **Events (`event` / `emit`)**:
+  - Logged in the **transaction receipt logs** (not in contract state storage), making them significantly cheaper than `storage` variables and easy for off-chain frontends/indexers to listen to.
+
+---
+
+## 8.2 `SimpleWallet`: `receive()` vs `fallback()`
+When a contract receives Ether or a call that does not match any declared function signature, Solidity dispatches it between two special functions:
+
+```mermaid
+flowchart TD
+    Call["Incoming Call to Contract"] --> Data{"Is msg.data empty?"}
+    Data -- "Yes (empty calldata)" --> HasReceive{"Is receive() defined?"}
+    HasReceive -- "Yes" --> ExecReceive["Execute receive() external payable"]
+    HasReceive -- "No" --> ExecFallback1["Execute fallback() (must be payable if msg.value > 0)"]
+    Data -- "No (non-empty calldata)" --> Match{"Matches a function signature?"}
+    Match -- "Yes" --> ExecFunc["Execute matching function"]
+    Match -- "No" --> ExecFallback2["Execute fallback()"]
+```
+
+- **`receive() external payable`**: triggered **only** on plain Ether transfers with **empty `msg.data`**.
+- **`fallback() external [payable]`**: triggered when `msg.data` does not match any function, or when `msg.data` is empty and no `receive()` exists.
+
+---
+
+## 8.3 Gas Optimization & Visibility
+Because every EVM opcode and storage slot costs gas:
+1. **Structs vs. Sub-Contracts**: storing data in a `struct` inside a mapping is roughly **$3\times$ cheaper in gas** than deploying a `new Contract()` per record.
+2. **Data Locations**:
+   - `storage`: persistent on-chain state (most expensive).
+   - `memory`: temporary per-call RAM (much cheaper; mutable).
+   - `calldata`: read-only input buffer for `external` function arguments (cheapest — avoids copying).
+3. **Function Visibility**:
+   - `public`: callable both externally and internally.
+   - `external`: callable only from outside (or via `this.f()`); can use `calldata` directly, saving gas.
+   - `internal`: callable only within the contract and derived contracts.
+   - `private`: callable only within the defining contract (note: **on-chain state is still publicly readable** by inspecting blockchain storage!).
+
+---
+
+## 8.4 Tokens, Fungibility & Stablecoins
+> [!definition] Fungibility
+> - **Fungible Token**: every unit is interchangeable and identical in value/properties (e.g., ETH, EUR, ERC-20 tokens).
+> - **Non-Fungible Token (NFT)**: each token has a unique `tokenId` and distinct identity/provenance (e.g., ERC-721).
+
+- **Stablecoins (Fiat-Backed 1:1 Peg)**: maintain a 1:1 peg with an off-chain reserve (e.g., USD) by controlling `totalSupply` through authorized **`mint()`** (when fiat is deposited) and **`burn()`** (when fiat is redeemed).
+
+---
+
+## 8.5 The 2016 DAO Hack & Reentrancy Vulnerability
+In 2016, **The DAO** lost ~3.6M ETH due to a **Reentrancy** vulnerability (leading to the Ethereum / Ethereum Classic hard fork).
+
+### How Reentrancy Works
+If a victim contract (`EtherStore`) sends ETH **before** updating the caller's balance, an attacker contract's `fallback()` / `receive()` immediately calls `withdraw()` again while the stored balance is still non-zero:
+
+```mermaid
+sequenceDiagram
+    participant A as Attacker Contract
+    participant V as EtherStore (Victim)
+    A->>V: deposit() (1 ETH)
+    A->>V: withdraw()
+    V->>A: call{value: 1 ETH}("")  (BEFORE updating balances[A] = 0!)
+    Note over A: fallback() / receive() triggered
+    A->>V: withdraw() (re-enters!)
+    V->>A: call{value: 1 ETH}("")  (balances[A] is STILL 1 ETH!)
+    Note over A,V: Loop repeats until EtherStore is drained
+```
+
+```solidity
+// VULNERABLE PATTERN
+function withdraw() public {
+    uint bal = balances[msg.sender];
+    require(bal > 0);
+    (bool sent, ) = msg.sender.call{value: bal}(""); // External call FIRST!
+    require(sent, "Failed to send Ether");
+    balances[msg.sender] = 0;                        // State update TOO LATE!
+}
+```
+
+> [!important] Defense: Checks–Effects–Interactions Pattern (+ ReentrancyGuard)
+> 1. **Checks**: validate conditions (`require(bal > 0)`).
+> 2. **Effects**: update internal state **first** (`balances[msg.sender] = 0`).
+> 3. **Interactions**: perform external calls **last** (`msg.sender.call{value: bal}("")`).
+>
+> Alternatively (or in addition), use OpenZeppelin's **`ReentrancyGuard`** (`nonReentrant` mutex modifier).
+
+---
+
+## 8.6 Token Standards & OpenZeppelin: ERC-20 & ERC-721
+Using audited libraries like **OpenZeppelin** prevents common security bugs and ensures ecosystem interoperability.
+
+| Standard | Type | Key Characteristics |
+| :--- | :--- | :--- |
+| **ERC-20** | Fungible Token | Standard interface (`totalSupply`, `balanceOf`, `transfer`, `approve`, `transferFrom`). Solidity has **no floating-point numbers**, so fractional amounts are represented using an integer **`decimals`** factor (typically $18$, so $1\text{ token} = 10^{18}\text{ base units}$). |
+| **ERC-721** | Non-Fungible Token (NFT) | Each token has a unique `tokenId` mapped to an `owner` address and a `tokenURI` pointing to metadata. |
+
+### NFTs: On-Chain vs. Off-Chain Storage & IPFS
+- **Why metadata/media are NOT stored on-chain**: storing data in Ethereum storage costs roughly **~640,000 gas per KB**, making images/videos prohibitively expensive.
+- **Standard Architecture**:
+  - **On-chain**: ownership mapping (`tokenId -> owner`) and `tokenURI`.
+  - **Off-chain**: JSON metadata and media files hosted on **IPFS** (InterPlanetary File System).
+- **Location-Based vs. Content-Based Addressing**:
+  - HTTP URLs use *location-based addressing* (content at a URL can change or disappear).
+  - IPFS uses **content-based addressing** (CID = cryptographic hash of the file), guaranteeing immutability and integrity of the referenced asset.
+- **Copying vs. Ownership**: anyone can copy the image file or even deploy a clone contract pointing to the same IPFS URI, **but cannot forge on-chain ownership** in the original authoritative smart contract.
+
+---
+
+## 8.7 Classic Smart Contract Patterns: Voting & Sealed-Bid Auction
+- **Voting Contract**:
+  - Uses `bytes32` for proposal names (more gas-efficient than `string`).
+  - Supports **vote delegation** (`delegate(address to)`), accumulating `weight` onto the delegate's vote while preventing delegation loops.
+- **Sealed-Bid Auction (Commit–Reveal)**:
+  - Because all Ethereum transactions are public, submitting plain bids allows competitors to outbid by 1 Wei.
+  - **Commit Phase**: bidders submit a blinded commitment `keccak256(abi.encodePacked(value, fake, secret))` alongside a deposit.
+  - **Reveal Phase**: bidders reveal `(value, fake, secret)` so the contract verifies the hash and determines the highest valid bid.
+
+---
+
+# 9. Zero-Knowledge Proofs (ZKP) & ZK-SNARKs
+
+*(Based on `5  ZKP.pdf`)*
+
+## 9.1 Core Concepts & Arithmetic Circuits
+A **Zero-Knowledge Proof (ZKP)** lets a **Prover ($P$)** convince a **Verifier ($V$)** that a statement is true **without revealing the secret witness ($w$)** that makes it true.
+
+- **Public statement ($x$)**: known to both $P$ and $V$ (e.g., the layout of Ali Baba's cave, or the *Where's Waldo* image).
+- **Secret witness ($w$)**: known only to $P$ (e.g., the secret key opening the cave door, or Waldo's coordinates).
+- **Arithmetic Circuit $C(x, w)$**: computation expressed as additions and multiplications over a finite field $\mathbb{F}_p$, such that:
+  $$C(x, w) = 0 \iff w \text{ is a valid witness for } x$$
+
+### Interactive vs. Non-Interactive Argument Systems
+- **Interactive ZKP** (e.g., Ali Baba's cave): requires multiple back-and-forth challenge–response rounds between $P$ and $V$ (probability of cheating drops as $2^{-k}$ after $k$ rounds).
+- **Non-Interactive Preprocessing Argument System**: a single proof $\pi$ is sent from $P$ to $V$ and can be verified publicly by anyone (ideal for blockchains!).
+
+---
+
+## 9.2 SNARK: Succinct Non-Interactive ARgument of Knowledge
+A **succinct preprocessing argument system** is a triple of algorithms $(S, P, V)$:
+
+```mermaid
+flowchart LR
+    C["Circuit C(x,w)"] --> S["Setup S(C)"]
+    S -->|"Proving key S_P"| P["Prover P(S_P, x, w)"]
+    S -->|"Verification key S_V"| V["Verifier V(S_V, x, pi)"]
+    XW["Public x + Secret w"] --> P
+    P -->|"Short proof pi"| V
+    X["Public x"] --> V
+    V --> Out["Accept / Reject"]
+```
+
+1. **Setup $S(C) \to (S_P, S_V)$**: produces public parameters — proving key $S_P$ and a **short summary** $S_V$ of $C$ (so $V$ does not even need to read all of $C$).
+2. **Prover $P(S_P, x, w) \to \pi$**: outputs a **succinct proof** of size:
+   $$|\pi| = O(\log |C|,\; \lambda)$$
+   where $\lambda$ is the security parameter.
+3. **Verifier $V(S_V, x, \pi) \to \{\text{Accept}, \text{Reject}\}$**: verifies fast, in time:
+   $$\text{time}(V) = O(|x|,\; \log |C|,\; \lambda)$$
+   *(at least linear in $|x|$ because $V$ must read the public input $x$, but sublinear/logarithmic in circuit size $|C|$).*
+
+> [!definition] The Three Requirements of a ZK-SNARK
+> 1. **Completeness**: if $P$ is honest and knows $w$ with $C(x,w) = 0$, then $V$ always accepts:
+>    $$\forall x, w:\; C(x,w) = 0 \implies \Pr[V(S_V, x, \pi) = \text{accept}] = 1$$
+> 2. **Knowledge Soundness**: if $V$ accepts, then $P$ genuinely "knows" a valid $w$ such that $C(x,w) = 0$. A cheating prover $P^*$ without $w$ succeeds only with **negligible** probability.
+> 3. **Zero-Knowledge**: the tuple $(C, S_P, S_V, x, \pi)$ reveals **nothing** about the secret witness $w$.
+
+---
+
+## 9.3 Types of Preprocessing (Setup) & Proof Systems Comparison
+The setup $S(C, r) \to (S_P, S_V)$ falls into three categories:
+1. **Trusted Setup per Circuit**: uses secret randomness $r$ ("toxic waste") specific to $C$. If $r$ is not destroyed, anyone knowing $r$ can **forge false proofs**. Mitigated via **MPC (Multi-Party Computation) ceremonies**: as long as **at least one** participant is honest and destroys their share, the setup is secure.
+2. **Trusted but Universal (Updatable) Setup**: secret $r$ is **independent of $C$** (one ceremony works for all circuits up to a given size).
+3. **Transparent Setup**: $S(C)$ uses **no secret data at all** (no trusted setup required).
+
+| Proof System | Proof Size $|\pi|$ | Size of $S_P$ (beyond $C$) | Verifier Time | Trusted Setup? |
+| :--- | :--- | :--- | :--- | :--- |
+| **Groth16** | ~200 Bytes, $O_\lambda(1)$ | $O_\lambda(|C|)$ | ~3 ms, $O_\lambda(1)$ | Yes / per circuit |
+| **Plonk / Marlin** | ~400 Bytes, $O_\lambda(1)$ | $O_\lambda(|C|)$ | ~6 ms, $O_\lambda(1)$ | Yes / universal |
+| **Bulletproofs** | ~1.5 KB, $O_\lambda(\log |C|)$ | $O_\lambda(1)$ | ~1.5 ms, $O_\lambda(|C|)$ | No (transparent) |
+| **STARK** | ~80 KB, $O_\lambda(\log^2 |C|)$ | $O_\lambda(1)$ | ~10 ms, $O_\lambda(\log |C|)$ | No (transparent) |
+| **DARK** | ~10 KB, $O_\lambda(\log |C|)$ | $O_\lambda(1)$ | $O_\lambda(\log |C|)$ | No (transparent) |
+
+---
+
+## 9.4 Cryptographic Commitments & SNARK-Friendly Hashing
+### Commitment Schemes
+A prover $P$ commits to a secret $sn$ in two phases:
+- **Commit Phase**: $P$ picks random $r$ and sends $c = \text{COMM}(sn, r)$ to $V$.
+- **Open Phase**: $P$ reveals $(sn, r)$ so $V$ checks $\text{verify}(c, r, sn) \in \{T, F\}$.
+
+Two required properties:
+- **Hiding**: $V$ learns nothing about $sn$ (or $r$) from $c$ during the commit phase.
+- **Binding**: $P$ cannot open a different pair $(sn', r') \neq (sn, r)$ such that $\text{verify}(c, r', sn') = T$.
+
+### SNARK-Friendly Hashes & On-Chain Constraints
+- **Poseidon vs. SHA-256**: standard bitwise hashes like SHA-256 require tens of thousands of arithmetic constraints in **Circom**, whereas **Poseidon** is designed natively over prime fields and needs orders of magnitude fewer constraints.
+- **EIP-170 (24 KB Contract Size Limit)**: in **Groth16**, the verification key $S_V$ grows linearly with the number of public inputs; large public inputs can exceed Ethereum's 24 KB deployed bytecode limit unless inputs are hashed/compressed first.
+
+---
+
+## 9.5 Oracles, zkVMs & Real-World Applications
+- **TLSNotary**: allows a prover to prove that specific data came from a genuine HTTPS/TLS web session (acting as a privacy-preserving decentralized oracle) without revealing private fields.
+- **zkVM (e.g., RISC Zero)**: proves arbitrary Rust/RISC-V program execution inside a ZK virtual machine; the program binary is identified by a cryptographic **`ImageID`**, eliminating the need to hand-craft arithmetic circuits.
+- **Proof of Provenance for Edited Photos (C2PA + ZKP)**:
+  - Cameras sign original photos (C2PA standard); a journalist can prove an edited photo (e.g., cropped/blurred) derives validly from the signed original without revealing the unedited image.
+  - **Image Tiling**: hashing an entire high-resolution photo inside a SNARK exceeds laptop memory/time; splitting the image into **tiles** and proving per-tile hashes/edits makes client-side proving practical.
+- **NFT for Confidential Assets & Fair Exchange**:
+  - Selling a confidential digital asset on-chain faces the **fair exchange problem** (buyer wants to verify the decrypted asset before paying; seller won't reveal it before being paid).
+  - Solved by combining **ZK proofs** (proving the encrypted file matches the advertised commitment) with a **Diffie–Hellman-based dispute resolution** mechanism inside a smart contract.
+
+---
+
+# 10. From Web2.0 to Web3.0
+
+*(Based on `8 WEB3.pdf`)*
+
+## 10.1 Web2.0 vs. Web3.0 Architecture
+```mermaid
+flowchart LR
+    subgraph Web2["Web2.0 (Centralized)"]
+        B2["Browser / Frontend"] --> S2["Centralized Backend Server"] --> DB2["Centralized Database"]
+    end
+    subgraph Web3["Web3.0 (Decentralized)"]
+        B3["dApp Frontend (HTML/JS + Web3.js)"] --> W3["Wallet (MetaMask)"]
+        W3 -->|"Signed TX / RPC (HTTP, WS, IPC)"| N3["Ethereum / EVM Node"]
+        N3 --> SC3["Smart Contracts & Blockchain State"]
+        B3 -->|"GraphQL Queries"| G3["The Graph (Indexed Subgraphs)"]
+        SC3 -.->|"Events / Logs"| G3
+    end
+```
+
+- **Web2.0**: client browsers talk to centralized application servers and private databases; users rely on platform operators for identity, data custody, and trust.
+- **Web3.0**: decentralized applications (**dApps**) pair a standard frontend with **Smart Contracts** deployed on a blockchain; users control their own cryptographic identity and keys via a **wallet**.
+
+---
+
+## 10.2 Interacting with the Blockchain: `Web3.js`, Wallets & Testnets
+- **`Web3.js`**: JavaScript library enabling frontend web apps (or Node.js backends) to communicate with Ethereum/EVM nodes over **HTTP, WebSocket, or IPC** using JSON-RPC (reading contract state via `call()`, submitting state-changing transactions via `send()`, listening to events).
+- **Wallets (e.g., MetaMask)**: browser extension injecting a Web3 provider (`window.ethereum`), managing private keys locally, prompting the user to sign transactions, and connecting to networks (mainnet or **testnets** such as Sepolia / Rootstock funded via **faucets**).
+- **Local Development Workflow**:
+  1. Write & deploy smart contract via **Remix** (connected locally via `remixd`), obtaining the **Contract Address** and **ABI** (Application Binary Interface).
+  2. Serve the frontend (`index.html` + `Web3.js`) via a local HTTP server (e.g., `python3 -m http.server`).
+  3. Connect MetaMask to the frontend to invoke contract methods directly from the browser.
+
+---
+
+## 10.3 Querying Blockchain Data: The Graph
+Reading complex historical or aggregated data directly from smart contract storage/logs via RPC is slow and impractical.
+- **The Graph**: a decentralized **indexing protocol** for blockchain data.
+- Developers define a **Subgraph** specifying which smart contracts and **events** to index; off-chain indexers process blockchain logs and expose fast, structured **GraphQL APIs** to dApp frontends.
+
+---
+
+# 11. Dependability Evaluation & Chaos Engineering (Lecture 24)
+
+*(Based on `DEP5. DDS-Lecture24-DEPENDABILITY EVALUATION.pdf`)*
+
+## 11.1 Dependability Recalls, Redundancy & Diversity
+- **Cost of Downtime**: at hyperscale (e.g., Google-scale clusters with thousands of machines, disks, and racks), hardware/network/power failures are **normal daily events**, not rare exceptions.
+- **Four Types of Redundancy** (to achieve Fault Tolerance):
+  1. **Hardware redundancy**: duplicate physical components (e.g., multiple servers, RAID disks).
+  2. **Software redundancy**: multiple independent software versions (e.g., N-version programming).
+  3. **Information redundancy**: extra bits for error detection/correction (parity, CRC, ECC).
+  4. **Time redundancy**: re-executing operations / retransmitting messages upon transient faults.
+- **Diversity vs. Redundancy**: identical replicas share identical vulnerabilities (common-mode failures). **Diversity** (different OS, implementations, cloud regions) improves **security** and **robustness** against correlated or malicious faults.
+- **Evaluation Approaches**: **Experimental** (measurement/testing on real systems) vs. **Analytical** (probabilistic/mathematical modeling).
+
+---
+
+## 11.2 Reliability $R(t)$, Failure Function $Q(t)$ & Failure Rate $\lambda(t)$
+
+> [!definition] Reliability vs. Availability
+> - **Reliability $R(t)$**: conditional probability that the system performs correctly **throughout the entire interval $[t_0, t]$** (zero failures in $[t_0, t]$), given it was working at $t_0$.
+> - **Point Availability $A(t)$**: probability that the system is operating correctly **at the instant $t$** (failures may have occurred before $t$, as long as they were repaired by $t$).
+
+### Failure Rate & MTTF
+- **MTTF (Mean Time To Failure, $\theta$)**: expected operational time before the occurrence of the first failure.
+- **Failure Rate ($\lambda$)**:
+  $$\lambda = \frac{\text{Number of Failures}}{\text{Total Operating Time}}, \qquad \text{MTTF} = \theta = \frac{1}{\lambda}$$
+
+> [!example] Failure Rate Calculation (Slide Example)
+> $20$ independent replicas operate over $1{,}000\text{ hours}$. Six fail at $550, 480, 680, 790, 860, 620\text{ h}$; the remaining $14$ survive all $1{,}000\text{ h}$:
+> $$\lambda = \frac{6}{550 + 480 + 680 + 790 + 860 + 620 + (14 \times 1000)} = \frac{6}{17{,}980} = 0.000334\text{ failures/hour}$$
+
+### Hardware vs. Software Failure Rate Curves
+- **Hardware — Bathtub Curve**:
+  1. **Early ("infant mortality") region**: high initial failure rate that drops rapidly as defective units fail.
+  2. **Useful life region**: approximately **constant failure rate** $\lambda(t) \approx \lambda$.
+  3. **Wear-out region**: failure rate rises sharply due to physical aging.
+- **Software Failure Rate over Lifetime**:
+  - Starts high during **test/debug**, decreases as bugs are fixed, spikes temporarily at each **upgrade/release** (new bugs introduced), and flattens toward **obsolescence** (no physical wear-out).
+
+### Failure Function $Q(t)$ & Reliability Function $R(t)$
+- **Failure Function $Q(t)$**: CDF giving the probability that a component fails for the first time in $(0, t)$:
+  $$Q(0) = 0, \qquad 0 \le Q(t) \le Q(t + \Delta t) \text{ for } \Delta t \ge 0, \qquad \lim_{t \to +\infty} Q(t) = 1$$
+- **Reliability Function $R(t)$**: probability that the component functions correctly throughout $(0, t)$:
+  $$R(t) = 1 - Q(t) = \exp\!\left[-\int_0^t \lambda(\tau)\,d\tau\right]$$
+- **Constant Failure Rate ($\lambda(t) = \lambda$)**:
+  $$R(t) = e^{-\lambda t}, \qquad \text{MTTF} = \frac{1}{\lambda}$$
+  *(When $\lambda(t)$ is not constant, reliability is commonly modeled using the **Weibull distribution**.)*
+
+---
+
+## 11.3 Repairable Systems & Steady-State Availability
+For **repairable systems**, we track both failure and repair events (assuming independent failures and repairs):
+- **MTBF (Mean Time Between Failures)**: expected operational time before a new failure ($\lambda = 1/\text{MTBF}$).
+- **MTTR (Mean Time To Repair)**: average time to repair or replace a faulty component ($\mu = 1/\text{MTTR}$).
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    Up --> Down : failure rate λ = 1/MTBF
+    Down --> Up : repair rate μ = 1/MTTR
+```
+
+### Steady-State Availability $A(\infty)$ via Markov Chain
+With transition matrix $P = \begin{bmatrix} 1 - \lambda & \lambda \\ \mu & 1 - \mu \end{bmatrix}$ and stationary distribution $\pi = (\pi_U, \pi_D)$ satisfying $\pi = \pi P$ and $\pi_U + \pi_D = 1$:
+- Balance equation: $\lambda \cdot \pi_U = \mu \cdot \pi_D$
+- Solving with normalization gives:
+  $$\pi_U = \frac{\mu}{\lambda + \mu}, \qquad \pi_D = \frac{\lambda}{\lambda + \mu}$$
+- Substituting $\lambda = 1/\text{MTBF}$ and $\mu = 1/\text{MTTR}$ yields **Steady-State Availability**:
+  $$A = A(\infty) = \lim_{t \to \infty} A(t) = \pi_U = \frac{\text{MTBF}}{\text{MTBF} + \text{MTTR}}$$
+
+---
+
+## 11.4 Combinatorial Evaluation: Serial, Parallel & Hybrid (M-out-of-N)
+
+Assuming independent component failures:
+
+```mermaid
+flowchart LR
+    subgraph Serial["Serial (all K must work)"]
+        S1["C1"] --> S2["C2"] --> S3["Ck"]
+    end
+    subgraph Parallel["Parallel (at least 1 works)"]
+        Pin(( )) --> P1["C1"] --> Pout(( ))
+        Pin --> P2["C2"] --> Pout
+        Pin --> P3["Ck"] --> Pout
+    end
+```
+
+1. **Serial Interconnection** (system works iff **all** $K$ components work):
+   $$A_{\text{serial}} = \prod_{i=1}^{K} A_i, \qquad R(t) = \prod_{i=1}^{K} R_i(t)$$
+2. **Parallel Interconnection** (system works if **at least one** of $K$ components works):
+   $$A_{\text{parallel}} = 1 - \prod_{i=1}^{K} (1 - A_i), \qquad R(t) = 1 - \prod_{i=1}^{K} (1 - R_i(t))$$
+3. **Hybrid $M$-out-of-$N$ Interconnection** (system works iff **at least $M$** of $N$ identical components work, i.e., at most $K = N - M$ fail):
+   $$A = \sum_{i=0}^{K} \binom{N}{i} A_C^{N-i} (1 - A_C)^i, \qquad R(t) = \sum_{i=0}^{K} \binom{N}{i} R_C^{N-i}(t)\,(1 - R_C(t))^i$$
+
+> [!tip] Key Architectural Rule: Component-Level vs. System-Level Replication
+> Given $4$ serial components with $A_i = 0.9$ (single chain availability $A_s = 0.9^4 = 0.6561$):
+> - **Parallel chains (system-level replication)**: $A_{d1} = 1 - (1 - A_s)^2 = \mathbf{0.8817}$
+> - **Replicated components in series (component-level replication)**: each pair has $A_{id} = 1 - (1 - 0.9)^2 = 0.99$, so $A_{d2} = 0.99^4 = \mathbf{0.9606}$
+>
+> **Component-level replication always yields higher availability** than replicating the whole chain!
+
+### SLA — Classes of Availability ("The Nines")
+| Availability Class | Availability | Unavailable (min/year) | System Type |
+| :---: | :---: | :---: | :--- |
+| 1 | $90.0\%$ | $52{,}560$ | Unmanaged |
+| 2 | $99.0\%$ | $5{,}256$ | Managed |
+| 3 | $99.9\%$ | $526$ | Well-Managed |
+| 4 | $99.99\%$ | $52.6$ | Fault-Tolerant |
+| 5 | $99.999\%$ | $5.3$ | Highly Available |
+| 6 | $99.9999\%$ | $0.53$ | Very Highly Available |
+| 7 | $99.99999\%$ | $0.0053$ | Ultra Available |
+
+### Standby Techniques & Performability
+- **Hot-Standby**: a **working** replica running continuously, ready to take over immediately.
+- **Cold-Standby**: a replica that must be booted/started after a failure and becomes ready after a warm-up delay.
+- **Performability**: an **aggregated measure combining availability and performance** across degraded states:
+  1. Identify all operational/degraded states of the system with respect to possible faults.
+  2. Compute the steady-state probability of each state.
+  3. Compute the performance metric (e.g., throughput) in each state.
+  4. Aggregate (weighted sum of performance $\times$ state probability).
+
+> [!example] Worked Example (Components A, B$\times$2, C — Target $A \ge 98\%$)
+> A service requires A (1 instance), B (2 instances, at least 1 up), and C (1 instance) in series.
+> - $\lambda_A = 0.2\text{/day},\; \text{MTTR}_A = 2\text{ h} \implies \mu_A = 12\text{/day} \implies A_{\text{single}} = \frac{12}{0.2 + 12} = 0.9836$ ($98.36\%$)
+> - $\lambda_B = 0.5\text{/day},\; \text{MTTR}_B = 3\text{ h} \implies \mu_B = 8\text{/day} \implies B_{\text{inst}} = \frac{8}{0.5 + 8} = 0.9412$ ($94.12\%$)
+>   - Two B instances in parallel: $B_{\text{sys}} = 1 - (1 - B_{\text{inst}})^2 = 0.9965$ ($99.65\%$)
+> - $\lambda_C = 0.3\text{/day},\; \text{MTTR}_C = 1.5\text{ h} \implies \mu_C = 16\text{/day} \implies C_{\text{single}} = \frac{16}{0.3 + 16} = 0.9816$ ($98.16\%$)
+> - **Total service availability**:
+>   $$A_{\text{service}} = A_{\text{single}} \cdot B_{\text{sys}} \cdot C_{\text{single}} = 0.9836 \times 0.9965 \times 0.9816 \approx \mathbf{96.22\%} < 98\%$$
+> - Adding one extra instance of **C** (the lowest single-component availability) raises $C_{\text{sys}} = 1 - (1 - 0.9816)^2 = 0.9997$, yielding $A_{\text{service}} \approx 0.9836 \times 0.9965 \times 0.9997 \approx \mathbf{98.0\%}$ (meets the $98\%$ target!).
+
+---
+
+## 11.5 Extra Material: Chaos Engineering
+> [!definition] Chaos Engineering
+> The discipline of **experimenting on a distributed system** in order to build confidence in the system's capability to **withstand turbulent conditions in production** (pioneered by Netflix with **Chaos Monkey** and **Chaos Kong**).
+
+- **Experimentation vs. Testing**: *testing* verifies known expected assertions (pass/fail); *chaos experimentation* uncovers **unknown systemic weaknesses** in complex distributed architectures.
+- **The 5 Principles of Chaos Engineering**:
+  1. **Build a Hypothesis around Steady-State Behavior**: measure normal system output (throughput, latency, error rate) rather than internal attributes.
+  2. **Vary Real-World Events**: inject realistic faults (server crashes, network partitions, latency spikes, region outages).
+  3. **Run Experiments in Production**: staging environments never fully replicate real production traffic and state.
+  4. **Automate Experiments to Run Continuously**: systems evolve constantly; manual one-off tests quickly go stale.
+  5. **Minimize Blast Radius**: strictly bound the impact on real users (cautionary tale: the **Chernobyl** disaster was a poorly contained production safety test!).
+- **Related Practices**: **Google DiRT** (Disaster Recovery Testing) and **Security Chaos Engineering** (e.g., **ChaoSlingr** — injecting security misconfigurations to verify detection and containment).
+
+---
+
+# 12. Building a Performance Model 2 — Simulation (Lecture 25)
+
+*(Based on `DEP6. DDS-Lecture25-BUILDING A PERFORMANCE MODEL 2 – SIMULATION.pdf`)*
+
+## 12.1 Why Simulation & Taxonomy of Models
+When a distributed system violates the simplifying assumptions of analytical queueing models (e.g., non-exponential arrivals/service, complex routing, protocol timeouts, dynamic failures), we build a **simulation model**.
+
+- **System Types**:
+  - **Discrete**: state variables change instantaneously at separate points in time (e.g., number of jobs in a queue).
+  - **Continuous**: state variables change continuously over time (e.g., aircraft flight dynamics).
+  - **Hybrid**: combines discrete and continuous dynamics.
+- **Simulation Model Classification**:
+  1. **Static vs. Dynamic**: represents a system at a single instant (e.g., Monte Carlo) vs. evolving over time.
+  2. **Deterministic vs. Stochastic**: contains no random components vs. driven by random input distributions.
+  3. **Continuous vs. Discrete-Event**: state evolves continuously vs. jumps at discrete event timestamps.
+
+---
+
+## 12.2 Discrete-Event Simulation (DES) & Time Advance
+In **Discrete-Event Simulation (DES)**, the system state changes only at discrete epochs when **events** occur.
+
+### Time-Advance Mechanisms
+- **Next-Event Time Advance** *(standard in DES)*: the simulation clock jumps directly from the current event time to the timestamp of the **next most imminent event** in the event list (skipping idle periods).
+- **Fixed-Increment Time Advance**: the clock advances in fixed steps $\Delta t$, processing all events that fell within $(t, t + \Delta t]$ (simpler, but introduces timing inaccuracy and wastes steps when nothing happens).
+
+### The 10 Components of a DES Program
+1. **System State**: variables describing the system at time $t$.
+2. **Simulation Clock**: variable holding the current simulated time.
+3. **Event List**: priority queue containing the next scheduled timestamp for each event type.
+4. **Statistical Counters**: variables accumulating performance statistics.
+5. **Initialization Routine**: sets clock $= 0$, initializes state, counters, and schedules initial events.
+6. **Timing Routine**: pops the next imminent event from the event list and advances the clock.
+7. **Event Routine(s)**: updates system state, updates counters, and schedules future events for a specific event type.
+8. **Library Routines**: random variate generators (exponential, uniform, etc.).
+9. **Report Generator**: computes and prints final performance estimates when the simulation terminates.
+10. **Main Program**: orchestrates initialization, the timing/event loop, and termination.
+
+```mermaid
+flowchart TD
+    Init["1. Initialization Routine (clock = 0, initial events)"] --> Timing["2. Timing Routine (pop next event, advance clock)"]
+    Timing --> Event["3. Event Routine (update state, counters, schedule new events)"]
+    Event --> Done{"Simulation Over?"}
+    Done -- "No" --> Timing
+    Done -- "Yes" --> Report["4. Report Generator (output metrics)"]
+```
+
+---
+
+## 12.3 Single-Server Queueing System Example
+Consider a single-server FIFO queue with interarrival times $A_i$ and service times $S_i$, stopping when $n = 6$ customers have completed their delay in queue:
+- **Events**: *Arrival* (if server idle, start service and schedule Departure; else enqueue) and *Departure* (if queue non-empty, dequeue next customer, record delay, schedule next Departure; else set server idle).
+- **Key Output Metrics**:
+  1. **Expected average delay in queue**: $\hat{d}(n) = \dfrac{\sum_{i=1}^{n} D_i}{n}$
+  2. **Time-average number in queue**: $\hat{q}(n) = \dfrac{\int_0^{T(n)} Q(t)\,dt}{T(n)}$
+  3. **Server utilization**: $\hat{u}(n) = \dfrac{\int_0^{T(n)} B(t)\,dt}{T(n)}$ (where $B(t) \in \{0, 1\}$ indicates server busy/idle).
+
+---
+
+## 12.4 Simulation Tools & Dependability Study Methodology
+| Tool | Language / Paradigm | Key Features & Use Cases |
+| :--- | :--- | :--- |
+| **SimPy** | Python (process-based DES) | Processes written as Python **generators** (`yield env.timeout(...)`); built-in `Environment` and `Resource` primitives for queues/locks. |
+| **OMNeT++** | C++ + `.ned` / `.ini` / `.msg` | Modular component-based network simulator. Topology defined in **`.ned`**, parameters in **`.ini`**, messages in **`.msg`**, behavior in C++ **`cSimpleModule`** (`initialize()`, `handleMessage()`, `finish()`). Rich ecosystem: **INET** (TCP/IP, wireless) and **OverSim** (P2P overlays). |
+| **QUANTAS** | C++ | Quantitative analysis simulator tailored for distributed algorithms and blockchains. |
+| **SimGrid** | C++ / Python | Scalable simulation of large-scale distributed systems (grids, clouds, P2P, HPC). |
+
+### Three-Phase Dependability Study Methodology
+1. **Theoretical Evaluation**: analytical modeling (probability, queueing theory, bounds).
+2. **Experiments**:
+   - *Qualitative / Large-Scale*: **simulation** (exploring scale, fault scenarios, parameter sweeps).
+   - *Quantitative / Realistic*: **real deployment** (Docker containers, cloud testbeds) to measure true CPU/network/OS overheads.
+3. **Validation & Forecasting**: cross-validate theoretical, simulated, and measured results to forecast dependability under future workloads.
+
+---
+
+# 13. Impact of Distributed Computing & Grassroots Systems
+
+*(Based on `Impact of Distributed Computing.pdf` — DISC 2026 Panel Notes)*
+
+- **Theory vs. Practice**:
+  - Foundational theory (e.g., **Byzantine Agreement**, **Paxos** in 1988) often took decades to achieve widespread engineering adoption—frequently requiring simpler, implementation-friendly reformulations (e.g., **Raft** in 2013) or new killer applications (blockchains, cloud consensus).
+- **Cross-Disciplinary Impact**: distributed computing concepts increasingly intersect with **mathematics**, **quantum computing**, and **biology** (e.g., biological swarms and cellular consensus).
+- **AI & Distributed Computing**:
+  - **Formal specifications** serve as rigorous artifacts guiding and constraining AI-generated distributed protocols.
+  - AI acts as both a **library/assistant** for engineering complex systems and a **verifier**, while classical **impossibility results** (FLP, CAP, $n \ge 3f + 1$) remain hard mathematical boundaries AI cannot bypass.
+- **Grassroots Distributed Systems**:
+  - **Permissionless, autonomous, independently deployed** platforms (e.g., running directly on users' smartphones or decentralized multi-agent networks) that operate **without any central servers or global authorities**, enabling bottom-up digital sovereignty and resilient local-to-global coordination.
+
 
 
