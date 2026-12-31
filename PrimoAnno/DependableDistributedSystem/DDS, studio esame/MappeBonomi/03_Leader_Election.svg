@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+    <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.10"/>
+  </filter>
+</defs>
+<rect width="1600" height="900" fill="#f8fafc"/>
+<style>
+  .title { font: 700 22px "Segoe UI", Arial, sans-serif; fill: #ffffff; }
+  .subtitle { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #dbeafe; }
+  .btitle { font: 700 15px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+  .bitem { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #334155; }
+  .footer { font: 400 11px "Segoe UI", Arial, sans-serif; fill: #94a3b8; }
+</style>
+<path d="M 800 450 C 542.5 450, 542.5 210.0, 285.0 210.0" fill="none" stroke="#16a34a" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 542.5 450, 542.5 627.5, 285.0 627.5" fill="none" stroke="#0d9488" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 1057.5 450, 1057.5 227.5, 1315.0 227.5" fill="none" stroke="#ea580c" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 1057.5 450, 1057.5 635.0, 1315.0 635.0" fill="none" stroke="#9333ea" stroke-width="3" stroke-opacity="0.7"/>
+<g filter="url(#shadow)"><rect x="60" y="140" width="450" height="140" rx="12" ry="12" fill="#ffffff" stroke="#16a34a" stroke-width="2"/><rect x="60" y="140" width="450" height="34" rx="12" ry="12" fill="#dcfce7"/><rect x="60" y="160" width="450" height="14" fill="#dcfce7"/><line x1="60" y1="174" x2="510" y2="174" stroke="#16a34a" stroke-width="1.5"/><text x="74" y="162" class="btitle">GOAL &amp; MOTIVATION</text>
+<text x="74" y="198" class="bitem">• Avoid monitoring the state of every node</text>
+<text x="74" y="220" class="bitem">• Elect one coordinator (leader) instead</text>
+<text x="74" y="242" class="bitem">• Guarantees at least one process is known alive</text>
+</g>
+<g filter="url(#shadow)"><rect x="60" y="540" width="450" height="175" rx="12" ry="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/><rect x="60" y="540" width="450" height="34" rx="12" ry="12" fill="#ccfbf1"/><rect x="60" y="560" width="450" height="14" fill="#ccfbf1"/><line x1="60" y1="574" x2="510" y2="574" stroke="#0d9488" stroke-width="1.5"/><text x="74" y="562" class="btitle">COMPARISON</text>
+<text x="74" y="598" class="bitem">• Monarchical (Alg 2.8): uses P, volatile memory,</text>
+<text x="74" y="620" class="bitem">•   no recovery (crash-stop)</text>
+<text x="74" y="642" class="bitem">• Elect Lower Epoch (Alg 2.9): uses fll + timers,</text>
+<text x="74" y="664" class="bitem">•   requires stable storage, handles recovery</text>
+</g>
+<g filter="url(#shadow)"><rect x="1090" y="140" width="450" height="175" rx="12" ry="12" fill="#ffffff" stroke="#ea580c" stroke-width="2"/><rect x="1090" y="140" width="450" height="34" rx="12" ry="12" fill="#ffedd5"/><rect x="1090" y="160" width="450" height="14" fill="#ffedd5"/><line x1="1090" y1="174" x2="1540" y2="174" stroke="#ea580c" stroke-width="1.5"/><text x="1104" y="162" class="btitle">MONARCHICAL (Alg. 2.8)</text>
+<text x="1104" y="198" class="bitem">• Uses: Perfect Failure Detector (P)</text>
+<text x="1104" y="220" class="bitem">• Eventual Detection: valid process eventually elected</text>
+<text x="1104" y="242" class="bitem">• Accuracy: all previous leaders have surely failed</text>
+<text x="1104" y="264" class="bitem">• Volatile memory only (no recovery)</text>
+</g>
+<g filter="url(#shadow)"><rect x="1090" y="540" width="450" height="190" rx="12" ry="12" fill="#ffffff" stroke="#9333ea" stroke-width="2"/><rect x="1090" y="540" width="450" height="34" rx="12" ry="12" fill="#f3e8ff"/><rect x="1090" y="560" width="450" height="14" fill="#f3e8ff"/><line x1="1090" y1="574" x2="1540" y2="574" stroke="#9333ea" stroke-width="1.5"/><text x="1104" y="562" class="btitle">EVENTUAL LEADER (Ω)</text>
+<text x="1104" y="598" class="bitem">• Model: Async / partially synchronous (P impossible)</text>
+<text x="1104" y="620" class="bitem">• Elects a 'trusted' leader (may change over time)</text>
+<text x="1104" y="642" class="bitem">• Alg 2.9: Elect Lower Epoch</text>
+<text x="1104" y="664" class="bitem">• Uses Fair-Loss Links (fll) + timers + stable storage</text>
+<text x="1104" y="686" class="bitem">• Penalizes flapping nodes by incrementing epoch</text>
+</g>
+<g filter="url(#shadow)"><rect x="645.0" y="390.0" width="310" height="120" rx="18" ry="18" fill="#1e3a8a" stroke="#0f172a" stroke-width="2"/><text x="800" y="442" text-anchor="middle" class="title">LEADER ELECTION</text><text x="800" y="468" text-anchor="middle" class="subtitle">Elect one coordinator / leader process</text></g>
+<text x="1576" y="882" text-anchor="end" class="footer">Dependable Distributed Systems — Mind Map</text>
+</svg>

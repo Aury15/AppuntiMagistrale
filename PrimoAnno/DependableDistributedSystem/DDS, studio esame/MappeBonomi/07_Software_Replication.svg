@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+    <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.10"/>
+  </filter>
+</defs>
+<rect width="1600" height="900" fill="#f8fafc"/>
+<style>
+  .title { font: 700 22px "Segoe UI", Arial, sans-serif; fill: #ffffff; }
+  .subtitle { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #dbeafe; }
+  .btitle { font: 700 15px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+  .bitem { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #334155; }
+  .footer { font: 400 11px "Segoe UI", Arial, sans-serif; fill: #94a3b8; }
+</style>
+<path d="M 800 450 C 541.25 450, 541.25 200.0, 282.5 200.0" fill="none" stroke="#16a34a" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 541.25 450, 541.25 635.0, 282.5 635.0" fill="none" stroke="#dc2626" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 1058.75 450, 1058.75 207.5, 1317.5 207.5" fill="none" stroke="#ea580c" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 1058.75 450, 1058.75 632.5, 1317.5 632.5" fill="none" stroke="#9333ea" stroke-width="3" stroke-opacity="0.7"/>
+<g filter="url(#shadow)"><rect x="55" y="120" width="455" height="160" rx="12" ry="12" fill="#ffffff" stroke="#16a34a" stroke-width="2"/><rect x="55" y="120" width="455" height="34" rx="12" ry="12" fill="#dcfce7"/><rect x="55" y="140" width="455" height="14" fill="#dcfce7"/><line x1="55" y1="154" x2="510" y2="154" stroke="#16a34a" stroke-width="1.5"/><text x="69" y="142" class="btitle">REPLICATION GOALS</text>
+<text x="69" y="178" class="bitem">• Fault tolerance: survive replica crashes</text>
+<text x="69" y="200" class="bitem">• High availability: serve requests continuously</text>
+<text x="69" y="222" class="bitem">• Performance / load balancing across replicas</text>
+</g>
+<g filter="url(#shadow)"><rect x="55" y="545" width="455" height="180" rx="12" ry="12" fill="#ffffff" stroke="#dc2626" stroke-width="2"/><rect x="55" y="545" width="455" height="34" rx="12" ry="12" fill="#fee2e2"/><rect x="55" y="565" width="455" height="14" fill="#fee2e2"/><line x1="55" y1="579" x2="510" y2="579" stroke="#dc2626" stroke-width="1.5"/><text x="69" y="567" class="btitle">CONSISTENCY CRITERIA</text>
+<text x="69" y="603" class="bitem">• Linearizability (strongest): appears atomic</text>
+<text x="69" y="625" class="bitem">•   and respects real-time invocation order</text>
+<text x="69" y="647" class="bitem">• Sequential consistency: single global order</text>
+<text x="69" y="669" class="bitem">•   respecting each client's program order</text>
+</g>
+<g filter="url(#shadow)"><rect x="1090" y="120" width="455" height="175" rx="12" ry="12" fill="#ffffff" stroke="#ea580c" stroke-width="2"/><rect x="1090" y="120" width="455" height="34" rx="12" ry="12" fill="#ffedd5"/><rect x="1090" y="140" width="455" height="14" fill="#ffedd5"/><line x1="1090" y1="154" x2="1545" y2="154" stroke="#ea580c" stroke-width="1.5"/><text x="1104" y="142" class="btitle">ACTIVE REPLICATION (SMR)</text>
+<text x="1104" y="178" class="bitem">• All replicas execute every request</text>
+<text x="1104" y="200" class="bitem">• Requires deterministic state machine</text>
+<text x="1104" y="222" class="bitem">• Uses Total Order (Atomic) Broadcast</text>
+<text x="1104" y="244" class="bitem">• Fast failover (no waiting for primary)</text>
+</g>
+<g filter="url(#shadow)"><rect x="1090" y="545" width="455" height="175" rx="12" ry="12" fill="#ffffff" stroke="#9333ea" stroke-width="2"/><rect x="1090" y="545" width="455" height="34" rx="12" ry="12" fill="#f3e8ff"/><rect x="1090" y="565" width="455" height="14" fill="#f3e8ff"/><line x1="1090" y1="579" x2="1545" y2="579" stroke="#9333ea" stroke-width="1.5"/><text x="1104" y="567" class="btitle">PASSIVE (PRIMARY-BACKUP)</text>
+<text x="1104" y="603" class="bitem">• One Primary executes requests &amp; updates state</text>
+<text x="1104" y="625" class="bitem">• Sends state updates to Backups</text>
+<text x="1104" y="647" class="bitem">• Works with non-deterministic operations</text>
+<text x="1104" y="669" class="bitem">• Failover requires electing a new primary</text>
+</g>
+<g filter="url(#shadow)"><rect x="645.0" y="390.0" width="310" height="120" rx="18" ry="18" fill="#1e3a8a" stroke="#0f172a" stroke-width="2"/><text x="800" y="442" text-anchor="middle" class="title">SOFTWARE REPLICATION</text><text x="800" y="468" text-anchor="middle" class="subtitle">Consistency &amp; replication techniques</text></g>
+<text x="1576" y="882" text-anchor="end" class="footer">Dependable Distributed Systems — Mind Map</text>
+</svg>

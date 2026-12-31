@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+    <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.10"/>
+  </filter>
+</defs>
+<rect width="1600" height="900" fill="#f8fafc"/>
+<style>
+  .title { font: 700 22px "Segoe UI", Arial, sans-serif; fill: #ffffff; }
+  .subtitle { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #dbeafe; }
+  .btitle { font: 700 15px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+  .bitem { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #334155; }
+  .footer { font: 400 11px "Segoe UI", Arial, sans-serif; fill: #94a3b8; }
+</style>
+<path d="M 800 450 C 541.25 450, 541.25 212.5, 282.5 212.5" fill="none" stroke="#16a34a" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 541.25 450, 541.25 627.5, 282.5 627.5" fill="none" stroke="#0d9488" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 1058.75 450, 1058.75 217.5, 1317.5 217.5" fill="none" stroke="#ea580c" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 1058.75 450, 1058.75 635.0, 1317.5 635.0" fill="none" stroke="#9333ea" stroke-width="3" stroke-opacity="0.7"/>
+<g filter="url(#shadow)"><rect x="55" y="130" width="455" height="165" rx="12" ry="12" fill="#ffffff" stroke="#16a34a" stroke-width="2"/><rect x="55" y="130" width="455" height="34" rx="12" ry="12" fill="#dcfce7"/><rect x="55" y="150" width="455" height="14" fill="#dcfce7"/><line x1="55" y1="164" x2="510" y2="164" stroke="#16a34a" stroke-width="1.5"/><text x="69" y="152" class="btitle">FIFO BROADCAST</text>
+<text x="69" y="188" class="bitem">• Same sender: if p sends m₁ then m₂,</text>
+<text x="69" y="210" class="bitem">•   m₁ is delivered before m₂ everywhere</text>
+<text x="69" y="232" class="bitem">• Uses per-sender sequence numbers (lsn)</text>
+<text x="69" y="254" class="bitem">• Does NOT order messages from different senders</text>
+</g>
+<g filter="url(#shadow)"><rect x="55" y="545" width="455" height="165" rx="12" ry="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/><rect x="55" y="545" width="455" height="34" rx="12" ry="12" fill="#ccfbf1"/><rect x="55" y="565" width="455" height="14" fill="#ccfbf1"/><line x1="55" y1="579" x2="510" y2="579" stroke="#0d9488" stroke-width="1.5"/><text x="69" y="567" class="btitle">ORDERING HIERARCHY</text>
+<text x="69" y="603" class="bitem">• Best-Effort → Reliable (RB) → Uniform (URB)</text>
+<text x="69" y="625" class="bitem">• FIFO: per-sender order</text>
+<text x="69" y="647" class="bitem">• Causal: respects happened-before (→)</text>
+<text x="69" y="669" class="bitem">• Total Order (Atomic): same global order</text>
+</g>
+<g filter="url(#shadow)"><rect x="1090" y="130" width="455" height="175" rx="12" ry="12" fill="#ffffff" stroke="#ea580c" stroke-width="2"/><rect x="1090" y="130" width="455" height="34" rx="12" ry="12" fill="#ffedd5"/><rect x="1090" y="150" width="455" height="14" fill="#ffedd5"/><line x1="1090" y1="164" x2="1545" y2="164" stroke="#ea580c" stroke-width="1.5"/><text x="1104" y="152" class="btitle">CAUSAL ORDER BROADCAST</text>
+<text x="1104" y="188" class="bitem">• If m₁ causally precedes m₂ (m₁ → m₂),</text>
+<text x="1104" y="210" class="bitem">•   every process delivers m₁ before m₂</text>
+<text x="1104" y="232" class="bitem">• Implemented with Vector Clocks (VC)</text>
+<text x="1104" y="254" class="bitem">• Wait until VC condition holds before delivery</text>
+</g>
+<g filter="url(#shadow)"><rect x="1090" y="545" width="455" height="180" rx="12" ry="12" fill="#ffffff" stroke="#9333ea" stroke-width="2"/><rect x="1090" y="545" width="455" height="34" rx="12" ry="12" fill="#f3e8ff"/><rect x="1090" y="565" width="455" height="14" fill="#f3e8ff"/><line x1="1090" y1="579" x2="1545" y2="579" stroke="#9333ea" stroke-width="1.5"/><text x="1104" y="567" class="btitle">TOTAL ORDER (ATOMIC) BC</text>
+<text x="1104" y="603" class="bitem">• All correct processes deliver all messages</text>
+<text x="1104" y="625" class="bitem">•   in the EXACT same global order</text>
+<text x="1104" y="647" class="bitem">• Equivalent to Consensus (in strength)</text>
+<text x="1104" y="669" class="bitem">• Core building block for State Machine Replication</text>
+</g>
+<g filter="url(#shadow)"><rect x="645.0" y="390.0" width="310" height="120" rx="18" ry="18" fill="#1e3a8a" stroke="#0f172a" stroke-width="2"/><text x="800" y="442" text-anchor="middle" class="title">ORDERED COMMUNICATION</text><text x="800" y="468" text-anchor="middle" class="subtitle">FIFO, Causal &amp; Total Order Broadcast</text></g>
+<text x="1576" y="882" text-anchor="end" class="footer">Dependable Distributed Systems — Mind Map</text>
+</svg>

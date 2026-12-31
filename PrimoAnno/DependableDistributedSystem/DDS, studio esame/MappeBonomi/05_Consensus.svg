@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+    <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.10"/>
+  </filter>
+</defs>
+<rect width="1600" height="900" fill="#f8fafc"/>
+<style>
+  .title { font: 700 22px "Segoe UI", Arial, sans-serif; fill: #ffffff; }
+  .subtitle { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #dbeafe; }
+  .btitle { font: 700 15px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+  .bitem { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #334155; }
+  .footer { font: 400 11px "Segoe UI", Arial, sans-serif; fill: #94a3b8; }
+</style>
+<path d="M 800 450 C 542.5 450, 542.5 195.0, 285.0 195.0" fill="none" stroke="#16a34a" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 542.5 450, 542.5 632.5, 285.0 632.5" fill="none" stroke="#0d9488" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 1057.5 450, 1057.5 195.0, 1315.0 195.0" fill="none" stroke="#ea580c" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 1057.5 450, 1057.5 627.5, 1315.0 627.5" fill="none" stroke="#dc2626" stroke-width="3" stroke-opacity="0.7"/>
+<g filter="url(#shadow)"><rect x="55" y="95" width="460" height="200" rx="12" ry="12" fill="#ffffff" stroke="#16a34a" stroke-width="2"/><rect x="55" y="95" width="460" height="34" rx="12" ry="12" fill="#dcfce7"/><rect x="55" y="115" width="460" height="14" fill="#dcfce7"/><line x1="55" y1="129" x2="515" y2="129" stroke="#16a34a" stroke-width="1.5"/><text x="69" y="117" class="btitle">PROPERTIES &amp; FLP</text>
+<text x="69" y="153" class="bitem">• Termination: every correct process decides</text>
+<text x="69" y="175" class="bitem">• Validity: decided value was proposed by someone</text>
+<text x="69" y="197" class="bitem">• Integrity: no process decides twice</text>
+<text x="69" y="219" class="bitem">• Agreement / Uniform Agreement: same decision</text>
+<text x="69" y="241" class="bitem">• FLP: impossible deterministically in async with 1 crash</text>
+</g>
+<g filter="url(#shadow)"><rect x="55" y="545" width="460" height="175" rx="12" ry="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/><rect x="55" y="545" width="460" height="34" rx="12" ry="12" fill="#ccfbf1"/><rect x="55" y="565" width="460" height="14" fill="#ccfbf1"/><line x1="55" y1="579" x2="515" y2="579" stroke="#0d9488" stroke-width="1.5"/><text x="69" y="567" class="btitle">FLOODING CONSENSUS</text>
+<text x="69" y="603" class="bitem">• Synchronous rounds + Perfect FD (P)</text>
+<text x="69" y="625" class="bitem">• Exchanges proposals via BEB in each round</text>
+<text x="69" y="647" class="bitem">• Decides when no new crashes occur (same view)</text>
+<text x="69" y="669" class="bitem">• Flooding Uniform: waits for all N rounds</text>
+</g>
+<g filter="url(#shadow)"><rect x="1085" y="95" width="460" height="200" rx="12" ry="12" fill="#ffffff" stroke="#ea580c" stroke-width="2"/><rect x="1085" y="95" width="460" height="34" rx="12" ry="12" fill="#ffedd5"/><rect x="1085" y="115" width="460" height="14" fill="#ffedd5"/><line x1="1085" y1="129" x2="1545" y2="129" stroke="#ea580c" stroke-width="1.5"/><text x="1099" y="117" class="btitle">PAXOS (SINGLE-DECREE)</text>
+<text x="1099" y="153" class="bitem">• Roles: Proposers, Acceptors, Learners</text>
+<text x="1099" y="175" class="bitem">• Phase 1 (Prepare / Promise): pick highest ballot</text>
+<text x="1099" y="197" class="bitem">• Phase 2 (Accept / Accepted): majority quorum</text>
+<text x="1099" y="219" class="bitem">• Safety: ALWAYS guaranteed (even async)</text>
+<text x="1099" y="241" class="bitem">• Liveness: requires eventual leader (Ω)</text>
+</g>
+<g filter="url(#shadow)"><rect x="1085" y="545" width="460" height="165" rx="12" ry="12" fill="#ffffff" stroke="#dc2626" stroke-width="2"/><rect x="1085" y="545" width="460" height="34" rx="12" ry="12" fill="#fee2e2"/><rect x="1085" y="565" width="460" height="14" fill="#fee2e2"/><line x1="1085" y1="579" x2="1545" y2="579" stroke="#dc2626" stroke-width="1.5"/><text x="1099" y="567" class="btitle">KEY REQUIREMENTS</text>
+<text x="1099" y="603" class="bitem">• Crash-stop async consensus needs majority N &gt; 2f</text>
+<text x="1099" y="625" class="bitem">• Wait-free/partial synchrony overcomes FLP</text>
+<text x="1099" y="647" class="bitem">• Uniformity prevents faulty nodes from</text>
+<text x="1099" y="669" class="bitem">•   deciding differently before crashing</text>
+</g>
+<g filter="url(#shadow)"><rect x="645.0" y="390.0" width="310" height="120" rx="18" ry="18" fill="#1e3a8a" stroke="#0f172a" stroke-width="2"/><text x="800" y="442" text-anchor="middle" class="title">CONSENSUS</text><text x="800" y="468" text-anchor="middle" class="subtitle">Agreement on a single value</text></g>
+<text x="1576" y="882" text-anchor="end" class="footer">Dependable Distributed Systems — Mind Map</text>
+</svg>

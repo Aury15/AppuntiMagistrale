@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+    <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.10"/>
+  </filter>
+</defs>
+<rect width="1600" height="900" fill="#f8fafc"/>
+<style>
+  .title { font: 700 22px "Segoe UI", Arial, sans-serif; fill: #ffffff; }
+  .subtitle { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #dbeafe; }
+  .btitle { font: 700 15px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+  .bitem { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #334155; }
+  .footer { font: 400 11px "Segoe UI", Arial, sans-serif; fill: #94a3b8; }
+</style>
+<path d="M 800 450 C 542.5 450, 542.5 197.5, 285.0 197.5" fill="none" stroke="#dc2626" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 542.5 450, 542.5 632.5, 285.0 632.5" fill="none" stroke="#0d9488" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 1057.5 450, 1057.5 202.5, 1315.0 202.5" fill="none" stroke="#ea580c" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 1057.5 450, 1057.5 632.5, 1315.0 632.5" fill="none" stroke="#9333ea" stroke-width="3" stroke-opacity="0.7"/>
+<g filter="url(#shadow)"><rect x="55" y="110" width="460" height="175" rx="12" ry="12" fill="#ffffff" stroke="#dc2626" stroke-width="2"/><rect x="55" y="110" width="460" height="34" rx="12" ry="12" fill="#fee2e2"/><rect x="55" y="130" width="460" height="14" fill="#fee2e2"/><line x1="55" y1="144" x2="515" y2="144" stroke="#dc2626" stroke-width="1.5"/><text x="69" y="132" class="btitle">BYZANTINE MODEL</text>
+<text x="69" y="168" class="bitem">• Faulty nodes may lie, omit, or equivocate</text>
+<text x="69" y="190" class="bitem">• Typically requires N &gt; 3f processes (N ≥ 3f + 1)</text>
+<text x="69" y="212" class="bitem">• Authenticated Perfect Links (signatures / MACs)</text>
+<text x="69" y="234" class="bitem">•   prevent forgery and impersonation</text>
+</g>
+<g filter="url(#shadow)"><rect x="55" y="545" width="460" height="175" rx="12" ry="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/><rect x="55" y="545" width="460" height="34" rx="12" ry="12" fill="#ccfbf1"/><rect x="55" y="565" width="460" height="14" fill="#ccfbf1"/><line x1="55" y1="579" x2="515" y2="579" stroke="#0d9488" stroke-width="1.5"/><text x="69" y="567" class="btitle">BYZANTINE REGISTERS</text>
+<text x="69" y="603" class="bitem">• Byzantine (1,N)-Safe &amp; Regular Registers</text>
+<text x="69" y="625" class="bitem">• Uses signed writes + Byzantine quorums</text>
+<text x="69" y="647" class="bitem">• Quorum intersection contains ≥ 1 correct node</text>
+</g>
+<g filter="url(#shadow)"><rect x="1085" y="110" width="460" height="185" rx="12" ry="12" fill="#ffffff" stroke="#ea580c" stroke-width="2"/><rect x="1085" y="110" width="460" height="34" rx="12" ry="12" fill="#ffedd5"/><rect x="1085" y="130" width="460" height="14" fill="#ffedd5"/><line x1="1085" y1="144" x2="1545" y2="144" stroke="#ea580c" stroke-width="1.5"/><text x="1099" y="132" class="btitle">BCB &amp; BRB</text>
+<text x="1099" y="168" class="bitem">• Byzantine Consistent Broadcast (BCB):</text>
+<text x="1099" y="190" class="bitem">•   no equivocation (echo phase, &gt; (N+f)/2)</text>
+<text x="1099" y="212" class="bitem">• Byzantine Reliable Broadcast (BRB):</text>
+<text x="1099" y="234" class="bitem">•   adds agreement via ECHO + READY phases</text>
+</g>
+<g filter="url(#shadow)"><rect x="1085" y="545" width="460" height="175" rx="12" ry="12" fill="#ffffff" stroke="#9333ea" stroke-width="2"/><rect x="1085" y="545" width="460" height="34" rx="12" ry="12" fill="#f3e8ff"/><rect x="1085" y="565" width="460" height="14" fill="#f3e8ff"/><line x1="1085" y1="579" x2="1545" y2="579" stroke="#9333ea" stroke-width="1.5"/><text x="1099" y="567" class="btitle">BYZANTINE CONSENSUS</text>
+<text x="1099" y="603" class="bitem">• All correct nodes decide the same valid value</text>
+<text x="1099" y="625" class="bitem">• Requires N &gt; 3f (and auth/signatures)</text>
+<text x="1099" y="647" class="bitem">• Core foundation for permissioned blockchains</text>
+</g>
+<g filter="url(#shadow)"><rect x="645.0" y="390.0" width="310" height="120" rx="18" ry="18" fill="#1e3a8a" stroke="#0f172a" stroke-width="2"/><text x="800" y="442" text-anchor="middle" class="title">BYZANTINE FAULT TOLERANCE</text><text x="800" y="468" text-anchor="middle" class="subtitle">Tolerating arbitrary &amp; malicious processes</text></g>
+<text x="1576" y="882" text-anchor="end" class="footer">Dependable Distributed Systems — Mind Map</text>
+</svg>

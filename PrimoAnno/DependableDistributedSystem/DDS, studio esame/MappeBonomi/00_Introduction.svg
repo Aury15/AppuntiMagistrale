@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+    <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.10"/>
+  </filter>
+</defs>
+<rect width="1600" height="900" fill="#f8fafc"/>
+<style>
+  .title { font: 700 22px "Segoe UI", Arial, sans-serif; fill: #ffffff; }
+  .subtitle { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #dbeafe; }
+  .btitle { font: 700 15px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+  .bitem { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #334155; }
+  .footer { font: 400 11px "Segoe UI", Arial, sans-serif; fill: #94a3b8; }
+</style>
+<path d="M 800 450 C 542.5 450, 542.5 192.5, 285.0 192.5" fill="none" stroke="#16a34a" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 542.5 450, 542.5 637.5, 285.0 637.5" fill="none" stroke="#dc2626" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 1057.5 450, 1057.5 187.5, 1315.0 187.5" fill="none" stroke="#ea580c" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 1057.5 450, 1057.5 637.5, 1315.0 637.5" fill="none" stroke="#9333ea" stroke-width="3" stroke-opacity="0.7"/>
+<g filter="url(#shadow)"><rect x="55" y="95" width="460" height="195" rx="12" ry="12" fill="#ffffff" stroke="#16a34a" stroke-width="2"/><rect x="55" y="95" width="460" height="34" rx="12" ry="12" fill="#dcfce7"/><rect x="55" y="115" width="460" height="14" fill="#dcfce7"/><line x1="55" y1="129" x2="515" y2="129" stroke="#16a34a" stroke-width="1.5"/><text x="69" y="117" class="btitle">DEPENDABILITY PROPERTIES</text>
+<text x="69" y="153" class="bitem">• Availability: always ready to serve</text>
+<text x="69" y="175" class="bitem">• Safety: no catastrophic consequences</text>
+<text x="69" y="197" class="bitem">• Reliability &amp; Integrity: correct, unaltered service</text>
+<text x="69" y="219" class="bitem">• Maintainability: easy to modify and repair</text>
+<text x="69" y="241" class="bitem">• Robustness: works despite changing environment</text>
+</g>
+<g filter="url(#shadow)"><rect x="55" y="545" width="460" height="185" rx="12" ry="12" fill="#ffffff" stroke="#dc2626" stroke-width="2"/><rect x="55" y="545" width="460" height="34" rx="12" ry="12" fill="#fee2e2"/><rect x="55" y="565" width="460" height="14" fill="#fee2e2"/><line x1="55" y1="579" x2="515" y2="579" stroke="#dc2626" stroke-width="1.5"/><text x="69" y="567" class="btitle">FAILURE MODELS</text>
+<text x="69" y="603" class="bitem">• Crash-stop: node halts permanently</text>
+<text x="69" y="625" class="bitem">• Crash-recovery: halts and may restart</text>
+<text x="69" y="647" class="bitem">• Omission: fails to send/receive messages</text>
+<text x="69" y="669" class="bitem">• Timing: violates delay bounds</text>
+<text x="69" y="691" class="bitem">• Byzantine (arbitrary): malicious or buggy behavior</text>
+</g>
+<g filter="url(#shadow)"><rect x="1085" y="95" width="460" height="185" rx="12" ry="12" fill="#ffffff" stroke="#ea580c" stroke-width="2"/><rect x="1085" y="95" width="460" height="34" rx="12" ry="12" fill="#ffedd5"/><rect x="1085" y="115" width="460" height="14" fill="#ffedd5"/><line x1="1085" y1="129" x2="1545" y2="129" stroke="#ea580c" stroke-width="1.5"/><text x="1099" y="117" class="btitle">SYSTEM MODELING</text>
+<text x="1099" y="153" class="bitem">• Set of processes Π = {p₁, ..., pₙ}</text>
+<text x="1099" y="175" class="bitem">• Event-driven pseudocode (upon event, trigger)</text>
+<text x="1099" y="197" class="bitem">• Safety property: nothing bad ever happens</text>
+<text x="1099" y="219" class="bitem">• Liveness property: something good eventually happens</text>
+</g>
+<g filter="url(#shadow)"><rect x="1085" y="545" width="460" height="185" rx="12" ry="12" fill="#ffffff" stroke="#9333ea" stroke-width="2"/><rect x="1085" y="545" width="460" height="34" rx="12" ry="12" fill="#f3e8ff"/><rect x="1085" y="565" width="460" height="14" fill="#f3e8ff"/><line x1="1085" y1="579" x2="1545" y2="579" stroke="#9333ea" stroke-width="1.5"/><text x="1099" y="567" class="btitle">COMMUNICATION LINKS</text>
+<text x="1099" y="603" class="bitem">• Fair-Loss Links (fll): may drop/duplicate</text>
+<text x="1099" y="625" class="bitem">• Stubborn Links (sl): retransmit indefinitely</text>
+<text x="1099" y="647" class="bitem">• Perfect Links (pl): reliable, no duplication/creation</text>
+<text x="1099" y="669" class="bitem">• Authenticated Perfect Links: adds authenticity</text>
+</g>
+<g filter="url(#shadow)"><rect x="645.0" y="390.0" width="310" height="120" rx="18" ry="18" fill="#1e3a8a" stroke="#0f172a" stroke-width="2"/><text x="800" y="442" text-anchor="middle" class="title">INTRODUCTION TO DDS</text><text x="800" y="468" text-anchor="middle" class="subtitle">Dependability, models, failures &amp; links</text></g>
+<text x="1576" y="882" text-anchor="end" class="footer">Dependable Distributed Systems — Mind Map</text>
+</svg>

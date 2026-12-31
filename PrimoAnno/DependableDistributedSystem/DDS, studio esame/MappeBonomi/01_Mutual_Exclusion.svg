@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+    <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.10"/>
+  </filter>
+</defs>
+<rect width="1600" height="900" fill="#f8fafc"/>
+<style>
+  .title { font: 700 22px "Segoe UI", Arial, sans-serif; fill: #ffffff; }
+  .subtitle { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #dbeafe; }
+  .btitle { font: 700 15px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+  .bitem { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #334155; }
+  .footer { font: 400 11px "Segoe UI", Arial, sans-serif; fill: #94a3b8; }
+</style>
+<path d="M 800 450 C 535.0 450, 535.0 145.0, 270.0 145.0" fill="none" stroke="#16a34a" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 535.0 450, 535.0 447.5, 270.0 447.5" fill="none" stroke="#0d9488" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 535.0 450, 535.0 750.0, 270.0 750.0" fill="none" stroke="#dc2626" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 1065.0 450, 1065.0 155.0, 1330.0 155.0" fill="none" stroke="#ea580c" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 1065.0 450, 1065.0 447.5, 1330.0 447.5" fill="none" stroke="#d97706" stroke-width="3" stroke-opacity="0.7"/>
+<path d="M 800 450 C 1065.0 450, 1065.0 747.5, 1330.0 747.5" fill="none" stroke="#9333ea" stroke-width="3" stroke-opacity="0.7"/>
+<g filter="url(#shadow)"><rect x="55" y="70" width="430" height="150" rx="12" ry="12" fill="#ffffff" stroke="#16a34a" stroke-width="2"/><rect x="55" y="70" width="430" height="34" rx="12" ry="12" fill="#dcfce7"/><rect x="55" y="90" width="430" height="14" fill="#dcfce7"/><line x1="55" y1="104" x2="485" y2="104" stroke="#16a34a" stroke-width="1.5"/><text x="69" y="92" class="btitle">PROPERTIES</text>
+<text x="69" y="128" class="bitem">• Safety: at most 1 process in Critical Section (CS)</text>
+<text x="69" y="150" class="bitem">• No Deadlock: someone eventually enters CS</text>
+<text x="69" y="172" class="bitem">• No Starvation (Fairness): every request is served</text>
+</g>
+<g filter="url(#shadow)"><rect x="55" y="365" width="430" height="165" rx="12" ry="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/><rect x="55" y="365" width="430" height="34" rx="12" ry="12" fill="#ccfbf1"/><rect x="55" y="385" width="430" height="14" fill="#ccfbf1"/><line x1="55" y1="399" x2="485" y2="399" stroke="#0d9488" stroke-width="1.5"/><text x="69" y="387" class="btitle">COORDINATOR-BASED</text>
+<text x="69" y="423" class="bitem">• Central coordinator + FIFO queue Q</text>
+<text x="69" y="445" class="bitem">• Messages: REQ, GRANT_CS (ok), REL</text>
+<text x="69" y="467" class="bitem">• Guarantees: Safety + No Starvation (FIFO)</text>
+<text x="69" y="489" class="bitem">• Drawback: Single Point of Failure (SPOF)</text>
+</g>
+<g filter="url(#shadow)"><rect x="55" y="665" width="430" height="170" rx="12" ry="12" fill="#ffffff" stroke="#dc2626" stroke-width="2"/><rect x="55" y="665" width="430" height="34" rx="12" ry="12" fill="#fee2e2"/><rect x="55" y="685" width="430" height="14" fill="#fee2e2"/><line x1="55" y1="699" x2="485" y2="699" stroke="#dc2626" stroke-width="1.5"/><text x="69" y="687" class="btitle">QUORUM-BASED (Maekawa)</text>
+<text x="69" y="723" class="bitem">• Request vote from quorum Vᵢ (Vᵢ ∩ Vⱼ ≠ ∅, K ≈ √N)</text>
+<text x="69" y="745" class="bitem">• Each node has 1 vote (REQ, ACK, REL)</text>
+<text x="69" y="767" class="bitem">• Guarantees: Mutual Exclusion (Safety)</text>
+<text x="69" y="789" class="bitem">• Risk: Deadlock (needs INQUIRE / YIELD)</text>
+</g>
+<g filter="url(#shadow)"><rect x="1115" y="70" width="430" height="170" rx="12" ry="12" fill="#ffffff" stroke="#ea580c" stroke-width="2"/><rect x="1115" y="70" width="430" height="34" rx="12" ry="12" fill="#ffedd5"/><rect x="1115" y="90" width="430" height="14" fill="#ffedd5"/><line x1="1115" y1="104" x2="1545" y2="104" stroke="#ea580c" stroke-width="1.5"/><text x="1129" y="92" class="btitle">LAMPORT'S ALGORITHM</text>
+<text x="1129" y="128" class="bitem">• Scalar logical clock (ck) + ordered queue Q</text>
+<text x="1129" y="150" class="bitem">• Messages: REQUEST, ACK, RELEASE</text>
+<text x="1129" y="172" class="bitem">• Enter if: top of Q + all ACKs + ACK ts &gt; req ts</text>
+<text x="1129" y="194" class="bitem">• Guarantees: Safety + No Starvation</text>
+</g>
+<g filter="url(#shadow)"><rect x="1115" y="365" width="430" height="165" rx="12" ry="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/><rect x="1115" y="365" width="430" height="34" rx="12" ry="12" fill="#fef3c7"/><rect x="1115" y="385" width="430" height="14" fill="#fef3c7"/><line x1="1115" y1="399" x2="1545" y2="399" stroke="#d97706" stroke-width="1.5"/><text x="1129" y="387" class="btitle">RICART-AGRAWALA</text>
+<text x="1129" y="423" class="bitem">• Optimization of Lamport's algorithm</text>
+<text x="1129" y="445" class="bitem">• Merges ACK + RELEASE into single REPLY</text>
+<text x="1129" y="467" class="bitem">• Messages: REQUEST, REPLY</text>
+<text x="1129" y="489" class="bitem">• Defers REPLY if in CS or higher priority</text>
+</g>
+<g filter="url(#shadow)"><rect x="1115" y="665" width="430" height="165" rx="12" ry="12" fill="#ffffff" stroke="#9333ea" stroke-width="2"/><rect x="1115" y="665" width="430" height="34" rx="12" ry="12" fill="#f3e8ff"/><rect x="1115" y="685" width="430" height="14" fill="#f3e8ff"/><line x1="1115" y1="699" x2="1545" y2="699" stroke="#9333ea" stroke-width="1.5"/><text x="1129" y="687" class="btitle">TOKEN RING</text>
+<text x="1129" y="723" class="bitem">• Logical ring with 1 unique circulating TOKEN</text>
+<text x="1129" y="745" class="bitem">• Process holding the token enters CS</text>
+<text x="1129" y="767" class="bitem">• Guarantees: Safety + No Starvation</text>
+<text x="1129" y="789" class="bitem">• Drawback: wastes bandwidth when idle</text>
+</g>
+<g filter="url(#shadow)"><rect x="645.0" y="390.0" width="310" height="120" rx="18" ry="18" fill="#1e3a8a" stroke="#0f172a" stroke-width="2"/><text x="800" y="442" text-anchor="middle" class="title">MUTUAL EXCLUSION</text><text x="800" y="468" text-anchor="middle" class="subtitle">No shared memory • Message passing</text></g>
+<text x="1576" y="882" text-anchor="end" class="footer">Dependable Distributed Systems — Mind Map</text>
+</svg>
