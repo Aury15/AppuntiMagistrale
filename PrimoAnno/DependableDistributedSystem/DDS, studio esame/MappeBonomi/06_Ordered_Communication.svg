@@ -34,11 +34,12 @@
 <text x="1104" y="232" class="bitem">• Implemented with Vector Clocks (VC)</text>
 <text x="1104" y="254" class="bitem">• Wait until VC condition holds before delivery</text>
 </g>
-<g filter="url(#shadow)"><rect x="1090" y="545" width="455" height="180" rx="12" ry="12" fill="#ffffff" stroke="#9333ea" stroke-width="2"/><rect x="1090" y="545" width="455" height="34" rx="12" ry="12" fill="#f3e8ff"/><rect x="1090" y="565" width="455" height="14" fill="#f3e8ff"/><line x1="1090" y1="579" x2="1545" y2="579" stroke="#9333ea" stroke-width="1.5"/><text x="1104" y="567" class="btitle">TOTAL ORDER (ATOMIC) BC</text>
-<text x="1104" y="603" class="bitem">• All correct processes deliver all messages</text>
-<text x="1104" y="625" class="bitem">•   in the EXACT same global order</text>
-<text x="1104" y="647" class="bitem">• Equivalent to Consensus (in strength)</text>
-<text x="1104" y="669" class="bitem">• Core building block for State Machine Replication</text>
+<g filter="url(#shadow)"><rect x="1090" y="545" width="455" height="202" rx="12" ry="12" fill="#ffffff" stroke="#9333ea" stroke-width="2"/><rect x="1090" y="545" width="455" height="34" rx="12" ry="12" fill="#f3e8ff"/><rect x="1090" y="565" width="455" height="14" fill="#f3e8ff"/><line x1="1090" y1="579" x2="1545" y2="579" stroke="#9333ea" stroke-width="1.5"/><text x="1104" y="567" class="btitle">TOTAL ORDER (ATOMIC) BC</text>
+<text x="1104" y="603" class="bitem">• All correct processes deliver in the same global order</text>
+<text x="1104" y="625" class="bitem">• Agreement: Uniform (UA) vs Non-Uniform (NUA)</text>
+<text x="1104" y="647" class="bitem">• Strong (SUTO/SNUTO): prefix (no gaps)</text>
+<text x="1104" y="669" class="bitem">• Weak (WUTO/WNUTO): subsequence (gaps allowed)</text>
+<text x="1104" y="691" class="bitem">• Equivalent to Consensus; core block for SMR</text>
 </g>
 <g filter="url(#shadow)"><rect x="645.0" y="390.0" width="310" height="120" rx="18" ry="18" fill="#1e3a8a" stroke="#0f172a" stroke-width="2"/><text x="800" y="442" text-anchor="middle" class="title">ORDERED COMMUNICATION</text><text x="800" y="468" text-anchor="middle" class="subtitle">FIFO, Causal &amp; Total Order Broadcast</text></g>
 <text x="1576" y="882" text-anchor="end" class="footer">Dependable Distributed Systems — Mind Map</text>

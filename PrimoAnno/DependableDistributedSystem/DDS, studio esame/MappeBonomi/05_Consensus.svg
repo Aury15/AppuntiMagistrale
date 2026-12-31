@@ -38,7 +38,7 @@
 </g>
 <g filter="url(#shadow)"><rect x="1085" y="545" width="460" height="165" rx="12" ry="12" fill="#ffffff" stroke="#dc2626" stroke-width="2"/><rect x="1085" y="545" width="460" height="34" rx="12" ry="12" fill="#fee2e2"/><rect x="1085" y="565" width="460" height="14" fill="#fee2e2"/><line x1="1085" y1="579" x2="1545" y2="579" stroke="#dc2626" stroke-width="1.5"/><text x="1099" y="567" class="btitle">KEY REQUIREMENTS</text>
 <text x="1099" y="603" class="bitem">• Crash-stop async consensus needs majority N &gt; 2f</text>
-<text x="1099" y="625" class="bitem">• Wait-free/partial synchrony overcomes FLP</text>
+<text x="1099" y="625" class="bitem">• Partial synchrony, FDs (◇S / Ω), or rand. overcome FLP</text>
 <text x="1099" y="647" class="bitem">• Uniformity prevents faulty nodes from</text>
 <text x="1099" y="669" class="bitem">•   deciding differently before crashing</text>
 </g>

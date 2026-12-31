@@ -22,21 +22,23 @@
 <text x="69" y="212" class="bitem">• Authenticated Perfect Links (signatures / MACs)</text>
 <text x="69" y="234" class="bitem">•   prevent forgery and impersonation</text>
 </g>
-<g filter="url(#shadow)"><rect x="55" y="545" width="460" height="175" rx="12" ry="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/><rect x="55" y="545" width="460" height="34" rx="12" ry="12" fill="#ccfbf1"/><rect x="55" y="565" width="460" height="14" fill="#ccfbf1"/><line x1="55" y1="579" x2="515" y2="579" stroke="#0d9488" stroke-width="1.5"/><text x="69" y="567" class="btitle">BYZANTINE REGISTERS</text>
-<text x="69" y="603" class="bitem">• Byzantine (1,N)-Safe &amp; Regular Registers</text>
-<text x="69" y="625" class="bitem">• Uses signed writes + Byzantine quorums</text>
-<text x="69" y="647" class="bitem">• Quorum intersection contains ≥ 1 correct node</text>
+<g filter="url(#shadow)"><rect x="55" y="545" width="460" height="200" rx="12" ry="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/><rect x="55" y="545" width="460" height="34" rx="12" ry="12" fill="#ccfbf1"/><rect x="55" y="565" width="460" height="14" fill="#ccfbf1"/><line x1="55" y1="579" x2="515" y2="579" stroke="#0d9488" stroke-width="1.5"/><text x="69" y="567" class="btitle">BYZANTINE REGISTERS (1,N)</text>
+<text x="69" y="603" class="bitem">• Safe (no sig, Alg 4.14): Masking Q &gt; (N+2f)/2, N &gt; 4f</text>
+<text x="69" y="625" class="bitem">• Regular (signed, Alg 4.15): Q &gt; (N+f)/2, N &gt; 3f</text>
+<text x="69" y="647" class="bitem">• Regular (no sig, Alg 4.16-17): Double-Write</text>
+<text x="69" y="669" class="bitem">•   (PreWrite + Write, N &gt; 3f, finite-write termination)</text>
 </g>
 <g filter="url(#shadow)"><rect x="1085" y="110" width="460" height="185" rx="12" ry="12" fill="#ffffff" stroke="#ea580c" stroke-width="2"/><rect x="1085" y="110" width="460" height="34" rx="12" ry="12" fill="#ffedd5"/><rect x="1085" y="130" width="460" height="14" fill="#ffedd5"/><line x1="1085" y1="144" x2="1545" y2="144" stroke="#ea580c" stroke-width="1.5"/><text x="1099" y="132" class="btitle">BCB &amp; BRB</text>
 <text x="1099" y="168" class="bitem">• Byzantine Consistent Broadcast (BCB):</text>
 <text x="1099" y="190" class="bitem">•   no equivocation (echo phase, &gt; (N+f)/2)</text>
-<text x="1099" y="212" class="bitem">• Byzantine Reliable Broadcast (BRB):</text>
-<text x="1099" y="234" class="bitem">•   adds agreement via ECHO + READY phases</text>
+<text x="1099" y="212" class="bitem">• Byzantine Reliable Broadcast (BRB, Alg 3.18):</text>
+<text x="1099" y="234" class="bitem">•   adds Totality: &gt;(N+f)/2 ECHO, &gt;f READY, &gt;2f DELIVER</text>
 </g>
-<g filter="url(#shadow)"><rect x="1085" y="545" width="460" height="175" rx="12" ry="12" fill="#ffffff" stroke="#9333ea" stroke-width="2"/><rect x="1085" y="545" width="460" height="34" rx="12" ry="12" fill="#f3e8ff"/><rect x="1085" y="565" width="460" height="14" fill="#f3e8ff"/><line x1="1085" y1="579" x2="1545" y2="579" stroke="#9333ea" stroke-width="1.5"/><text x="1099" y="567" class="btitle">BYZANTINE CONSENSUS</text>
-<text x="1099" y="603" class="bitem">• All correct nodes decide the same valid value</text>
-<text x="1099" y="625" class="bitem">• Requires N &gt; 3f (and auth/signatures)</text>
-<text x="1099" y="647" class="bitem">• Core foundation for permissioned blockchains</text>
+<g filter="url(#shadow)"><rect x="1085" y="545" width="460" height="200" rx="12" ry="12" fill="#ffffff" stroke="#9333ea" stroke-width="2"/><rect x="1085" y="545" width="460" height="34" rx="12" ry="12" fill="#f3e8ff"/><rect x="1085" y="565" width="460" height="14" fill="#f3e8ff"/><line x1="1085" y1="579" x2="1545" y2="579" stroke="#9333ea" stroke-width="1.5"/><text x="1099" y="567" class="btitle">BYZANTINE CONSENSUS</text>
+<text x="1099" y="603" class="bitem">• Weak vs Strong Validity (BC2 protects correct value)</text>
+<text x="1099" y="625" class="bitem">• Oral Messages (no sig): impossible if N ≤ 3f → OM(f)</text>
+<text x="1099" y="647" class="bitem">•   requires N ≥ 3f + 1 (exponential message cost)</text>
+<text x="1099" y="669" class="bitem">• Signed Messages: solvable even for N = 3, f = 1</text>
 </g>
 <g filter="url(#shadow)"><rect x="645.0" y="390.0" width="310" height="120" rx="18" ry="18" fill="#1e3a8a" stroke="#0f172a" stroke-width="2"/><text x="800" y="442" text-anchor="middle" class="title">BYZANTINE FAULT TOLERANCE</text><text x="800" y="468" text-anchor="middle" class="subtitle">Tolerating arbitrary &amp; malicious processes</text></g>
 <text x="1576" y="882" text-anchor="end" class="footer">Dependable Distributed Systems — Mind Map</text>

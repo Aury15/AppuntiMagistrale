@@ -27,8 +27,8 @@
 <g filter="url(#shadow)"><rect x="60" y="540" width="460" height="175" rx="12" ry="12" fill="#ffffff" stroke="#9333ea" stroke-width="2"/><rect x="60" y="540" width="460" height="34" rx="12" ry="12" fill="#f3e8ff"/><rect x="60" y="560" width="460" height="14" fill="#f3e8ff"/><line x1="60" y1="574" x2="520" y2="574" stroke="#9333ea" stroke-width="1.5"/><text x="74" y="562" class="btitle">CLASSIFICATION</text>
 <text x="74" y="598" class="bitem">• 4 Classic Classes: Perfect, Quasi-Perfect, Strong, Weak</text>
 <text x="74" y="620" class="bitem">• Eventual Accuracy (◇): holds after unknown time</text>
-<text x="74" y="642" class="bitem">• Eventual Strong Accuracy (◇S): eventually no</text>
-<text x="74" y="664" class="bitem">•   correct process is suspected by another correct one</text>
+<text x="74" y="642" class="bitem">• ◇S (Eventually Strong): Strong Compl. + Ev. Weak Acc.</text>
+<text x="74" y="664" class="bitem">• ◇P (Eventually Perfect): Strong Compl. + Ev. Strong Acc.</text>
 </g>
 <g filter="url(#shadow)"><rect x="1080" y="110" width="460" height="200" rx="12" ry="12" fill="#ffffff" stroke="#ea580c" stroke-width="2"/><rect x="1080" y="110" width="460" height="34" rx="12" ry="12" fill="#ffedd5"/><rect x="1080" y="130" width="460" height="14" fill="#ffedd5"/><line x1="1080" y1="144" x2="1540" y2="144" stroke="#ea580c" stroke-width="1.5"/><text x="1094" y="132" class="btitle">PERFECT FD (P)</text>
 <text x="1094" y="168" class="bitem">• Model: Synchronous + crash-stop + max delay Δ</text>

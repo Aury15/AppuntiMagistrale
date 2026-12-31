@@ -20,7 +20,7 @@
 <text x="69" y="153" class="bitem">• Safe: non-concurrent read gets last written value</text>
 <text x="69" y="175" class="bitem">• Regular: concurrent read gets old OR new value</text>
 <text x="69" y="197" class="bitem">• Atomic (Linearizable): no 'new-then-old' read</text>
-<text x="69" y="219" class="bitem">• Notation: (1,1), (1,N), (N,N) readers/writers</text>
+<text x="69" y="219" class="bitem">• Notation: (1,1), (1,N), (N,N) (writers, readers)</text>
 </g>
 <g filter="url(#shadow)"><rect x="55" y="545" width="460" height="180" rx="12" ry="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/><rect x="55" y="545" width="460" height="34" rx="12" ry="12" fill="#ccfbf1"/><rect x="55" y="565" width="460" height="14" fill="#ccfbf1"/><line x1="55" y1="579" x2="515" y2="579" stroke="#0d9488" stroke-width="1.5"/><text x="69" y="567" class="btitle">ROWA &amp; MAJORITY VOTING</text>
 <text x="69" y="603" class="bitem">• ROWA (Read-One Write-All): uses P, sync/crash-stop</text>
@@ -37,8 +37,8 @@
 <g filter="url(#shadow)"><rect x="1085" y="545" width="460" height="185" rx="12" ry="12" fill="#ffffff" stroke="#9333ea" stroke-width="2"/><rect x="1085" y="545" width="460" height="34" rx="12" ry="12" fill="#f3e8ff"/><rect x="1085" y="565" width="460" height="14" fill="#f3e8ff"/><line x1="1085" y1="579" x2="1545" y2="579" stroke="#9333ea" stroke-width="1.5"/><text x="1099" y="567" class="btitle">RIWA &amp; RIWM (ABD)</text>
 <text x="1099" y="603" class="bitem">• Read-Impose Write-All (RIWA): read-impose phase</text>
 <text x="1099" y="625" class="bitem">•   writes back highest value before returning</text>
-<text x="1099" y="647" class="bitem">• Read-Impose Write-Majority (RIWM):</text>
-<text x="1099" y="669" class="bitem">•   async (N &gt; 2f), 2-phase read &amp; write</text>
+<text x="1099" y="647" class="bitem">• Read-Impose Write-Majority (RIWM, Alg 4.6):</text>
+<text x="1099" y="669" class="bitem">•   Fail-Silent (N &gt; 2f): 1-phase Write (2N), 2-phase Read (4N)</text>
 </g>
 <g filter="url(#shadow)"><rect x="645.0" y="390.0" width="310" height="120" rx="18" ry="18" fill="#1e3a8a" stroke="#0f172a" stroke-width="2"/><text x="800" y="442" text-anchor="middle" class="title">DISTRIBUTED REGISTERS</text><text x="800" y="468" text-anchor="middle" class="subtitle">Shared memory emulation via message passing</text></g>
 <text x="1576" y="882" text-anchor="end" class="footer">Dependable Distributed Systems — Mind Map</text>
