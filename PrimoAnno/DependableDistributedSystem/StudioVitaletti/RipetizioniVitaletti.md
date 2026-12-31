@@ -18,4 +18,5 @@ Fault prevention and fault tolerance aim to deliver a trustworthy service, while
 
 Building a dependable distributed system introduces seven challenges:
 1. Heterogeneity: diverse hardware, OS and languages that are handled via middleware and virtual machines. The protocol is the only thing that cannot be heterogeneous. 
-2. Openess 
+2. Openness ($\neq$ transparency): is a system's capability to be extended and re-implemented, enabled by:
+	1. well-defined interfaces;
