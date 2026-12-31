@@ -28,3 +28,4 @@ Building a dependable distributed system introduces seven challenges:
 		4. Add-on features;
 		5. Evolvability;
 		6. Self-*
+3. Scalability: a system is scalable if it maintains adeqyate 
