@@ -6,4 +6,10 @@ A system is an entity that interacts with other entities. The dependability is t
 5. Maintainability: the ability to modify and repair;
 6. Robustness: keeping the system available even if the environment changes.
 
-When we have a transition from correct service to incorrect service, we have a threat chain that describes the behave of the..... The threat chain is: fault causes error 
+When we have a transition from correct service to incorrect service, we have a threat chain that describes the behave of the..... The threat chain is: fault causes error that generates failures. 
+
+We have four method to attain dependability:
+1. Fault prevention;
+2. Fault tolerance;
+3. Fault removal;
+4. Fault forecasting: estimate the present number, future incidence and like
