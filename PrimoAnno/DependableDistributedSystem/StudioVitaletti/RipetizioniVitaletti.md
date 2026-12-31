@@ -1,7 +1,9 @@
-A system is an entity that interacts with other entities. The dependability is the ability of the system to deliver a service that can justifiably trusted, so its the ability to avoid failures that are more frequent or more severe than accettable. The dependability has five primary attributes:
+A system is an entity that interacts with other entities. The dependability is the ability of the system to deliver a service that can justifiably trusted, so its the ability to avoid failures that are more frequent or more severe than accettable. The dependability has five primary attributes + 1 secondary:
 1. Availability: readiness of correct service
 2. Reliability: continuity of correct service over time
 3. Safety: absence of catastrophic consequences
 4. Integrity: absence of unauthorized alterations
 5. Maintainability: the ability to modify and repair;
-Then we have a 
+6. Robustness: keeping the system available even if the environment changes.
+
+When we have a transition from correct 
