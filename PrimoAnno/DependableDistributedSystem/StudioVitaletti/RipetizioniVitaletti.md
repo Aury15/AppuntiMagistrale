@@ -1,1 +1,4 @@
-A system is an entity that interacts with other entities. The dependability is the ability of the system to deliver a service that can justifiably trusted, so its the ability to avoid failures that are more frequent than accettable. 
+A system is an entity that interacts with other entities. The dependability is the ability of the system to deliver a service that can justifiably trusted, so its the ability to avoid failures that are more frequent or more severe than accettable. The dependability has five primary attributes:
+1. Availability: readiness of correct service
+2. Reliability: continuity of correct service over time
+3. Safety: absence 
