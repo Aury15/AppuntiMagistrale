@@ -12,25 +12,25 @@ tags:
 
 # Dependable Distributed Systems — Blockchain, Consensus & Smart Contracts
 ## Table of Contents
-0. [[#0. Introduction to DDS: Blockchain and Dependability]]
-1. [[#1. Blockchain Tech Ingredients]]
-2. [[#2. Consensus]]
-3. [[#3. Safety and Liveness of Bitcoin]]
-4. [[#4. Smart Contracts: Beyond Transactions]]
-5. [[#5. Overview on Capacity Planning (Lecture 22A)]]
-6. [[#6. Modeling the Workload of a System (Lecture 22B)]]
-7. [[#7. Building a Performance Model 1 — Operational Laws and Queueing Theory (Lecture 23)]]
-8. [[#8. Smart Contracts in Solidity]]
-9. [[#9. Zero-Knowledge Proofs (ZKP) & ZK-SNARKs]]
-10. [[#10. From Web2.0 to Web3.0]]
-11. [[#11. Dependability Evaluation & Chaos Engineering (Lecture 24)]]
-12. [[#12. Building a Performance Model 2 — Simulation (Lecture 25)]]
-13. [[#13. Impact of Distributed Computing & Grassroots Systems]]
+- [[#Introduction to DDS: Blockchain and Dependability]]
+- [[#Blockchain Tech Ingredients]]
+- [[#Consensus]]
+- [[#Safety and Liveness of Bitcoin]]
+- [[#Smart Contracts: Beyond Transactions]]
+- [[#Overview on Capacity Planning (Lecture 22A)]]
+- [[#Modeling the Workload of a System (Lecture 22B)]]
+- [[#Building a Performance Model 1 — Operational Laws and Queueing Theory (Lecture 23)]]
+- [[#Smart Contracts in Solidity]]
+- [[#Zero-Knowledge Proofs (ZKP) & ZK-SNARKs]]
+- [[#From Web2.0 to Web3.0]]
+- [[#Dependability Evaluation & Chaos Engineering (Lecture 24)]]
+- [[#Building a Performance Model 2 — Simulation (Lecture 25)]]
+- [[#Impact of Distributed Computing & Grassroots Systems]]
 
 ---
 
-# 0. Introduction to DDS: Blockchain and Dependability
-## 0.1 What Is Dependability? Definitions & Attributes
+# Introduction to DDS: Blockchain and Dependability
+## What Is Dependability? Definitions & Attributes
 A **system** is an entity that interacts with other entities—including hardware, software, humans, and the physical world with its natural phenomena.
 
 > [!definition] Dependability
@@ -50,7 +50,7 @@ Dependability is decomposed into five primary attributes and one secondary attri
 
 ---
 
-## 0.2 Failures, Errors, Faults & Means to Attain Dependability
+## Failures, Errors, Faults & Means to Attain Dependability
 When a system transitions from **Correct Service** to **Incorrect Service**, a **service outage** occurs until **restoration** brings it back online. Designing a dependable and secure system requires understanding the causal chain behind outages:
 
 ![[DDS_DEP1_07_service_failure.png]]
@@ -79,7 +79,7 @@ A system's life cycle has two main phases—**Development** (requirements, analy
 
 ---
 
-## 0.3 Distributed Systems Challenges: Heterogeneity, Openness & Security
+## Distributed Systems Challenges: Heterogeneity, Openness & Security
 Building **Dependable Distributed Systems** introduces seven core challenges: *Heterogeneity, Openness, Security, Scalability, Fault Tolerance, Concurrency,* and *Transparency*.
 
 ### Heterogeneity
@@ -114,7 +114,7 @@ Notice how **Availability** and **Integrity** sit directly at the intersection o
 
 ---
 
-## 0.4 Scalability, Concurrency & Transparency
+## Scalability, Concurrency & Transparency
 ### Scalability & Replication
 A system is **scalable** if it maintains adequate performance even as the number of users or resources grows by orders of magnitude. **Centralization is fundamentally against scalability**; the primary solution is **Replication**.
 
@@ -148,7 +148,7 @@ When multiple clients concurrently read and write shared resources, **coordinati
 
 ---
 
-## 0.5 Course Roadmap & Concept Index
+## Course Roadmap & Concept Index
 The course progresses through three phases connecting dependability foundations to quantitative evaluation:
 
 ![[DDS_DEP1_28_roadmap.png]]
@@ -164,8 +164,8 @@ The course progresses through three phases connecting dependability foundations 
 
 ---
 
-# 1. Blockchain Tech Ingredients
-## 1.1 Transactions & What Is a Blockchain?
+# Blockchain Tech Ingredients
+## Transactions & What Is a Blockchain?
 At the heart of any blockchain is the **transaction**: an atomic event supported by the protocol that records *who* (`FROM`), *to whom* (`TO`), *when* (`WHEN`), and *what* (`WHAT`) is being transferred or executed.
 
 ![[DDS_2_02_transaction.png]]
@@ -195,7 +195,7 @@ In this first part, we temporarily assume consensus is magically given (an oracl
 
 ---
 
-## 1.2 Hash Functions & Cryptographic Hashes
+## Hash Functions & Cryptographic Hashes
 A **hash function** maps an arbitrary-length input $x$ to a fixed-size $k$-bit output $y = H(x) \in Y$, where $|Y| = 2^k$.
 
 ![[DDS_2_08_hash_function.png]]
@@ -221,7 +221,7 @@ A **cryptographic hash function** adds a third, crucial property:
 
 ---
 
-## 1.3 Block Structure, Chaining & Time
+## Block Structure, Chaining & Time
 A Bitcoin **block** consists of a **block header** and a **block body** (the list of transactions). The block header contains metadata including the **Previous Block Hash**, the **Merkle Root** of the transactions, a **Timestamp**, the **Difficulty target**, and a **Nonce**.
 
 ![[DDS_2_11_block_structure.png]]
@@ -241,7 +241,7 @@ In a trustless system, the only way to be 100% certain of the blockchain's integ
 
 ---
 
-## 1.4 Transaction IDs, Malleability & SegWit
+## Transaction IDs, Malleability & SegWit
 In Bitcoin, each transaction is uniquely identified by its **TXID**, computed as the **double SHA-256** of the serialized raw transaction bytes, with the resulting byte order reversed (little-endian to big-endian display):
 
 ```python
@@ -274,7 +274,7 @@ In August 2017, disagreements over how to scale Bitcoin led to a **hard fork** c
 
 ---
 
-## 1.5 Digital Signatures, Pseudonymity & Privacy
+## Digital Signatures, Pseudonymity & Privacy
 A **digital signature** binds a transaction to its author using asymmetric cryptography: the **Signer** signs the transaction hash with their private key ($SK$), and any **Verifier** checks the signature using the corresponding public key ($PK$).
 
 ![[DDS_2_22_digital_signature.png]]
@@ -291,7 +291,7 @@ Ultimately, digital signatures provide the three pillars of transaction security
 
 ---
 
-## 1.6 Obtaining Tokens & the UTXO Model
+## Obtaining Tokens & the UTXO Model
 Users can obtain tokens in four ways:
 1. Receiving transactions from others.
 2. Mining (earning the **Block Reward**).
@@ -328,7 +328,7 @@ The private key $SK_{\text{User}}$ is never revealed—only the signature is bro
 
 ---
 
-## 1.7 Node Types & Transaction Validation Rules
+## Node Types & Transaction Validation Rules
 - **Validators**: Every Bitcoin node acts as a validator, checking incoming transactions and blocks against consensus rules before storing or relaying them.
 - **Miners**: Nodes that participate in **Proof-of-Work consensus** by assembling valid transactions into candidate blocks and competing to solve the hash puzzle. Because miners hear about transactions at different times, each miner builds a different candidate block; if another miner wins first, they discard their work and start on a new block.
 
@@ -346,7 +346,7 @@ Bitcoin's **transaction validation rules** enforce strict checks before acceptin
 
 ---
 
-## 1.8 Merkle Trees & Merkle Proofs
+## Merkle Trees & Merkle Proofs
 How can a **Light Node** verify that a transaction `txI` is genuinely included in Block 21 without downloading all transactions in the block? Using a **Merkle Proof**!
 
 ![[DDS_2_42_full_vs_light.png]]
@@ -375,7 +375,7 @@ In summary, Merkle trees enable efficient verification of transaction inclusion,
 
 ---
 
-## 1.9 Traditional Payments, CBDCs & Cryptocurrencies
+## Traditional Payments, CBDCs & Cryptocurrencies
 Traditional payment networks rely on centralized intermediaries (issuing banks, acquiring banks, card networks like Visa/Mastercard) that clear and settle transactions, whereas blockchain networks replace intermediaries with a shared P2P ledger and consensus.
 
 ![[DDS_2_52_payments_network.png]]
@@ -398,8 +398,8 @@ Traditional payment networks rely on centralized intermediaries (issuing banks, 
 
 ---
 
-# 2. Consensus
-## 2.1 Distributed Systems Foundations & Failure Models
+# Consensus
+## Distributed Systems Foundations & Failure Models
 In Part 1 we assumed an oracle ("Zeus") magically solved consensus. In reality, a blockchain is a **distributed system** of spatially separated nodes communicating over a network, with **no global clock** (Lamport, 1978) and unavoidable **network delays** and **information asymmetry**.
 
 To reason about consensus, we model the network as a **graph** where nodes process messages exchanged over communication links, and we must answer key questions: *Are nodes known in advance? Are they always active? Are messages guaranteed to arrive, and within what time? Can we verify message integrity, origin, and order? Can nodes behave maliciously?*
@@ -421,7 +421,7 @@ To reason about consensus, we model the network as a **graph** where nodes proce
 
 ---
 
-## 2.2 Synchronous Crash-Tolerant Consensus & FLP Impossibility
+## Synchronous Crash-Tolerant Consensus & FLP Impossibility
 ### Synchronous Consensus with Crash Failures
 - **No failures, synchronous**: Every node broadcasts its local view to all others. In **1 round**, all nodes have the exact same global view and apply a deterministic function (e.g., `min`) to decide.
 - **At most $f$ crash failures ($f < n$), synchronous**: Each node broadcasts its local view for **$f+1$ rounds**.
@@ -445,7 +445,7 @@ Why? A receiver cannot distinguish between **Case 1** (a slow sender whose messa
 
 ---
 
-## 2.3 Byzantine Fault Tolerance (BFT) & Its Limits
+## Byzantine Fault Tolerance (BFT) & Its Limits
 When nodes can be **Byzantine** (malicious), crash-tolerant protocols like Paxos and Raft are no longer safe. Lamport, Shostak, and Pease formalized this as the **Byzantine Generals Problem (BGP)**: a Commander sends an order (*attack* or *retreat*) to Lieutenants using **oral messages** (point-to-point, unforgeable-free, content controlled by the sender).
 
 > [!lemma] The $3m + 1$ Bound
@@ -486,7 +486,7 @@ Classical BFT protocols do not work in open, permissionless blockchains because 
 
 ---
 
-## 2.4 From BFT to Blockchain Consensus
+## From BFT to Blockchain Consensus
 In a blockchain, consensus means agreeing on the **order of blocks** (and thus transactions) so every honest node holds the same ledger.
 - **Deterministic Finality** (classical BFT): once decided, a block is immediately irreversible.
 - **Probabilistic Finality** (Nakamoto consensus): nodes agree on the *probability* that a block is permanent; each new block buried on top lowers the chance of reversal.
@@ -507,7 +507,7 @@ In a blockchain, consensus means agreeing on the **order of blocks** (and thus t
 
 ---
 
-## 2.5 Proof-of-Work (PoW) & Nakamoto Consensus
+## Proof-of-Work (PoW) & Nakamoto Consensus
 A random software timer has a fatal flaw: **a malicious node can cheat on the timer** and propose blocks immediately! We need a **cheat-resistant timer**—a mathematical puzzle that is:
 - **Hard/slow to solve** (requires real time and scarce computational power, deterring Sybil attacks),
 - **Easy and fast to verify** by all peers.
@@ -548,7 +548,7 @@ Because cryptographic hashes have no backdoor and cannot be inverted faster than
 
 ---
 
-## 2.6 Proof-of-Stake (PoS) & Formal Security
+## Proof-of-Stake (PoS) & Formal Security
 **Proof-of-Stake (PoS)** replaces scarce computational power with scarce **economic stake** (locked native tokens):
 - Accumulating a majority of stake is economically prohibitive.
 - Stakeholders have a rational financial incentive for the system to remain secure and valuable.
@@ -591,7 +591,7 @@ How do we mathematically transform PoW's lottery into a secure PoS lottery?
 
 ---
 
-## 2.7 Algorand: Committee-Based BFT in Permissionless Networks
+## Algorand: Committee-Based BFT in Permissionless Networks
 To achieve **deterministic finality** in a permissionless setting, **Algorand** selects a small random **committee** to run a BFT protocol for each step:
 - **Random vs. Fixed Committee Size**: Electing an *exact* fixed size $N$ in a decentralized way is hard, but **VRFs** easily elect a *random-size* committee (e.g., $\text{Binomial}(N, 0.7)$ honest members when 70% of stake is honest). Choosing a sufficiently large expected committee size keeps the failure probability negligible.
 
@@ -622,7 +622,7 @@ To keep network delay minimal for instant finality, Algorand uses a **2-layer ar
 
 ---
 
-## 2.8 DAG-Based DLTs & The IOTA Tangle
+## DAG-Based DLTs & The IOTA Tangle
 Beyond linear blockchains, several Distributed Ledger Technologies (DLTs) use **Directed Acyclic Graphs (DAGs)**—such as **Hedera** (Hashgraph), **Sui** (Mysticeti), **Kaspa** (GHOSTDAG), **IOTA** (The Tangle), and **Sonic** (Lachesis).
 
 ### IOTA & The Tangle
@@ -661,8 +661,8 @@ In **IOTA**, there are no blocks and no miners—the ledger is a **DAG of transa
 
 ---
 
-# 3. Safety and Liveness of Bitcoin
-## 3.1 Dependability Attributes & Blockchain Mapping
+# Safety and Liveness of Bitcoin
+## Dependability Attributes & Blockchain Mapping
 Classic **Dependability** is defined by five core attributes:
 1. **Availability**: readiness of correct service (operational and accessible when required).
 2. **Reliability**: continuity of correct service over time without failure.
@@ -685,7 +685,7 @@ In **blockchains**, these classical attributes map onto two fundamental distribu
 
 ---
 
-## 3.2 Formal Proof Intuition for Nakamoto Consensus
+## Formal Proof Intuition for Nakamoto Consensus
 Following the analysis of Nakamoto consensus (from *Decentralized Thoughts*), we make three protocol assumptions:
 1. **Longest chain wins**: each honest node adopts the longest PoW chain it knows (breaking ties arbitrarily) and mines on its tip.
 2. **Disseminate blocks**: upon adopting a new longest chain, a node immediately broadcasts the new blocks.
@@ -733,8 +733,8 @@ This explains why **Bitcoin uses a large block interval (10 minutes)** relative 
 
 ---
 
-# 4. Smart Contracts: Beyond Transactions
-## 4.1 From Bitcoin to Ethereum: A State Machine
+# Smart Contracts: Beyond Transactions
+## From Bitcoin to Ethereum: A State Machine
 While Bitcoin introduced decentralized value transfer using a UTXO ledger, **Ethereum** generalized the blockchain into a programmable **transaction-based state machine**:
 - The global ledger at time $t$ is represented by a **World State** $\sigma_t$.
 - Executing a valid transaction $T_i$ transitions the system deterministically to a new state $\sigma_{t+1}$.
@@ -748,7 +748,7 @@ The **World State** $\sigma$ is simply a mapping from **160-bit addresses** to *
 
 ---
 
-## 4.2 Accounts, Nonces & Address Derivation
+## Accounts, Nonces & Address Derivation
 Ethereum defines two types of accounts:
 1. **Externally Owned Account (EOA)**: controlled by a human/external actor via a **private key**; cannot contain EVM code.
 2. **Contract Account (CA)**: an autonomous object controlled by its **EVM code**; stores both immutable bytecode and persistent storage.
@@ -776,7 +776,7 @@ Unlike the old PoW mining nonce, the **account nonce** is a strictly sequential 
 
 ---
 
-## 4.3 Transactions: Contract Creation & Message Calls
+## Transactions: Contract Creation & Message Calls
 A **transaction** is a cryptographically signed instruction submitted by an **external actor** (EOA) that triggers a state transition. There are two practical types:
 1. **Contract Creation** (`to = 0`): deploys a new Contract Account using `init` bytecode, which runs once to initialize storage and returns the runtime EVM code stored at the new address $N$.
 2. **Message Call**: sends ETH (`value`) and/or `input data` to an existing EOA or Contract Account, triggering its EVM code to execute and update storage/balances.
@@ -798,7 +798,7 @@ A **transaction** is a cryptographically signed instruction submitted by an **ex
 
 ---
 
-## 4.4 The World State & Modified Merkle Patricia Trie
+## The World State & Modified Merkle Patricia Trie
 How does Ethereum store the World State (`Address -> Account State`) and commit its root hash into each block header? A standard binary **Merkle Tree** is ill-suited because account balances and storage change constantly. Ethereum needs a **State Tree** that:
 1. Is **easy to edit** (frequent updates).
 2. Produces the **exact same root hash** for the same key-value set, **regardless of insertion order**.
@@ -818,7 +818,7 @@ To achieve this, Ethereum uses a **Modified Merkle Patricia Trie (MPT)**:
 
 ---
 
-## 4.5 Messages & The Ethereum Virtual Machine (EVM)
+## Messages & The Ethereum Virtual Machine (EVM)
 ### Messages
 A **Message** (`Data` bytes + `Value` in ETH) is passed between two accounts. Unlike a *transaction* (which only an external actor can sign and submit), a message can be triggered either by a transaction or internally **by EVM code** (a smart contract calling another contract), yielding four cases: `EOA -> EOA`, `EOA -> CA` (by transaction), and `CA -> EOA`, `CA -> CA` (by EVM code).
 
@@ -848,7 +848,7 @@ A contract executing on the EVM can send a message call to another contract, spa
 
 ---
 
-## 4.6 Gas, Fees & Execution Costs
+## Gas, Fees & Execution Costs
 Because Ethereum is Turing-complete, we must prevent infinite loops and resource abuse (halting problem / DoS). Therefore, every EVM instruction consumes **Gas**—a unit measuring computational effort (analogous to *liters of fuel* for a trip from Rome to Milan), paid in ETH (analogous to *euros per liter*, quoted in **gwei** where $1\text{ gwei} = 10^{-9}\text{ ETH}$).
 
 - When an EOA submits a transaction, it supplies a `gasLimit` (`Gas supply`).
@@ -864,7 +864,7 @@ Because Ethereum is Turing-complete, we must prevent infinite loops and resource
 
 ---
 
-## 4.7 Compilation, Bytecode, ABI & Vulnerabilities
+## Compilation, Bytecode, ABI & Vulnerabilities
 ### Code Generation & EVM Layer
 Developers write smart contracts in high-level languages (**Solidity**, **Vyper**, LLL) using IDEs like **Remix**, and compile them into **EVM bytecode**. Just as the JVM abstracts OS differences in Java, the EVM sits between the Ethereum node software (e.g., Geth) and the contract code so every node executes contracts identically.
 
@@ -889,8 +889,8 @@ Because smart contracts are immutable once deployed and handle real financial va
 
 ---
 
-# 5. Overview on Capacity Planning (Lecture 22A)
-## 5.1 Dependability, SLAs, SLOs & SLIs
+# Overview on Capacity Planning (Lecture 22A)
+## Dependability, SLAs, SLOs & SLIs
 Connecting back to the course roadmap (`DEP1–DEP6`), **DEP2 (Lecture 22A)** opens **Phase 2: Workload & Queueing Models**, focusing on how to quantify, monitor, and plan system capacity so that a distributed service remains dependable.
 
 Recall that a **correct service** is delivered only when the system satisfies its specification in both **functionality** and **performance**. To formalize performance expectations, providers and clients establish a hierarchy of service commitments:
@@ -921,7 +921,7 @@ Performance directly determines whether a service is perceived as "correct" beca
 
 ---
 
-## 5.2 Evaluating Systems & Why Capacity Planning Matters
+## Evaluating Systems & Why Capacity Planning Matters
 There are two main ways to evaluate a system: **measuring** a live system (which assumes the system is already built and available for instrumentation) or **modeling** its relevant behaviors (analytical models or simulation) before or during deployment.
 
 ![[DDS_DEP2_12_ways_to_evaluate.png]]
@@ -941,7 +941,7 @@ Capacity planning is essential because it avoids financial losses, ensures custo
 
 ---
 
-## 5.3 Capacity Planning Methodology
+## Capacity Planning Methodology
 A structured **Capacity Planning Methodology** proceeds through environment analysis, workload/performance/cost modeling, and cost-performance trade-off evaluation to output concrete **Configuration**, **Investment**, and **Personnel** plans:
 
 ![[DDS_DEP2_18_cp_methodology.png]]
@@ -960,7 +960,7 @@ A structured **Capacity Planning Methodology** proceeds through environment anal
 
 ---
 
-## 5.4 Elasticity & Scalability
+## Elasticity & Scalability
 Modern cloud and distributed systems adapt to changing demand through **elasticity** and **scalability**:
 
 > [!definition] Elasticity
@@ -983,8 +983,8 @@ To evaluate how well an elastic controller tracks demand over a measurement peri
 
 ---
 
-# 6. Modeling the Workload of a System (Lecture 22B)
-## 6.1 Workload Definition & Model Construction
+# Modeling the Workload of a System (Lecture 22B)
+## Workload Definition & Model Construction
 A system's performance depends heavily on the characteristics of its load—specifically, the **arrival pattern** and the **service demands**.
 
 > [!definition] Workload & Workload Model
@@ -1002,7 +1002,7 @@ Workload models serve as inputs to analytical models, simulation models, and ben
 
 ---
 
-## 6.2 Workload Characterization, Service Demands & Components
+## Workload Characterization, Service Demands & Components
 **Workload characterization** relies on experimental measurements collected while systems operate under real workloads. Each arriving request is processed by one or more system resources (**stations**), incurring specific **service demands** (e.g., database access, function call, CPU time, memory usage, or remote calls).
 
 ![[DDS_DEP3_10_service_demands.png]]
@@ -1018,7 +1018,7 @@ Because arriving requests are often heterogeneous, we partition them into **work
 
 ---
 
-## 6.3 Data Collection, Statistical Analysis & Clustering
+## Data Collection, Statistical Analysis & Clustering
 ### Collecting Measures
 - **Active monitoring**: injects artificial, controlled workloads onto a real infrastructure solely for measurement.
 - **Passive monitoring**: observes the infrastructure during normal operation under its actual workload.
@@ -1038,7 +1038,7 @@ Special care is needed for **outliers** (components with atypical attribute valu
 
 ---
 
-## 6.4 Arrival Patterns, Random Variables & Distributions
+## Arrival Patterns, Random Variables & Distributions
 For a single workload component, we characterize its **arrival pattern** by its **rate** (how fast requests arrive), **regularity** (time between occurrences), and **correlation** (whether inter-arrival times are independent or correlated). The **inter-arrival time** is the elapsed time between one arrival and the next.
 
 ![[DDS_DEP3_25_interarrival.png]]
@@ -1069,7 +1069,7 @@ Common continuous distributions used in workload and dependability modeling:
 
 ---
 
-## 6.5 Validation, Calibration, Forecasting & Benchmarking
+## Validation, Calibration, Forecasting & Benchmarking
 - **Validation & Calibration**: Both the **actual workload** and the **synthetic workload** (generated by our model) are fed into the system, and their measured outputs (response time, throughput, etc.) are compared. If the discrepancy is unacceptable, we loop back to **model calibration** until accuracy is satisfactory.
 
 ![[DDS_DEP3_34_validation_calibration.png]]
@@ -1080,9 +1080,9 @@ Common continuous distributions used in workload and dependability modeling:
 
 ---
 
-# 7. Building a Performance Model 1 — Operational Laws and Queueing Theory (Lecture 23)
+# Building a Performance Model 1 — Operational Laws and Queueing Theory (Lecture 23)
 
-## 7.1 Performance Evaluation & Modeling Overview
+## Performance Evaluation & Modeling Overview
 
 Performance evaluation is needed throughout a computer system's entire life cycle:
 - **Design**: compare alternative architectures and choose the best one.
@@ -1097,7 +1097,7 @@ Performance can be viewed from two perspectives:
 
 ---
 
-## 7.2 Operational Laws (Valid for Every Performance Model)
+## Operational Laws (Valid for Every Performance Model)
 
 **Operational laws** are distribution-free mathematical identities that hold for *any* observed system over an observation interval $T$:
 - $A$: number of arrivals in $T$.
@@ -1139,7 +1139,7 @@ For capacity planning, we distinguish:
 
 ---
 
-## 7.3 Queueing Theory & the M/M/1 Queue
+## Queueing Theory & the M/M/1 Queue
 
 Because concurrent requests contend for finite shared resources (CPUs, disks, network links, locks), waiting lines build up and computer systems are naturally modeled as **networks of queues**.
 
@@ -1166,7 +1166,7 @@ $$N = \frac{\rho}{1 - \rho} = \frac{\lambda}{\mu - \lambda}, \qquad R = \frac{N}
 
 ---
 
-## 7.4 Kendall's Notation & Multi-Server Queues (M/M/k)
+## Kendall's Notation & Multi-Server Queues (M/M/k)
 
 **Kendall's notation** classifies single queues using 3 to 6 fields:
 $$A / S / c \,[/ k \,[/ p]] \,[/ Q]$$
@@ -1213,7 +1213,7 @@ Despite M/M/1's lower latency at low load, real distributed systems use **M/M/k*
 
 ---
 
-## 7.5 Queueing Networks: Open Jackson & Closed Networks
+## Queueing Networks: Open Jackson & Closed Networks
 
 Real systems consist of interconnected stations (**queueing networks**). In an **Open Jackson Network** (composed of M/M/k queues with probabilistic routing), **Jackson's Theorem** allows **piecewise (product-form) analysis**: each queue $i$ can be analyzed independently, and network-wide metrics are obtained by composition.
 
@@ -1266,11 +1266,11 @@ Finally, just like workload models, the **performance model** undergoes **valida
 
 ---
 
-# 8. Smart Contracts in Solidity
+# Smart Contracts in Solidity
 
 *(Based on `4.1 Smart Contracts in Solidity.pdf`)*
 
-## 8.1 Development Environment & Core Solidity Constructs
+## Development Environment & Core Solidity Constructs
 - **Remix IDE**: browser-based IDE for writing, compiling, deploying, and debugging Solidity smart contracts; can be connected to a local filesystem via **`remixd`** (`remixd -s <shared-folder> --remix-ide https://remix.ethereum.org`).
 - **Ether & Payment Modifiers**:
   - `payable`: required on functions (or addresses) that receive ETH.
@@ -1285,7 +1285,7 @@ Finally, just like workload models, the **performance model** undergoes **valida
 
 ---
 
-## 8.2 `SimpleWallet`: `receive()` vs `fallback()`
+## `SimpleWallet`: `receive()` vs `fallback()`
 When a contract receives Ether or a call that does not match any declared function signature, Solidity dispatches it between two special functions:
 
 ```mermaid
@@ -1304,7 +1304,7 @@ flowchart TD
 
 ---
 
-## 8.3 Gas Optimization & Visibility
+## Gas Optimization & Visibility
 Because every EVM opcode and storage slot costs gas:
 1. **Structs vs. Sub-Contracts**: storing data in a `struct` inside a mapping is roughly **$3\times$ cheaper in gas** than deploying a `new Contract()` per record.
 2. **Data Locations**:
@@ -1319,7 +1319,7 @@ Because every EVM opcode and storage slot costs gas:
 
 ---
 
-## 8.4 Tokens, Fungibility & Stablecoins
+## Tokens, Fungibility & Stablecoins
 > [!definition] Fungibility
 > - **Fungible Token**: every unit is interchangeable and identical in value/properties (e.g., ETH, EUR, ERC-20 tokens).
 > - **Non-Fungible Token (NFT)**: each token has a unique `tokenId` and distinct identity/provenance (e.g., ERC-721).
@@ -1328,7 +1328,7 @@ Because every EVM opcode and storage slot costs gas:
 
 ---
 
-## 8.5 The 2016 DAO Hack & Reentrancy Vulnerability
+## The 2016 DAO Hack & Reentrancy Vulnerability
 In 2016, **The DAO** lost ~3.6M ETH due to a **Reentrancy** vulnerability (leading to the Ethereum / Ethereum Classic hard fork).
 
 ### How Reentrancy Works
@@ -1367,7 +1367,7 @@ function withdraw() public {
 
 ---
 
-## 8.6 Token Standards & OpenZeppelin: ERC-20 & ERC-721
+## Token Standards & OpenZeppelin: ERC-20 & ERC-721
 Using audited libraries like **OpenZeppelin** prevents common security bugs and ensures ecosystem interoperability.
 
 | Standard | Type | Key Characteristics |
@@ -1387,7 +1387,7 @@ Using audited libraries like **OpenZeppelin** prevents common security bugs and 
 
 ---
 
-## 8.7 Classic Smart Contract Patterns: Voting & Sealed-Bid Auction
+## Classic Smart Contract Patterns: Voting & Sealed-Bid Auction
 - **Voting Contract**:
   - Uses `bytes32` for proposal names (more gas-efficient than `string`).
   - Supports **vote delegation** (`delegate(address to)`), accumulating `weight` onto the delegate's vote while preventing delegation loops.
@@ -1398,11 +1398,11 @@ Using audited libraries like **OpenZeppelin** prevents common security bugs and 
 
 ---
 
-# 9. Zero-Knowledge Proofs (ZKP) & ZK-SNARKs
+# Zero-Knowledge Proofs (ZKP) & ZK-SNARKs
 
 *(Based on `5  ZKP.pdf`)*
 
-## 9.1 Core Concepts & Arithmetic Circuits
+## Core Concepts & Arithmetic Circuits
 A **Zero-Knowledge Proof (ZKP)** lets a **Prover ($P$)** convince a **Verifier ($V$)** that a statement is true **without revealing the secret witness ($w$)** that makes it true.
 
 - **Public statement ($x$)**: known to both $P$ and $V$ (e.g., the layout of Ali Baba's cave, or the *Where's Waldo* image).
@@ -1416,7 +1416,7 @@ A **Zero-Knowledge Proof (ZKP)** lets a **Prover ($P$)** convince a **Verifier (
 
 ---
 
-## 9.2 SNARK: Succinct Non-Interactive ARgument of Knowledge
+## SNARK: Succinct Non-Interactive ARgument of Knowledge
 A **succinct preprocessing argument system** is a triple of algorithms $(S, P, V)$:
 
 ```mermaid
@@ -1446,7 +1446,7 @@ flowchart LR
 
 ---
 
-## 9.3 Types of Preprocessing (Setup) & Proof Systems Comparison
+## Types of Preprocessing (Setup) & Proof Systems Comparison
 The setup $S(C, r) \to (S_P, S_V)$ falls into three categories:
 1. **Trusted Setup per Circuit**: uses secret randomness $r$ ("toxic waste") specific to $C$. If $r$ is not destroyed, anyone knowing $r$ can **forge false proofs**. Mitigated via **MPC (Multi-Party Computation) ceremonies**: as long as **at least one** participant is honest and destroys their share, the setup is secure.
 2. **Trusted but Universal (Updatable) Setup**: secret $r$ is **independent of $C$** (one ceremony works for all circuits up to a given size).
@@ -1462,7 +1462,7 @@ The setup $S(C, r) \to (S_P, S_V)$ falls into three categories:
 
 ---
 
-## 9.4 Cryptographic Commitments & SNARK-Friendly Hashing
+## Cryptographic Commitments & SNARK-Friendly Hashing
 ### Commitment Schemes
 A prover $P$ commits to a secret $sn$ in two phases:
 - **Commit Phase**: $P$ picks random $r$ and sends $c = \text{COMM}(sn, r)$ to $V$.
@@ -1478,7 +1478,7 @@ Two required properties:
 
 ---
 
-## 9.5 Oracles, zkVMs & Real-World Applications
+## Oracles, zkVMs & Real-World Applications
 - **TLSNotary**: allows a prover to prove that specific data came from a genuine HTTPS/TLS web session (acting as a privacy-preserving decentralized oracle) without revealing private fields.
 - **zkVM (e.g., RISC Zero)**: proves arbitrary Rust/RISC-V program execution inside a ZK virtual machine; the program binary is identified by a cryptographic **`ImageID`**, eliminating the need to hand-craft arithmetic circuits.
 - **Proof of Provenance for Edited Photos (C2PA + ZKP)**:
@@ -1490,11 +1490,11 @@ Two required properties:
 
 ---
 
-# 10. From Web2.0 to Web3.0
+# From Web2.0 to Web3.0
 
 *(Based on `8 WEB3.pdf`)*
 
-## 10.1 Web2.0 vs. Web3.0 Architecture
+## Web2.0 vs. Web3.0 Architecture
 ```mermaid
 flowchart LR
     subgraph Web2["Web2.0 (Centralized)"]
@@ -1514,7 +1514,7 @@ flowchart LR
 
 ---
 
-## 10.2 Interacting with the Blockchain: `Web3.js`, Wallets & Testnets
+## Interacting with the Blockchain: `Web3.js`, Wallets & Testnets
 - **`Web3.js`**: JavaScript library enabling frontend web apps (or Node.js backends) to communicate with Ethereum/EVM nodes over **HTTP, WebSocket, or IPC** using JSON-RPC (reading contract state via `call()`, submitting state-changing transactions via `send()`, listening to events).
 - **Wallets (e.g., MetaMask)**: browser extension injecting a Web3 provider (`window.ethereum`), managing private keys locally, prompting the user to sign transactions, and connecting to networks (mainnet or **testnets** such as Sepolia / Rootstock funded via **faucets**).
 - **Local Development Workflow**:
@@ -1524,18 +1524,18 @@ flowchart LR
 
 ---
 
-## 10.3 Querying Blockchain Data: The Graph
+## Querying Blockchain Data: The Graph
 Reading complex historical or aggregated data directly from smart contract storage/logs via RPC is slow and impractical.
 - **The Graph**: a decentralized **indexing protocol** for blockchain data.
 - Developers define a **Subgraph** specifying which smart contracts and **events** to index; off-chain indexers process blockchain logs and expose fast, structured **GraphQL APIs** to dApp frontends.
 
 ---
 
-# 11. Dependability Evaluation & Chaos Engineering (Lecture 24)
+# Dependability Evaluation & Chaos Engineering (Lecture 24)
 
 *(Based on `DEP5. DDS-Lecture24-DEPENDABILITY EVALUATION.pdf`)*
 
-## 11.1 Dependability Recalls, Redundancy & Diversity
+## Dependability Recalls, Redundancy & Diversity
 - **Cost of Downtime**: at hyperscale (e.g., Google-scale clusters with thousands of machines, disks, and racks), hardware/network/power failures are **normal daily events**, not rare exceptions.
 - **Four Types of Redundancy** (to achieve Fault Tolerance):
   1. **Hardware redundancy**: duplicate physical components (e.g., multiple servers, RAID disks).
@@ -1547,7 +1547,7 @@ Reading complex historical or aggregated data directly from smart contract stora
 
 ---
 
-## 11.2 Reliability $R(t)$, Failure Function $Q(t)$ & Failure Rate $\lambda(t)$
+## Reliability $R(t)$, Failure Function $Q(t)$ & Failure Rate $\lambda(t)$
 
 > [!definition] Reliability vs. Availability
 > - **Reliability $R(t)$**: conditional probability that the system performs correctly **throughout the entire interval $[t_0, t]$** (zero failures in $[t_0, t]$), given it was working at $t_0$.
@@ -1581,7 +1581,7 @@ Reading complex historical or aggregated data directly from smart contract stora
 
 ---
 
-## 11.3 Repairable Systems & Steady-State Availability
+## Repairable Systems & Steady-State Availability
 For **repairable systems**, we track both failure and repair events (assuming independent failures and repairs):
 - **MTBF (Mean Time Between Failures)**: expected operational time before a new failure ($\lambda = 1/\text{MTBF}$).
 - **MTTR (Mean Time To Repair)**: average time to repair or replace a faulty component ($\mu = 1/\text{MTTR}$).
@@ -1603,7 +1603,7 @@ With transition matrix $P = \begin{bmatrix} 1 - \lambda & \lambda \\ \mu & 1 - \
 
 ---
 
-## 11.4 Combinatorial Evaluation: Serial, Parallel & Hybrid (M-out-of-N)
+## Combinatorial Evaluation: Serial, Parallel & Hybrid (M-out-of-N)
 
 Assuming independent component failures:
 
@@ -1665,7 +1665,7 @@ flowchart LR
 
 ---
 
-## 11.5 Extra Material: Chaos Engineering
+## Extra Material: Chaos Engineering
 > [!definition] Chaos Engineering
 > The discipline of **experimenting on a distributed system** in order to build confidence in the system's capability to **withstand turbulent conditions in production** (pioneered by Netflix with **Chaos Monkey** and **Chaos Kong**).
 
@@ -1680,11 +1680,11 @@ flowchart LR
 
 ---
 
-# 12. Building a Performance Model 2 — Simulation (Lecture 25)
+# Building a Performance Model 2 — Simulation (Lecture 25)
 
 *(Based on `DEP6. DDS-Lecture25-BUILDING A PERFORMANCE MODEL 2 – SIMULATION.pdf`)*
 
-## 12.1 Why Simulation & Taxonomy of Models
+## Why Simulation & Taxonomy of Models
 When a distributed system violates the simplifying assumptions of analytical queueing models (e.g., non-exponential arrivals/service, complex routing, protocol timeouts, dynamic failures), we build a **simulation model**.
 
 - **System Types**:
@@ -1698,7 +1698,7 @@ When a distributed system violates the simplifying assumptions of analytical que
 
 ---
 
-## 12.2 Discrete-Event Simulation (DES) & Time Advance
+## Discrete-Event Simulation (DES) & Time Advance
 In **Discrete-Event Simulation (DES)**, the system state changes only at discrete epochs when **events** occur.
 
 ### Time-Advance Mechanisms
@@ -1728,7 +1728,7 @@ flowchart TD
 
 ---
 
-## 12.3 Single-Server Queueing System Example
+## Single-Server Queueing System Example
 Consider a single-server FIFO queue with interarrival times $A_i$ and service times $S_i$, stopping when $n = 6$ customers have completed their delay in queue:
 - **Events**: *Arrival* (if server idle, start service and schedule Departure; else enqueue) and *Departure* (if queue non-empty, dequeue next customer, record delay, schedule next Departure; else set server idle).
 - **Key Output Metrics**:
@@ -1738,7 +1738,7 @@ Consider a single-server FIFO queue with interarrival times $A_i$ and service ti
 
 ---
 
-## 12.4 Simulation Tools & Dependability Study Methodology
+## Simulation Tools & Dependability Study Methodology
 | Tool | Language / Paradigm | Key Features & Use Cases |
 | :--- | :--- | :--- |
 | **SimPy** | Python (process-based DES) | Processes written as Python **generators** (`yield env.timeout(...)`); built-in `Environment` and `Resource` primitives for queues/locks. |
@@ -1755,7 +1755,7 @@ Consider a single-server FIFO queue with interarrival times $A_i$ and service ti
 
 ---
 
-# 13. Impact of Distributed Computing & Grassroots Systems
+# Impact of Distributed Computing & Grassroots Systems
 
 *(Based on `Impact of Distributed Computing.pdf` — DISC 2026 Panel Notes)*
 
