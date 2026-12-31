@@ -20,3 +20,5 @@ Building a dependable distributed system introduces seven challenges:
 1. Heterogeneity: diverse hardware, OS and languages that are handled via middleware and virtual machines. The protocol is the only thing that cannot be heterogeneous. 
 2. Openness ($\neq$ transparency): is a system's capability to be extended and re-implemented, enabled by:
 	1. well-defined interfaces;
+	2. complete specifications, describing behavior without dictating implementation details. 
+	The openness also has six property:
