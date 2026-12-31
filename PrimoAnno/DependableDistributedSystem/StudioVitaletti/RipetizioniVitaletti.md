@@ -6,4 +6,4 @@ A system is an entity that interacts with other entities. The dependability is t
 5. Maintainability: the ability to modify and repair;
 6. Robustness: keeping the system available even if the environment changes.
 
-When we have a transition from correct 
+When we have a transition from correct service to incorrect service, we have a threat chain that describes the behave of the..... The threat chain is: fault causes error 
