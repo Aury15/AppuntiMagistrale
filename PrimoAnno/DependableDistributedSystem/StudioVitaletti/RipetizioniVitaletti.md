@@ -16,3 +16,6 @@ We have four method to attain dependability:
 
 Fault prevention and fault tolerance aim to deliver a trustworthy service, while the other two aim to justify that the system meets its functional, dependability and security requirements. 
 
+Building a dependable distributed system introduces seven challenges:
+1. Heterogeneity: diverse hardware, OS and languages that are handled via middleware and virtual machines. The protocol is the only thing that cannot be heterogeneous. 
+2. Openess 
