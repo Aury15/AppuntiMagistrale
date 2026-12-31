@@ -12,4 +12,7 @@ We have four method to attain dependability:
 1. Fault prevention;
 2. Fault tolerance;
 3. Fault removal;
-4. Fault forecasting: estimate the present number, future incidence and like
+4. Fault forecasting: estimate the present number, future incidence and likely the consequences of fault- 
+
+Fault prevention and fault tolerance aim to deliver a trustworthy service, while the other two aim to justify that the system meets its functional, dependability and security requirements. 
+
