@@ -22,3 +22,9 @@ Building a dependable distributed system introduces seven challenges:
 	1. well-defined interfaces;
 	2. complete specifications, describing behavior without dictating implementation details. 
 	The openness also has six property:
+		1. Interoperability;
+		2. Portability; 
+		3. Flexibility;
+		4. Add-on features;
+		5. Evolvability;
+		6. Self-*
