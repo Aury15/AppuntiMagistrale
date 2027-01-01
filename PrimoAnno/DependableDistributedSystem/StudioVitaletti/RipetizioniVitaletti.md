@@ -55,4 +55,5 @@ A hash function maps an arbitrary-length input $x$ to a fixed-size $k$-bit outpu
 - **P1, fast to compute**: compute $H(x)$ is computationally cheap;
 - **P2, low probability of collision:** $H(x) = H(x') \text{ for } x \neq x'$  occurs with very low probability. To minimize collisions, $H$ must distribute outputs uniformly over $Y$ (approximating a **Random Oracle**). By the **Birthday Paradox**, the probability of at least one collision among $m$ hashes of size $k$ bits is approximately: $P(\text{collision}) \approx 1 - e^{(-m^2 \cdot 2^{-k})}$ 
 A cryptographic hash function adds a third property: 
-- **P3, pre image & collision resistance**: Given $y'$ is impossible to find any $x'$ such that $H(x') = y'$ (only with brute-force attack) + its impossible to find two disinct inputs $x \neq x'$ such that $H(x) = H(x')$
+- **P3, pre image & collision resistance**: Given $y'$ is impossible to find any $x'$ such that $H(x') = y'$ (only with brute-force attack) + its impossible to find two disinct inputs $x \neq x'$ such that $H(x) = H(x')$. 
+
