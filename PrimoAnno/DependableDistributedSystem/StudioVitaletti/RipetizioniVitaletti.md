@@ -30,6 +30,7 @@ Building a dependable distributed system introduces seven challenges:
 		6. Self-*
 3. Scalability: a system is scalable if it maintains adequate performance even as the number of users or resources grows by order of magnitude. Centralization is fundamentally against scalability, the primary solution is replication (that introudces data consistency, service coordination)
 ....
+Blockchain
 
 A blockchain is a distributed ledger capable of recording transactions in an immutable, verifiable and permanent way.  
 A blockchain system ys characterized by two important question:
@@ -40,4 +41,13 @@ A blockchain system ys characterized by two important question:
 	1. Private: the read/write access is restriced to authorized participant;
 	2. Public: anyone can read the ledger and submit trnsactions.
 The fundamental challenge in blockchains is moving  from trust to consensus. Without a central authority, nodes must agree on a single global order of transactions on their own. Because of network delays and lost messages, different nodes see different transactions in different orders, so consensus is needed to make everyone converge to the same ledger. 
-To build a blockchain, six core technologies work together: asymmetric 
+To build a blockchain, six core technologies work together: 
+3. asymmetric encryption
+4. Hash functions
+5. Merkle trees
+6. Key-value databases
+7. P2P communication protocols
+8. Consenus
+
+Hash functions & cryptographic hashes
+
