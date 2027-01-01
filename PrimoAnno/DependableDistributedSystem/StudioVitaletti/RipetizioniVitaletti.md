@@ -67,4 +67,4 @@ A bitcoin block consists of two block:
 	3. Timestamp;
 	4. Difficluty target: how much is difficult the PoW puzzle?
 	5. Nonce: is a random/arbitrary number in the block header that miners repeatedly change (brute-force) until the hash of the block header is below the difficulty target.
-![[RipetizioniVitaletti-1798841541335.webp|549]]
+![[RipetizioniVitaletti-1798841541335.webp|549]]Block ordering is guaranteed by the hash-linked structure, block timestamps w
