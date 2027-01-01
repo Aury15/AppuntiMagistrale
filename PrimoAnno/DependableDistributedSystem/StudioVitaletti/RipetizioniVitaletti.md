@@ -35,4 +35,7 @@ A blockchain is a distributed ledger capable of recording transactions in an imm
 A blockchain system ys characterized by two important question:
 1. Who decides what transactions are recordered and in which order (consensus)?
 	1. Permissioned: only an authorized set of nodes participates in consensus.
-	2. Permissionless: anu node can join and partecipate in consensus
+	2. Permissionless: any node can join and partecipate in consensus
+2. Who can read the transactions written on chain or submit new proposals?
+	1. Private: the read/write access is restriced to authorized participant;
+	2. Public
