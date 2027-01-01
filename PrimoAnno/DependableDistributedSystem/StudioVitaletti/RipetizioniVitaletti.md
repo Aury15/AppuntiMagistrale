@@ -59,4 +59,5 @@ A cryptographic hash function adds a third property:
 The main uses of cryptographic hashes in blockchains are: chain of blocks, commitments of a value, hash pointers, has puzzles (PoW), tamper-proof data structures (Merkle trees), digital signatures.
 
 Block structure, chaining and time 
-
+A bitcoin block consists of 
+![[RipetizioniVitaletti-1798841087703.webp]]
