@@ -63,5 +63,8 @@ A bitcoin block consists of two block:
 - Block body, the list of the transaction;
 - Block header, that contains the five metadata that seal the entire block:
 	1. Previous block hash: hash of the header of the previous block, is the ring that create the chain, if someone alter a past block then the hash change and every subsequent block "detatch";
-	2. Merkle root, an hash that resume every transaction present on the body. If someone modify a cent in a transac
+	2. Merkle root, an hash that resume every transaction present on the body. If someone modify a cent in a transaction on the body the merkle root change so change the header's hash and the chain is destroyed;
+	3. Timestamp;
+	4. Difficluty target: how much is difficult the PoW puzzle?
+	5. Nonce: the number of the
 ![[RipetizioniVitaletti-1798841087703.webp]]
