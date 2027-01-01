@@ -51,4 +51,6 @@ To build a blockchain, six core technologies work together:
 
 Hash functions & cryptographic hashes
 
-A hash function maps an arbitrary-length input $x$ to a fixed-size $k$-bit output $y = H(x) \in Y$, where $||$  
+A hash function maps an arbitrary-length input $x$ to a fixed-size $k$-bit output $y = H(x) \in Y$, where $|Y| = 2^k$ . A good hash function satisfies two baseline properties:
+- **P1, fast to compute**: compute $H(x)$ is computationally cheap;
+- **P2, low probability of co**
