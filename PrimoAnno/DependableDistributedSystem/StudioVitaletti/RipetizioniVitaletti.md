@@ -29,3 +29,7 @@ Building a dependable distributed system introduces seven challenges:
 		5. Evolvability;
 		6. Self-*
 3. Scalability: a system is scalable if it maintains adequate performance even as the number of users or resources grows by order of magnitude. Centralization is fundamentally against scalability, the primary solution is replication (that introudces data consistency, service coordination)
+....
+
+A blockchain is a distributed ledger capable of recording transactions in an immutable, verifiable and permanent way.  
+A 
