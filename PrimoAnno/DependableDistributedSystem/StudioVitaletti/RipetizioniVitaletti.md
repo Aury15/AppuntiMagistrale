@@ -61,5 +61,6 @@ The main uses of cryptographic hashes in blockchains are: chain of blocks, commi
 Block structure, chaining and time 
 A bitcoin block consists of two block: 
 - Block body, the list of the transaction;
-- Block header, that contains the five metadata that 
+- Block header, that contains the five metadata that seal the entire block:
+	1. Previous block hash: hash of the header of the previous block, is the ring that create the chain, if someone alter a past block then the 
 ![[RipetizioniVitaletti-1798841087703.webp]]
