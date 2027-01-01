@@ -38,4 +38,5 @@ A blockchain system ys characterized by two important question:
 	2. Permissionless: any node can join and partecipate in consensus
 2. Who can read the transactions written on chain or submit new proposals?
 	1. Private: the read/write access is restriced to authorized participant;
-	2. Public
+	2. Public: anyone can read the ledger and submit trnsactions.
+The fundamental challenge in blockchains is moving  from trust to consensus 
