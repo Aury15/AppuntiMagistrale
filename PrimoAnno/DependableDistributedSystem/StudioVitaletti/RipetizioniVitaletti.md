@@ -39,4 +39,4 @@ A blockchain system ys characterized by two important question:
 2. Who can read the transactions written on chain or submit new proposals?
 	1. Private: the read/write access is restriced to authorized participant;
 	2. Public: anyone can read the ledger and submit trnsactions.
-The fundamental challenge in blockchains is moving  from trust to consensus 
+The fundamental challenge in blockchains is moving  from trust to consensus. _"Without a central authority, nodes must agree on a single global order of transactions on their own. Because of network delays and lost messages, different nodes see different transactions in different orders (**information asymmetry**), so consensus is needed to make everyone converge to the same ledger._
