@@ -53,4 +53,4 @@ Hash functions & cryptographic hashes
 
 A hash function maps an arbitrary-length input $x$ to a fixed-size $k$-bit output $y = H(x) \in Y$, where $|Y| = 2^k$ . A good hash function satisfies two baseline properties:
 - **P1, fast to compute**: compute $H(x)$ is computationally cheap;
-- **P2, low probability of co**
+- **P2, low probability of collision:** $H(x) = H(x') \text{ for } x \neq x'$  occurs with very low probability. To minimize collision 
