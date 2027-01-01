@@ -33,4 +33,6 @@ Building a dependable distributed system introduces seven challenges:
 
 A blockchain is a distributed ledger capable of recording transactions in an immutable, verifiable and permanent way.  
 A blockchain system ys characterized by two important question:
-1. Who decides what transactions are recordered and in which order (consensus)
+1. Who decides what transactions are recordered and in which order (consensus)?
+	1. Permissioned: only an authorized set of nodes participates in consensus.
+	2. Permissionless: anu node can join and partecipate in consensus
