@@ -95,4 +95,5 @@ Transaction malleability & segwit
 Digital signature, pseudonymity & privacy
 
 A digital signature binds a transaction to its author using asymmetric cryptography: the singer signs the transaction hash with their privare key and any verifier checks the signature using the corrisponding publick key. 
-![[RipetizioniVitaletti-1798887062532.webp]]In a decentralized blockchain we do not need a certification authority, the blockchain addresses are derived directly from public keys. 
+![[RipetizioniVitaletti-1798887062532.webp]]In a decentralized blockchain we do not need a certification authority, the blockchain addresses are derived directly from public keys. Because generating a new key pair is free and requires no registration, a single user can create multiple identities effortlessly—a property known as pseudo-anonymity. Pseudo-anonymity is not full anonymity: all addresses are public on the ledger and the transaction history can be analyzed. 
+
