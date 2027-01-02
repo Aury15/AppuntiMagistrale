@@ -128,5 +128,9 @@ How the UTXO Model Works (Step-by-Step)
 > - **Implicit Fee:** BTC$\to 2 - (0.5 + 1.49) = 0.01\text{ BTC} \to$ Miner![[RipetizioniVitaletti-1798887893304.webp]]
 
 Verification relies on asymmetric cryptography: $\text{Signature} = \text{Sign}(\text{msg}, SK_{\text{User}}), \quad \text{Verify}(\text{msg}, \text{Signature}, PK_{\text{User}}) == \text{True}$
-
-
+![[RipetizioniVitaletti-1798888121785.webp]]
+The four benefits of the UTXO model
+1. **Better Parallelization and Concurrency**: transactions spending disjoint UTXOs can be validated in parallel with no shared global state.
+2. **Simpler Verification and Stateless Validation**: each transaction is self-contained; nodes only check whether the referenced UTXOs are unspent (no race conditions). *(Trade-off: complex stateful smart contracts are harder to build than in account-based systems like Ethereum.)*
+3. **Improved Privacy**: encouraging fresh addresses for change outputs makes tracking slightly harder.
+4. **Inherent Double-Spend Protection**: each UTXO can be consumed only once, preventing double-spending without complex locks or mutexes.
