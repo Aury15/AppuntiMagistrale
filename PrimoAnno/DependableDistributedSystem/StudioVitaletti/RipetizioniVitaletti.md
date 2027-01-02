@@ -109,3 +109,4 @@ Users can obtain BTC in four ways:
 
 The Unspent Transaction output (UTXO) model
 
+In this model we do not have the Account Model, that is like a bank account, but we have the UTXO model: do not exist 
