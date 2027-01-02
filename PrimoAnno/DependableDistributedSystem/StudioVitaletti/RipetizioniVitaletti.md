@@ -72,5 +72,14 @@ In the blockchain we have a trustless system and the only way to be 100% certain
 
 Transaction IDs, malleability & SegWit
 
-In Bitcoin each transaction in uniquely identified by its **TXID** computed ash the double SHA-256 of the serialazed raw transaction bytes. 
+In Bitcoin each transaction in uniquely identified by its **TXID** computed ash the double SHA-256 of the serialazed raw transaction bytes with the resulting byte order reversed. 
 
+```python
+import hashlib
+transaction_bytes = bytes.fromhex(transaction_hex)
+tx_hash = hashlib.sha256(hashlib.sha256(transaction_bytes).digest()).digest()
+txid = tx_hash[::-1].hex()
+```
+
+Transaction malleability 
+Bitcoin suffered from transaction malleability: 
