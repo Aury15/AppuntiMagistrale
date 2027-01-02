@@ -68,4 +68,7 @@ A bitcoin block consists of two block:
 	4. Difficluty target: how much is difficult the PoW puzzle?
 	5. Nonce: Without the nonce, the block header would be fixed and a miner could only compute a single hash; the nonce is the free variable miners iterate over to generate different hashes until they find one below the difficulty target (a treshold)
 ![[RipetizioniVitaletti-1798885082297.webp]]The block header alone is sufficent to chekc the integrity of the blockchain.![[RipetizioniVitaletti-1798841541335.webp|549]]Block ordering is guaranteed by the hash-linked structure, block timestamps record when the miner claims to have created the block. Timestamps serve three roles: adjusting mining difficulty, supporting time-locked transaction and increasing the search space. 
-In the blockchain we have a trustless system and the only way to be 100% certain of the blockchain's integrity is to run a **full node**, download the entire blockchain a
+In the blockchain we have a trustless system and the only way to be 100% certain of the blockchain's integrity is to run a **full node** (a computer connected to the P2P network of the blockchain, download the entire blockchain and verify every block delegating verification to someone else that reintroduces trust. Once verified, u can query your local node using RPC interfaces.
+
+Transaction IDs, malleability & SegWit
+
