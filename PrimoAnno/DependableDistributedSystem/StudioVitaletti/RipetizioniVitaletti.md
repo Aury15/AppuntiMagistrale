@@ -72,5 +72,5 @@ In the blockchain we have a trustless system and the only way to be 100% certain
 
 Transaction IDs, malleability & SegWit
 
-In Bitcoin each transaction in uniquely identified by its **TXID** computed ash the double SHA-256 of the serial
+In Bitcoin each transaction in uniquely identified by its **TXID** computed ash the double SHA-256 of the serialazed raw transaction bytes. 
 
