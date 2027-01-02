@@ -157,4 +157,5 @@ A merkle tree is a bynary hash tree where:
 - Internal nodes are hashes of the concatenation of their two children: $H(H_L || h_R)$ (if the number of nodes at a level is odd, the last one is duplicated).
 - The merkle root is the only hash in the header of the tree, stored in the block header.
 ![[RipetizioniVitaletti-1798889126012.webp]]How it works: Imagine that a Light Node has only the Block Header (meaning it knows the Merkle Root, but has not downloaded the transactions) and you want to verify that tx3 is indeed in that block:
-1. Asks to a full node the merkle proof, the verification path. The full node s
+1. Asks to a full node the merkle proof, the verification path. The Full Node sends it only the "sibling" hashes needed along the path from tx3 to the root;
+2. The light node calculate $H(x_3)$ and combine it with the sibling hash going back up to the top and 
