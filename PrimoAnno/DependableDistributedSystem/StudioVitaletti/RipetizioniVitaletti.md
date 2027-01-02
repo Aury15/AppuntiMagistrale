@@ -94,4 +94,5 @@ Transaction malleability & segwit
 
 Digital signature, pseudonymity & privacy
 
-A digital signature binds a transaction to its author using asymmetric cryptography: the singer signs the transaction hash with their privare key and any verifier check
+A digital signature binds a transaction to its author using asymmetric cryptography: the singer signs the transaction hash with their privare key and any verifier checks the signature using the corrisponding publick key. 
+![[RipetizioniVitaletti-1798887062532.webp]]In a decentralized blockchain we do not need a certification authority, the blockchain addresses are derived directly from public keys. 
