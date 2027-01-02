@@ -99,5 +99,8 @@ A digital signature binds a transaction to its author using asymmetric cryptogra
 
 Digital signatures provide the three pillars of transaction security: Identity, Immutability, and Verifiability.
 
-Obtaining tokens & UTXO model
+Obtaining tokens (BTC) & UTXO model
 
+Users can obtain BTC in four ways:
+1. Receving transaction from others;
+2. Mining
