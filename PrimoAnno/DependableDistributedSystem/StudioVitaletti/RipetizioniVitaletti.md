@@ -140,4 +140,5 @@ Merkle tree
 How can a Light Node verify that a transaction `txI` is genuinely included in Block 21 without downloading all transactions in the block? Using a **Merkle Proof**!
 A merkle tree is a bynary hash tree where: 
 - Leaves are hashes of individual transaction $H(x_i)$
-- Internal nodes are hashes of the concatenation of their two children: $H(H_L || h_R)$
+- Internal nodes are hashes of the concatenation of their two children: $H(H_L || h_R)$ (if the number of nodes at a level is odd, the last one is duplicated).
+- The merkle root is the only hash in the header of the tree, stor
