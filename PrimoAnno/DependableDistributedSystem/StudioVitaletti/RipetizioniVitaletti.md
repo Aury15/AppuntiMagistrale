@@ -137,4 +137,4 @@ The four benefits of the UTXO model
 
 Merkle tree
 
-How can a Light Node verify that a transaction txI is genuinely included in Block 21 without downloading all transactions in the block? Using a Merkle Proof!
+How can a Light Node verify that a transaction 'txI' is genuinely included in Block 21 without downloading all transactions in the block? Using a Merkle Proof!
