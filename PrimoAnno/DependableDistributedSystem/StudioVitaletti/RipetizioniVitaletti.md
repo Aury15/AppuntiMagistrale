@@ -67,4 +67,4 @@ A bitcoin block consists of two block:
 	3. Timestamp, creation of the body;
 	4. Difficluty target: how much is difficult the PoW puzzle?
 	5. Nonce: Without the nonce, the block header would be fixed and a miner could only compute a single hash; the nonce is the free variable miners iterate over to generate different hashes until they find one below the difficulty target (a treshold)
-![[RipetizioniVitaletti-1798841541335.webp|549]]Block ordering is guaranteed by the hash-linked structure, block timestamps record when the miner claims to have created the block. Timestamps serve three roles: adjusting mining difficulty, supporting time-locked transaction and increasing the search space. 
+![[RipetizioniVitaletti-1798885082297.webp]]![[RipetizioniVitaletti-1798841541335.webp|549]]Block ordering is guaranteed by the hash-linked structure, block timestamps record when the miner claims to have created the block. Timestamps serve three roles: adjusting mining difficulty, supporting time-locked transaction and increasing the search space. 
