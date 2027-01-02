@@ -82,4 +82,9 @@ txid = tx_hash[::-1].hex()
 ```
 
 Transaction malleability 
-Bitcoin suffered from transaction malleability: an attacker could slighltly modify a non-signed part of a transaction before it was confirmed in a block, changing its **TXID** while keeping the transaction valid and moving the exact same coins to the intended recipient. How it its possible? When someone signs the transaction, the digital signature covers the sender, the recipient, and the amounts, but it cannot sign itself. The TXID is calculated by hashing the entire transaction, digital signature incluse. So an attacker can change the lenght of the signature, for example, the signature remain valid but the hash (TXID) change completly. Its dangerous because if, the transaction is validate (but not in the block), and someone accept this transaction and uses is for create another TXID the other block are destroyed
+ **Before SegWit, Bitcoin suffered from transaction malleability:** an attacker could slightly modify a non-signed part of a transaction _before_ it was confirmed in a block, changing its **TXID** while keeping the transaction valid and moving the exact same coins to the intended recipient.
+**How is this possible?** When someone signs a transaction, the digital signature covers the sender, recipient, and amounts, **but it cannot sign itself**. However, the TXID was calculated by hashing the entire transaction, **including the digital signature**. Therefore, an attacker could slightly alter the signature's **length encoding** (or add dummy bytes): the signature remains valid, **but the hash (TXID) changes completely**.
+**Why is it dangerous?** If a transaction is valid (but still **unconfirmed** in a block) and someone accepts it to create a **dependent transaction** referencing its old TXID, that dependent transaction **breaks (becomes invalid)** if the mutated version with the new TXID is confirmed instead.
+
+>[!solution]
+>SegWit solved this by moving the signature (witness) outside the base transaction data used to compute the TXID, also increasing effective block capacity.
