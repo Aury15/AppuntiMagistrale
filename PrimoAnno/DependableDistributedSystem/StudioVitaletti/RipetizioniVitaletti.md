@@ -82,4 +82,4 @@ txid = tx_hash[::-1].hex()
 ```
 
 Transaction malleability 
-Bitcoin suffered from transaction malleability: an attacker could slighltly modify a non-signed part of a transaction before it was confirmed in a block, changing its **TXID** while keeping the transaction valid and moving the exact same coins to the intended recipient. How it its possible? When someone sign the transaction 
+Bitcoin suffered from transaction malleability: an attacker could slighltly modify a non-signed part of a transaction before it was confirmed in a block, changing its **TXID** while keeping the transaction valid and moving the exact same coins to the intended recipient. How it its possible? When someone signs the transaction, the digital signature covers the sender, the recipient, and the amounts, but it cannot sign itself.
