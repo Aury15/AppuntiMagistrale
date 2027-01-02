@@ -81,10 +81,10 @@ tx_hash = hashlib.sha256(hashlib.sha256(transaction_bytes).digest()).digest()
 txid = tx_hash[::-1].hex()
 ```
 
-Transaction malleability 
+Transaction malleability & segwit
  **Before SegWit, Bitcoin suffered from transaction malleability:** an attacker could slightly modify a non-signed part of a transaction _before_ it was confirmed in a block, changing its **TXID** while keeping the transaction valid and moving the exact same coins to the intended recipient.
 **How is this possible?** When someone signs a transaction, the digital signature covers the sender, recipient, and amounts, **but it cannot sign itself**. However, the TXID was calculated by hashing the entire transaction, **including the digital signature**. Therefore, an attacker could slightly alter the signature's **length encoding** (or add dummy bytes): the signature remains valid, **but the hash (TXID) changes completely**.
 **Why is it dangerous?** If a transaction is valid (but still **unconfirmed** in a block) and someone accepts it to create a **dependent transaction** referencing its old TXID, that dependent transaction **breaks (becomes invalid)** if the mutated version with the new TXID is confirmed instead.
 
 >[!solution]
->SegWit solved this by moving the signature (witness) outside the base transaction data used to compute the TXID, also increasing effective block capacity.
+>SegWit solved this by moving the signature (witness) outside the base transaction data used to compute the TXID, also increasing effective block capacity. So SegWit delete the transaction malleability, because changing the signature does not change the TXID, and increases the througghput
