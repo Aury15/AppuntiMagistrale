@@ -134,3 +134,7 @@ The four benefits of the UTXO model
 2. **Simpler Verification and Stateless Validation**: each transaction is self-contained; nodes only check whether the referenced UTXOs are unspent (no race conditions). *(Trade-off: complex stateful smart contracts are harder to build than in account-based systems like Ethereum.)*
 3. **Improved Privacy**: encouraging fresh addresses for change outputs makes tracking slightly harder.
 4. **Inherent Double-Spend Protection**: each UTXO can be consumed only once, preventing double-spending without complex locks or mutexes.
+
+Merkle tree
+
+How can a Light Node verify that a transaction txI is genuinely included in Block 21 without downloading all transactions in the block? Using a Merkle Proof!
