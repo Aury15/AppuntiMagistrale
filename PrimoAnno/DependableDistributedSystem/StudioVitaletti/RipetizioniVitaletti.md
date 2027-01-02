@@ -109,4 +109,12 @@ Users can obtain BTC in four ways:
 
 The Unspent Transaction output (UTXO) model
 
-In this model we do not have the Account Model, that is like a bank account, but we have the UTXO model: do not exist any account balances saved on chain . There only exist "banknotes" that have not yet been spent, called UTXOs, which are produced by previous transactions.
+In this model we do not have the Account Model, that is like a bank account, but we have the UTXO model: do not exist any account balances saved on chain . 
+- To determine how much money you have (Balance): There is no "balance" field on the blockchain. The wallet (via an indexer) scans past transactions and sums up all the UTXOs associated with your addresses that have not yet been spent.
+- To spend/make a payment: You select one or more of your existing UTXOs to serve as inputs and consume them in their entirety (much like a physical banknote that cannot be torn into pieces). To prove they belong to you, you attach an "unlocking script" (scriptSig)—a digital signature created with your private key (SK).
+- To send funds to a recipient: You create an output (a new UTXO) containing the payment amount, along with a "locking script" (scriptPubKey) tied to the recipient's public key (PK_Bob), ensuring that only they can spend it in the future.
+- To receive change: If the value of your input UTXO(s) exceeds the amount you need to pay, you create a second output that sends the difference back to yourself (PK_Alice—ideally to a new address for better privacy). If you forget to create this "change" output, the entire remainder goes to the miner!
+
+To pay the miner's fee: There is no explicit "fee" field; instead, the fee is implicit, calculated as the difference: Fee = ∑Inputs − ∑Outputs.
+
+To verify a transaction (nodes): Network nodes check that (1) the UTXOs used as inputs actually exist and have not already been spent, (2) the signatures are valid (Verify == True), and (3) the sum of the inputs is greater than or equal to the sum of the outputs (∑Inputs ≥ ∑Outputs).
