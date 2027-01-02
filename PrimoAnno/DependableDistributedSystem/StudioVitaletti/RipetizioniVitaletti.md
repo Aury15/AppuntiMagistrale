@@ -161,5 +161,23 @@ A merkle tree is a bynary hash tree where:
 2. The light node calculate $H(x_3)$ and combine it with the sibling hash going back up to the top and compare the result with the Merkle Root of its header.
 3. If they match $\to tx3$ is 100% verified within the block and has not been altered!![[RipetizioniVitaletti-1798889306742.webp]]Its convenient because a merkle tree proof requires only $O(log_2 n)$ sibling hashes not $n$ like the full node that need to download all the list. 
 
-Traditional paymens, CBDCs & Cryptocurriencies 
+## Traditional Payments, CBDCs & Cryptocurrencies
 Traditional payment networks rely on centralized intermediaries (issuing banks, acquiring banks, card networks like Visa/Mastercard) that clear and settle transactions, whereas blockchain networks replace intermediaries with a shared P2P ledger and consensus.
+
+![[DDS_2_52_payments_network.png]]
+
+### Central Bank Digital Currencies (CBDCs) vs. Cryptocurrencies
+| Dimension | CBDC | Cryptocurrency |
+|:--- |:--- |:--- |
+| **Control** | Centralized, managed by a central bank | Decentralized, no single authority |
+| **Legal Tender** | Official state-backed legal tender | Generally not legal tender |
+| **Stability** | Stable (pegged 1:1 to fiat currency) | High price volatility |
+| **Privacy** | Selective privacy; KYC/identity required | Pseudonymous; public ledger |
+| **Technology** | Centralized DBs or permissioned ledgers | Public, permissionless blockchains |
+
+### Currency vs. Cryptocurrency: Creation, Correctness & Privacy
+![[DDS_2_55_currency_vs_crypto.png]]
+
+- **Creation & Authenticity**: Fiat currency relies on central-bank issuance, physical watermarking, and bank security systems. Cryptocurrencies mint money according to open protocol rules and prove authenticity via **digital signatures**.
+- **Correctness & Auditing**: Traditional systems require trusting banks and payment gateways. Cryptocurrencies have open-source protocols, formal proofs, and public ledgers where **anyone can audit every transaction** (with accounts as public keys $PK_a$ and payments validated by consensus).
+- **Privacy**: In traditional digital payments, the source bank, destination bank, and payment gateway (e.g., Visa) see the payment. In public cryptocurrencies, **everyone** sees the payment on-chain (though identities remain pseudonymous).
