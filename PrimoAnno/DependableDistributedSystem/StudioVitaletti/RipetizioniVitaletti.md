@@ -115,7 +115,7 @@ How the UTXO Model Works (Step-by-Step)
  - **To spend / make a payment:** Select one or more existing UTXOs as **inputs** and consume them **in their entirety** (like a physical banknote that cannot be torn). To prove ownership, attach an **unlocking script** (`scriptSig`)—a digital signature created with your private key (SKSKSK).
  - **To send funds to a recipient:** Create an **output** (a new UTXO) with the payment amount and a **locking script** (`scriptPubKey`) tied to the recipient's public key (PKBobPK_{\text{Bob}}PKBob​), so only they can spend it in the future.
 - **To receive change:** If your input UTXO(s) exceed the payment amount, create a second output sending the remainder back to yourself (PKAlicePK_{\text{Alice}}PKAlice​, ideally to a fresh address for better privacy). _If you forget to create the change output, the entire remainder goes to the miner!_
- - **To pay the miner's fee:** There is no explicit `fee` field; it is **implicit**: Fee=∑Inputs−∑Outputs\text{Fee} = \sum \text{Inputs} - \sum \text{Outputs}Fee=∑Inputs−∑Outputs
+ - **To pay the miner's fee:** There is no explicit `fee` field; it is **implicit**: $\text{Fee} = \sum \text{Inputs} - \sum \text{Outputs}$
  - **To verify a transaction (nodes):** Nodes check that:
     1. Referenced input UTXOs exist and have not already been spent;
      2. Unlocking signatures are valid (`Verify == True`);
@@ -137,4 +137,5 @@ The four benefits of the UTXO model
 
 Merkle tree
 
-How can a Light Node verify that a transaction 'txI' is genuinely included in Block 21 without downloading all transactions in the block? Using a Merkle Proof!
+How can a Light Node verify that a transaction `txI` is genuinely included in Block 21 without downloading all transactions in the block? Using a **Merkle Proof**!
+A merkle tree is a bynary hash tree where: 
