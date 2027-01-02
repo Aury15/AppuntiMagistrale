@@ -87,12 +87,11 @@ Transaction malleability & segwit
 **Why is it dangerous?** If a transaction is valid (but still **unconfirmed** in a block) and someone accepts it to create a **dependent transaction** referencing its old TXID, that dependent transaction **breaks (becomes invalid)** if the mutated version with the new TXID is confirmed instead.
 
 >[!solution] SegWit
->> *egWit** solved this by moving the signature (_witness_) outside the base transaction data used to compute the TXID. This achieves two goals:
-> > 
-> > 1. **Eliminates transaction malleability**: modifying the signature no longer changes the TXID.
-> > 2. **Increases throughput**: since signatures (up to 65% of a transaction's size) are no longer counted against the **1 MB base block limit**, the effective block weight increases up to **~4 MB**, allowing significantly more transactions per block.
+> **SegWit** solved this by moving the signature (_witness_) outside the base transaction data used to compute the TXID. This achieves two goals:
+>  1. **Eliminates transaction malleability**: modifying the signature no longer changes the TXID.
+> 2. **Increases throughput**: since signatures (up to 65% of a transaction's size) are no longer counted against the **1 MB base block limit**, the effective block weight increases up to **~4 MB**, allowing significantly more transactions per block.
 
 
 Digital signature, pseudonymity & privacy
 
-
+A digital signature binds a transaction to its author using asymmetric cryptography: the singer signs the transaction hash with their privare key and any verifier check
