@@ -123,8 +123,8 @@ How the UTXO Model Works (Step-by-Step)
 ![[RipetizioniVitaletti-1798887887125.webp]]> [!example] Quick Example
 > 
 > - **Input:** `2 BTC` (Alice's UTXO)
-> - **Output 1:** `0.5 BTC` →\to→ Bob (PKBobPK_{\text{Bob}}PKBob​)
-> - **Output 2 (Change):** `1.49 BTC` →$\to→ Alice (PKAlicePK_{\text{Alice}}$​)
+> - **Output 1:** `0.5 BTC` $\to Bob(PK_{\text{Bob}}​)$ 
+> - **Output 2 (Change):** `1.49 BTC` $\to→ Alice(PK_{\text{Alice}}$​)
 > - **Implicit Fee:** BTC$\to 2 - (0.5 + 1.49) = 0.01\text{ BTC} \to$ Miner![[RipetizioniVitaletti-1798887893304.webp]]
 
 Verification relies on asymmetric cryptography: $\text{Signature} = \text{Sign}(\text{msg}, SK_{\text{User}}), \quad \text{Verify}(\text{msg}, \text{Signature}, PK_{\text{User}}) == \text{True}$
