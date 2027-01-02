@@ -160,3 +160,6 @@ A merkle tree is a bynary hash tree where:
 1. Asks to a full node the merkle proof, the verification path. The Full Node sends it only the "sibling" hashes needed along the path from tx3 to the root;
 2. The light node calculate $H(x_3)$ and combine it with the sibling hash going back up to the top and compare the result with the Merkle Root of its header.
 3. If they match $\to tx3$ is 100% verified within the block and has not been altered!![[RipetizioniVitaletti-1798889306742.webp]]Its convenient because a merkle tree proof requires only $O(log_2 n)$ sibling hashes not $n$ like the full node that need to download all the list. 
+
+Traditional paymens, CBDCs & Cryptocurriencies 
+Traditional payment networks rely on centralized intermediaries (issuing banks, acquiring banks, card networks like Visa/Mastercard) that clear and settle transactions, whereas blockchain networks replace intermediaries with a shared P2P ledger and consensus.
