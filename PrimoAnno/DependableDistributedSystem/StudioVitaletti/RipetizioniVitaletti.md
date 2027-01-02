@@ -66,5 +66,5 @@ A bitcoin block consists of two block:
 	2. Merkle root, an hash that resume every transaction present on the body. If someone modify a cent in a transaction on the body the merkle root change so change the header's hash and the chain is destroyed;
 	3. Timestamp, creation of the body;
 	4. Difficluty target: how much is difficult the PoW puzzle?
-	5. Nonce: is a random/arbitrary number in the block header that miners repeatedly change (brute-force) until the hash of the block header is below the difficulty target.
+	5. Nonce: Without the nonce, the block header would be fixed and a miner could only compute a single hash; the nonce is the free variable miners iterate over to generate different hashes until they find one below the difficulty target
 ![[RipetizioniVitaletti-1798841541335.webp|549]]Block ordering is guaranteed by the hash-linked structure, block timestamps record when the miner claims to have created the block. Timestamps serve three roles: adjusting mining difficulty, supporting time-locked transaction and increasing the search space. 
