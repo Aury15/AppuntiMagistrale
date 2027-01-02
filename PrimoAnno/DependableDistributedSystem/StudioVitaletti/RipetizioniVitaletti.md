@@ -134,11 +134,26 @@ The four benefits of the UTXO model
 2. **Simpler Verification and Stateless Validation**: each transaction is self-contained; nodes only check whether the referenced UTXOs are unspent (no race conditions). *(Trade-off: complex stateful smart contracts are harder to build than in account-based systems like Ethereum.)*
 3. **Improved Privacy**: encouraging fresh addresses for change outputs makes tracking slightly harder.
 4. **Inherent Double-Spend Protection**: each UTXO can be consumed only once, preventing double-spending without complex locks or mutexes.
+## Node Types & Transaction Validation Rules
+- **Validators**: Every Bitcoin node acts as a validator, checking incoming transactions and blocks against consensus rules before storing or relaying them.
+- **Miners**: Nodes that participate in **Proof-of-Work consensus** by assembling valid transactions into candidate blocks and competing to solve the hash puzzle. Because miners hear about transactions at different times, each miner builds a different candidate block; if another miner wins first, they discard their work and start on a new block.
 
+Bitcoin's **transaction validation rules** enforce strict checks before accepting or relaying a transaction:
+- Correct syntax and non-empty input/output lists; size $\ge 100$ bytes and $< \text{MAX\_BLOCK\_SIZE}$.
+- Output values and their sum within $(0, 21\text{M}]$ BTC; sum of inputs $\ge$ sum of outputs; fee sufficient for inclusion.
+- No coinbase-like dummy inputs (`hash=0, N=-1`); `nLockTime <= INT_MAX`; signature operations under limit; standard scripts (`isStandard`).
+- Referenced outputs must exist (in main chain or mempool—otherwise the transaction is placed in the **orphan pool**), must not already be spent (in a block or another mempool tx), and if from a **coinbase** transaction, must have at least **100 confirmations** (`COINBASE_MATURITY`).
+- Unlocking scripts (`scriptSig`) must validate against the corresponding locking scripts (`scriptPubKey`).
+
+### Full, Light, and Client Nodes
+- **Full Node**: Downloads and independently validates the **entire blockchain** (**No Trust**).
+- **Light Node (SPV)**: Stores only **block headers** and connects to full nodes as intermediaries. When needed, it requests specific transactions along with **Merkle proofs**—requiring orders of magnitude less storage while avoiding blind trust.
+- **Client Node**: Relies on third-party hosted APIs (e.g., Infura) and **trusts** their responses without cryptographic verification.
 Merkle tree
 
 How can a Light Node verify that a transaction `txI` is genuinely included in Block 21 without downloading all transactions in the block? Using a **Merkle Proof**!
 A merkle tree is a bynary hash tree where: 
 - Leaves are hashes of individual transaction $H(x_i)$
 - Internal nodes are hashes of the concatenation of their two children: $H(H_L || h_R)$ (if the number of nodes at a level is odd, the last one is duplicated).
-- The merkle root is the only hash in the header of the tree, stor
+- The merkle root is the only hash in the header of the tree, stored in the block header.
+![[RipetizioniVitaletti-1798889126012.webp]]
