@@ -111,7 +111,7 @@ The Unspent Transaction output (UTXO) model
 
 In this model we do not have the Account Model, that is like a bank account, but we have the UTXO model: do not exist any account balances saved on chain . 
 How the UTXO Model Works (Step-by-Step)
- - **To determine your balance:** There is no "balance" field on-chain. The **wallet** (via an _indexer_) scans past transactions and sums all unspent UTXOs associated with your addresses.
+ - **To determine your balance (Wallet):** There is no "balance" field on-chain. The **wallet** (via an _indexer_) scans past transactions and sums all unspent UTXOs associated with your addresses.
  - **To spend / make a payment:** Select one or more existing UTXOs as **inputs** and consume them **in their entirety** (like a physical banknote that cannot be torn). To prove ownership, attach an **unlocking script** (`scriptSig`)—a digital signature created with your private key (SKSKSK).
  - **To send funds to a recipient:** Create an **output** (a new UTXO) with the payment amount and a **locking script** (`scriptPubKey`) tied to the recipient's public key (PKBobPK_{\text{Bob}}PKBob​), so only they can spend it in the future.
 - **To receive change:** If your input UTXO(s) exceed the payment amount, create a second output sending the remainder back to yourself (PKAlicePK_{\text{Alice}}PKAlice​, ideally to a fresh address for better privacy). _If you forget to create the change output, the entire remainder goes to the miner!_
@@ -125,5 +125,8 @@ How the UTXO Model Works (Step-by-Step)
 > - **Input:** `2 BTC` (Alice's UTXO)
 > - **Output 1:** `0.5 BTC` →\to→ Bob (PKBobPK_{\text{Bob}}PKBob​)
 > - **Output 2 (Change):** `1.49 BTC` →\to→ Alice (PKAlicePK_{\text{Alice}}PKAlice​)
-> - **Implicit Fee:** BTC$\to2 - (0.5 + 1.49) = 0.01\text{ BTC} \to$ Miner![[RipetizioniVitaletti-1798887893304.webp]]
+> - **Implicit Fee:** BTC$\to 2 - (0.5 + 1.49) = 0.01\text{ BTC} \to$ Miner![[RipetizioniVitaletti-1798887893304.webp]]
+
+Verification relies on asymmetric cryptography: $\text{Signature} = \text{Sign}(\text{msg}, SK_{\text{User}}), \quad \text{Verify}(\text{msg}, \text{Signature}, PK_{\text{User}}) == \text{True}$
+
 
