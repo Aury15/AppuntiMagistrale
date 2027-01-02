@@ -103,4 +103,6 @@ Obtaining tokens (BTC) & UTXO model
 
 Users can obtain BTC in four ways:
 1. Receving transaction from others;
-2. Mining
+2. Mining;
+3. Earning transaction fees (Commissioni di transazione);
+4. Buying tokens
