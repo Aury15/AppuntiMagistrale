@@ -86,8 +86,13 @@ Transaction malleability & segwit
 **How is this possible?** When someone signs a transaction, the digital signature covers the sender, recipient, and amounts, **but it cannot sign itself**. However, the TXID was calculated by hashing the entire transaction, **including the digital signature**. Therefore, an attacker could slightly alter the signature's **length encoding** (or add dummy bytes): the signature remains valid, **but the hash (TXID) changes completely**.
 **Why is it dangerous?** If a transaction is valid (but still **unconfirmed** in a block) and someone accepts it to create a **dependent transaction** referencing its old TXID, that dependent transaction **breaks (becomes invalid)** if the mutated version with the new TXID is confirmed instead.
 
->[!solution]
->SegWit solved this by moving the signature (witness) outside the base transaction data used to compute the TXID, also increasing effective block capacity. So SegWit delete the transaction malleability, because changing the signature does not change the TXID, and increases the throughput because the signature are no more contained in the  ..? A BTC block size was 1MB now without the signature is 4mb
+>[!solution] SegWit
+>> *egWit** solved this by moving the signature (_witness_) outside the base transaction data used to compute the TXID. This achieves two goals:
+> > 
+> > 1. **Eliminates transaction malleability**: modifying the signature no longer changes the TXID.
+> > 2. **Increases throughput**: since signatures (up to 65% of a transaction's size) are no longer counted against the **1 MB base block limit**, the effective block weight increases up to **~4 MB**, allowing significantly more transactions per block.
 
+
+Digital signature, pseudonymity & privacy
 
 
