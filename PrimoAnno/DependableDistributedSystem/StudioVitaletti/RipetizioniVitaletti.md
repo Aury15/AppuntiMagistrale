@@ -120,4 +120,10 @@ How the UTXO Model Works (Step-by-Step)
     1. Referenced input UTXOs exist and have not already been spent;
      2. Unlocking signatures are valid (`Verify == True`);
      3. $\sum \text{Inputs} \ge \sum \text{Outputs}$.
-![[RipetizioniVitaletti-1798887887125.webp]]![[RipetizioniVitaletti-1798887893304.webp]]
+![[RipetizioniVitaletti-1798887887125.webp]]> [!example] Quick Example
+> 
+> - **Input:** `2 BTC` (Alice's UTXO)
+> - **Output 1:** `0.5 BTC` →\to→ Bob (PKBobPK_{\text{Bob}}PKBob​)
+> - **Output 2 (Change):** `1.49 BTC` →\to→ Alice (PKAlicePK_{\text{Alice}}PKAlice​)
+> - **Implicit Fee:** BTC$\to2 - (0.5 + 1.49) = 0.01\text{ BTC} \to$ Miner![[RipetizioniVitaletti-1798887893304.webp]]
+
